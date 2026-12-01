@@ -9,14 +9,15 @@
 
 /*
  |--------------------------------------------------------------------------
- | Warm Library palette
+ | Library palette
  |--------------------------------------------------------------------------
- | Terracotta, cream, ink, and wood tones. No cool-toned accent is used.
+ | Cool off-white surfaces, royal blue identity, amber gold accents.
+ | Amber (#f5c400) must always pair with dark text (#141b33).
  */
 @theme {
-    --color-accent: #8a3b2f;
-    --color-accent-content: #6f2e25;
-    --color-accent-foreground: #fff8ef;
+    --color-accent: #0b248a;
+    --color-accent-content: #0b248a;
+    --color-accent-foreground: #ffffff;
     --font-sans: Inter, ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
 }
 
@@ -46,48 +47,48 @@
 
 @layer base {
     :root {
-        --background: 37 48% 94%;
-        --foreground: 30 22% 12%;
-        --card: 40 100% 99%;
-        --card-foreground: 30 22% 12%;
-        --popover: 40 100% 99%;
-        --popover-foreground: 30 22% 12%;
-        --primary: 8 49% 36%;
-        --primary-foreground: 36 100% 97%;
-        --secondary: 36 38% 88%;
-        --secondary-foreground: 30 22% 12%;
-        --muted: 36 38% 88%;
-        --muted-foreground: 30 15% 36%;
-        --destructive: 4 76% 40%;
-        --destructive-foreground: 36 100% 97%;
-        --border: 35 37% 84%;
-        --input: 35 37% 84%;
-        --ring: 8 49% 36%;
+        --background: 218 57% 97%;
+        --foreground: 227 44% 14%;
+        --card: 0 0% 100%;
+        --card-foreground: 227 44% 14%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 227 44% 14%;
+        --primary: 228 85% 29%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 223 69% 46%;
+        --secondary-foreground: 0 0% 100%;
+        --muted: 219 50% 96%;
+        --muted-foreground: 224 18% 43%;
+        --destructive: 0 72% 45%;
+        --destructive-foreground: 0 0% 100%;
+        --border: 218 46% 91%;
+        --input: 218 46% 91%;
+        --ring: 223 69% 46%;
         --radius: 0.75rem;
     }
 
     .dark {
-        --color-accent: #c96a55;
-        --color-accent-content: #e89b89;
-        --color-accent-foreground: #1a100c;
+        --color-accent: #2554c7;
+        --color-accent-content: #8fb3ff;
+        --color-accent-foreground: #ffffff;
 
-        --background: 30 15% 8%;
-        --foreground: 36 30% 92%;
-        --card: 30 14% 12%;
-        --card-foreground: 36 30% 92%;
-        --popover: 30 14% 12%;
-        --popover-foreground: 36 30% 92%;
-        --primary: 10 55% 56%;
-        --primary-foreground: 30 20% 10%;
-        --secondary: 30 12% 18%;
-        --secondary-foreground: 36 30% 92%;
-        --muted: 30 12% 18%;
-        --muted-foreground: 34 14% 66%;
-        --destructive: 4 70% 52%;
-        --destructive-foreground: 36 100% 97%;
-        --border: 30 12% 22%;
-        --input: 30 12% 22%;
-        --ring: 10 55% 56%;
+        --background: 227 30% 8%;
+        --foreground: 218 40% 94%;
+        --card: 227 26% 12%;
+        --card-foreground: 218 40% 94%;
+        --popover: 227 26% 12%;
+        --popover-foreground: 218 40% 94%;
+        --primary: 223 69% 56%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 228 40% 28%;
+        --secondary-foreground: 218 40% 94%;
+        --muted: 227 24% 18%;
+        --muted-foreground: 222 20% 68%;
+        --destructive: 0 62% 52%;
+        --destructive-foreground: 0 0% 100%;
+        --border: 227 24% 22%;
+        --input: 227 24% 22%;
+        --ring: 223 69% 56%;
     }
 
     * {

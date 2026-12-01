@@ -46,36 +46,37 @@ new #[Layout('layouts::app')] #[Title('Login - Perpustakaan')] class extends Com
     }
 }; ?>
 
-<div class="relative isolate flex min-h-svh items-center justify-center overflow-hidden bg-[#f7f1e8] px-4 py-10 sm:px-6">
-    {{-- Library-themed background --}}
+<div class="relative isolate flex min-h-svh flex-col items-center justify-center overflow-hidden bg-[#f4f7fc] px-4 py-10 sm:px-6">
+    {{-- Real library photo background --}}
     <img
-        src="{{ asset('images/library-login-bg.svg') }}"
+        src="{{ asset('images/library-login.jpg') }}"
         alt=""
         aria-hidden="true"
+        loading="eager"
         class="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover"
     />
 
-    {{-- Soft cream overlay keeps the form readable on every screen size --}}
+    {{-- Navy scrim keeps the form readable on any screen size --}}
     <div
         aria-hidden="true"
-        class="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-[#f7f1e8]/20 via-[#f7f1e8]/55 to-[#f7f1e8]/90"
+        class="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-[#0b248a]/85 via-[#0b248a]/70 to-[#141b33]/92"
     ></div>
 
     <main class="relative z-10 w-full max-w-md">
         <div class="mb-6 text-center">
-            <span class="mx-auto mb-4 flex size-14 items-center justify-center rounded-2xl bg-[#8a3b2f] text-[#fff8ef] shadow-lg shadow-[#8a3b2f]/20">
+            <span class="mx-auto mb-4 flex size-14 items-center justify-center rounded-2xl bg-[#f5c400] text-[#141b33] shadow-lg shadow-[#141b33]/30">
                 <svg class="size-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M12 6.5c-1.7-1.3-3.9-2-6.2-2H4v13h1.8c2.3 0 4.5.7 6.2 2 1.7-1.3 3.9-2 6.2-2H20v-13h-1.8c-2.3 0-4.5.7-6.2 2Z" />
                     <path d="M12 6.5v13" />
                 </svg>
             </span>
-            <p class="text-xs font-semibold uppercase tracking-[0.28em] text-[#8a3b2f]">Perpustakaan</p>
+            <p class="text-xs font-semibold uppercase tracking-[0.28em] text-[#f5c400]">Perpustakaan</p>
         </div>
 
-        <flux:card class="w-full border-[#e4d9c9] bg-[#fffdf8]/95 p-6 shadow-xl shadow-[#6b4a32]/10 backdrop-blur-sm sm:p-8">
+        <flux:card class="w-full border-[#dce4f2] bg-white p-6 shadow-2xl shadow-[#141b33]/25 sm:p-8">
             <div class="mb-6 space-y-2 text-center">
-                <flux:heading size="xl" class="text-[#241e17]">Selamat datang kembali</flux:heading>
-                <flux:text class="text-[#6b5e4f]">
+                <flux:heading size="xl" class="text-[#141b33]">Selamat datang kembali</flux:heading>
+                <flux:text class="text-[#5a6582]">
                     Masuk ke akun Anda untuk menjelajahi koleksi perpustakaan.
                 </flux:text>
             </div>
@@ -103,7 +104,7 @@ new #[Layout('layouts::app')] #[Title('Login - Perpustakaan')] class extends Com
                 <flux:button
                     type="submit"
                     variant="primary"
-                    class="w-full"
+                    class="w-full [--color-accent:#f5c400] [--color-accent-foreground:#141b33] hover:[--color-accent:#ffd84d]"
                     wire:loading.attr="disabled"
                     wire:target="login"
                 >
@@ -112,18 +113,27 @@ new #[Layout('layouts::app')] #[Title('Login - Perpustakaan')] class extends Com
                 </flux:button>
             </form>
 
-            <div class="mt-6 border-t border-[#e4d9c9] pt-5 text-center">
-                <flux:text class="text-sm text-[#6b5e4f]">
+            <div class="mt-6 border-t border-[#dce4f2] pt-5 text-center">
+                <flux:text class="text-sm text-[#5a6582]">
                     Belum punya akun?
-                    <flux:link href="{{ route('register') }}" class="font-semibold">
+                    <flux:link href="{{ route('register') }}" class="font-semibold text-[#2554c7] hover:text-[#0b248a]">
                         Daftar sekarang
                     </flux:link>
                 </flux:text>
             </div>
         </flux:card>
 
-        <p class="mt-5 text-center text-xs text-[#6b5e4f]">
+        <p class="mt-5 text-center text-xs text-white/80">
             © {{ date('Y') }} Perpustakaan. Temukan, baca, dan pinjam buku favorit Anda.
         </p>
     </main>
+
+    <a
+        href="https://unsplash.com/photos/books-on-shelves-1507842217343-583bb7270b66"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="relative z-10 mt-6 text-[0.7rem] text-white/60 hover:text-white/90"
+    >
+        Foto: Giammarco Boscaro / Unsplash
+    </a>
 </div>
