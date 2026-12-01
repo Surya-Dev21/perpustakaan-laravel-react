@@ -10,7 +10,6 @@ new #[Layout('layouts::app')] #[Title('Login - Perpustakaan')] class extends Com
     public string $email = '';
     public string $password = '';
     public bool $remember = false;
-    public bool $showPassword = false;
 
     public function mount()
     {
@@ -47,68 +46,84 @@ new #[Layout('layouts::app')] #[Title('Login - Perpustakaan')] class extends Com
     }
 }; ?>
 
-<div class="flex min-h-screen items-center justify-center bg-gradient-to-br from-slate-100 via-background to-blue-50 px-4 py-10">
-    <div class="w-full max-w-md">
+<div class="relative isolate flex min-h-svh items-center justify-center overflow-hidden bg-[#f7f1e8] px-4 py-10 sm:px-6">
+    {{-- Library-themed background --}}
+    <img
+        src="{{ asset('images/library-login-bg.svg') }}"
+        alt=""
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover"
+    />
+
+    {{-- Soft cream overlay keeps the form readable on every screen size --}}
+    <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-[#f7f1e8]/20 via-[#f7f1e8]/55 to-[#f7f1e8]/90"
+    ></div>
+
+    <main class="relative z-10 w-full max-w-md">
         <div class="mb-6 text-center">
-            <span class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-lg shadow-primary/25">
-                <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z" />
-                    <path d="M6 6h10" />
-                    <path d="M6 10h10" />
+            <span class="mx-auto mb-4 flex size-14 items-center justify-center rounded-2xl bg-[#8a3b2f] text-[#fff8ef] shadow-lg shadow-[#8a3b2f]/20">
+                <svg class="size-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 6.5c-1.7-1.3-3.9-2-6.2-2H4v13h1.8c2.3 0 4.5.7 6.2 2 1.7-1.3 3.9-2 6.2-2H20v-13h-1.8c-2.3 0-4.5.7-6.2 2Z" />
+                    <path d="M12 6.5v13" />
                 </svg>
             </span>
-            <h1 class="text-2xl font-bold">Selamat Datang</h1>
-            <p class="mt-1 text-sm text-muted-foreground">Masuk ke akun Anda untuk mengakses katalog perpustakaan</p>
+            <p class="text-xs font-semibold uppercase tracking-[0.28em] text-[#8a3b2f]">Perpustakaan</p>
         </div>
 
-        <div class="card p-6 sm:p-8">
-            @error('email')
-                <div class="mb-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
-                    {{ $message }}
-                </div>
-            @enderror
+        <flux:card class="w-full border-[#e4d9c9] bg-[#fffdf8]/95 p-6 shadow-xl shadow-[#6b4a32]/10 backdrop-blur-sm sm:p-8">
+            <div class="mb-6 space-y-2 text-center">
+                <flux:heading size="xl" class="text-[#241e17]">Selamat datang kembali</flux:heading>
+                <flux:text class="text-[#6b5e4f]">
+                    Masuk ke akun Anda untuk menjelajahi koleksi perpustakaan.
+                </flux:text>
+            </div>
 
-            <form wire:submit="login" class="space-y-4">
-                <div class="space-y-1.5">
-                    <label for="email" class="label">Email</label>
-                    <input id="email" type="email" wire:model="email" autocomplete="email" placeholder="nama@email.com" class="input">
-                    @error('email')
-                        <p class="text-xs text-destructive">{{ $message }}</p>
-                    @enderror
-                </div>
+            <form wire:submit="login" class="space-y-5">
+                <flux:input
+                    label="Email"
+                    type="email"
+                    wire:model="email"
+                    autocomplete="email"
+                    placeholder="nama@email.com"
+                />
 
-                <div class="space-y-1.5">
-                    <label for="password" class="label">Password</label>
-                    <div class="relative">
-                        <input id="password" type="{{ $showPassword ? 'text' : 'password' }}" wire:model="password" autocomplete="current-password" placeholder="Masukkan password" class="input pr-10">
-                        <button type="button" wire:click="$toggle('showPassword')" class="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1.5 text-muted-foreground hover:bg-muted" aria-label="Tampilkan password">
-                            @if ($showPassword)
-                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" /><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" /><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61" /><line x1="2" y1="2" x2="22" y2="22" /></svg>
-                            @else
-                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" /><circle cx="12" cy="12" r="3" /></svg>
-                            @endif
-                        </button>
-                    </div>
-                    @error('password')
-                        <p class="text-xs text-destructive">{{ $message }}</p>
-                    @enderror
-                </div>
+                <flux:input
+                    label="Password"
+                    type="password"
+                    wire:model="password"
+                    autocomplete="current-password"
+                    placeholder="Masukkan password"
+                    viewable
+                />
 
-                <label class="flex items-center gap-2 text-sm text-muted-foreground">
-                    <input type="checkbox" wire:model="remember" class="h-4 w-4 rounded border-input">
-                    Ingat saya
-                </label>
+                <flux:checkbox wire:model="remember" label="Ingat saya" />
 
-                <button type="submit" class="btn-primary w-full" wire:loading.attr="disabled" wire:target="login">
-                    <span wire:loading.remove wire:target="login">Login</span>
+                <flux:button
+                    type="submit"
+                    variant="primary"
+                    class="w-full"
+                    wire:loading.attr="disabled"
+                    wire:target="login"
+                >
+                    <span wire:loading.remove wire:target="login">Masuk</span>
                     <span wire:loading wire:target="login">Sedang masuk...</span>
-                </button>
+                </flux:button>
             </form>
 
-            <p class="mt-5 text-center text-sm text-muted-foreground">
-                Belum punya akun?
-                <a href="{{ route('register') }}" class="font-semibold text-primary hover:underline">Daftar sekarang</a>
-            </p>
-        </div>
-    </div>
+            <div class="mt-6 border-t border-[#e4d9c9] pt-5 text-center">
+                <flux:text class="text-sm text-[#6b5e4f]">
+                    Belum punya akun?
+                    <flux:link href="{{ route('register') }}" class="font-semibold">
+                        Daftar sekarang
+                    </flux:link>
+                </flux:text>
+            </div>
+        </flux:card>
+
+        <p class="mt-5 text-center text-xs text-[#6b5e4f]">
+            © {{ date('Y') }} Perpustakaan. Temukan, baca, dan pinjam buku favorit Anda.
+        </p>
+    </main>
 </div>
