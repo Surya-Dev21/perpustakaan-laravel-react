@@ -9,12 +9,16 @@ use Symfony\Component\HttpFoundation\Response;
 class AdminMIddleware
 {
     /**
-     * Handle an incoming request.
+     * Pastikan pengguna yang mengakses sudah login dan memiliki role admin.
      *
      * @param  Closure(Request): (Response)  $next
      */
     public function handle(Request $request, Closure $next): Response
     {
+        if (! $request->user() || $request->user()->role !== 'admin') {
+            abort(403, 'Halaman ini hanya dapat diakses oleh admin.');
+        }
+
         return $next($request);
     }
 }
