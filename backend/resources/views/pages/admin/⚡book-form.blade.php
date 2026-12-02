@@ -120,7 +120,7 @@ new #[Layout('layouts::admin')] #[Title('Form Buku - Perpustakaan')] class exten
                 </p>
             </div>
             <a href="{{ route('admin.books') }}" class="btn-outline">
-                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg>
+                <flux:icon.arrow-left class="h-4 w-4" />
                 Kembali
             </a>
         </header>
@@ -204,7 +204,7 @@ new #[Layout('layouts::admin')] #[Title('Form Buku - Perpustakaan')] class exten
             <div class="flex justify-end gap-2 border-t pt-4">
                 <a href="{{ route('admin.books') }}" class="btn-outline">Batal</a>
                 <button type="submit" class="btn-primary" wire:loading.attr="disabled" wire:target="save">
-                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z" /><path d="M17 21v-8H7v8" /><path d="M7 3v5h8" /></svg>
+                    <flux:icon.check class="h-4 w-4" />
                     <span wire:loading.remove wire:target="save">{{ $isEdit ? 'Simpan Perubahan' : 'Tambah Buku' }}</span>
                     <span wire:loading wire:target="save">Menyimpan...</span>
                 </button>
