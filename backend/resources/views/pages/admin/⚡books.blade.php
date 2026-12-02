@@ -10,7 +10,7 @@ use Livewire\Attributes\Title;
 use Livewire\Component;
 use Livewire\WithPagination;
 
-new #[Layout('layouts::app')] #[Title('Kelola Buku - Perpustakaan')] class extends Component
+new #[Layout('layouts::admin')] #[Title('Kelola Buku - Perpustakaan')] class extends Component
 {
     use WithPagination;
 
@@ -249,10 +249,9 @@ new #[Layout('layouts::app')] #[Title('Kelola Buku - Perpustakaan')] class exten
     }
 }; ?>
 
-<div class="min-h-screen bg-background">
-    @include('partials.admin-navbar')
+<div>
 
-    <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+    <div class="mx-auto max-w-7xl">
         <header class="mb-6 flex flex-wrap items-start justify-between gap-4">
             <div>
                 <h1 class="text-2xl font-bold sm:text-3xl">Kelola Buku Perpustakaan</h1>
@@ -397,7 +396,7 @@ new #[Layout('layouts::app')] #[Title('Kelola Buku - Perpustakaan')] class exten
                 <div>{{ $this->books->links() }}</div>
             </div>
         </div>
-    </main>
+    </div>
 
     @if ($detail)
         <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" wire:click="closeDetail">

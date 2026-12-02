@@ -7,7 +7,7 @@ use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
-new #[Layout('layouts::app')] #[Title('Kelola Pengembalian - Perpustakaan')] class extends Component
+new #[Layout('layouts::admin')] #[Title('Kelola Pengembalian - Perpustakaan')] class extends Component
 {
     public string $success = '';
     public string $error = '';
@@ -52,10 +52,9 @@ new #[Layout('layouts::app')] #[Title('Kelola Pengembalian - Perpustakaan')] cla
     }
 }; ?>
 
-<div class="min-h-screen bg-background">
-    @include('partials.admin-navbar')
+<div>
 
-    <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <div class="mx-auto max-w-6xl">
         <header class="mb-6">
             <h1 class="text-2xl font-bold sm:text-3xl">Kelola Pengembalian</h1>
             <p class="mt-1 text-sm text-muted-foreground">Proses pengembalian buku yang sedang dipinjam. Data yang terlambat ditandai merah.</p>
@@ -113,5 +112,5 @@ new #[Layout('layouts::app')] #[Title('Kelola Pengembalian - Perpustakaan')] cla
                 </table>
             </div>
         </div>
-    </main>
+    </div>
 </div>

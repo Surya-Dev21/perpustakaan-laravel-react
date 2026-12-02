@@ -7,7 +7,7 @@ use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
-new #[Layout('layouts::app')] #[Title('Dashboard Admin - Perpustakaan')] class extends Component
+new #[Layout('layouts::admin')] #[Title('Dashboard Admin - Perpustakaan')] class extends Component
 {
     public array $stats = [];
 
@@ -35,10 +35,9 @@ new #[Layout('layouts::app')] #[Title('Dashboard Admin - Perpustakaan')] class e
     }
 }; ?>
 
-<div class="min-h-screen bg-background">
-    @include('partials.admin-navbar')
+<div>
 
-    <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+    <div class="mx-auto max-w-7xl">
         <header class="mb-8 flex flex-wrap items-start justify-between gap-4">
             <div>
                 <h1 class="text-2xl font-bold sm:text-3xl">Dashboard Perpustakaan</h1>
@@ -108,5 +107,5 @@ new #[Layout('layouts::app')] #[Title('Dashboard Admin - Perpustakaan')] class e
                 </a>
             @endforeach
         </section>
-    </main>
+    </div>
 </div>
