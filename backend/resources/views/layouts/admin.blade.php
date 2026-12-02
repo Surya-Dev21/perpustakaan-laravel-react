@@ -23,10 +23,7 @@
                 >
                     <x-slot name="logo">
                         <span class="flex h-6 w-6 items-center justify-center rounded-sm bg-primary text-primary-foreground">
-                            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-                                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
-                            </svg>
+                            <flux:icon.book-open class="h-3.5 w-3.5" />
                         </span>
                     </x-slot>
                 </flux:sidebar.brand>
@@ -112,11 +109,7 @@
             <form method="POST" action="{{ route('logout') }}" class="shrink-0">
                 @csrf
                 <button type="submit" class="btn-outline btn-sm">
-                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-                        <polyline points="16 17 21 12 16 7" />
-                        <line x1="21" x2="9" y1="12" y2="12" />
-                    </svg>
+                    <flux:icon.arrow-right-start-on-rectangle class="h-4 w-4" />
                     <span>Logout</span>
                 </button>
             </form>

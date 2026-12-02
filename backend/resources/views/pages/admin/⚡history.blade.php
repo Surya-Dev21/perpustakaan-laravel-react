@@ -59,7 +59,7 @@ new #[Layout('layouts::admin')] #[Title('Riwayat Transaksi - Perpustakaan')] cla
         <div class="card mb-4 p-4">
             <div class="flex flex-wrap items-center gap-3">
                 <div class="relative min-w-[240px] flex-1">
-                    <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+                    <flux:icon.magnifying-glass class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                     <input type="text" wire:model.live.debounce.300ms="search" placeholder="Cari peminjam, judul buku, atau ISBN..." class="input pl-9">
                 </div>
 

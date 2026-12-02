@@ -195,11 +195,11 @@ new #[Layout('layouts::admin')] #[Title('Kelola Kategori - Perpustakaan')] class
                                         <button type="button" wire:click="cancelEdit" class="btn-outline btn-sm">Batal</button>
                                     @else
                                         <button type="button" wire:click="edit({{ $kategori->id }})" class="btn-ghost btn-sm" title="Edit kategori">
-                                            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" /></svg>
+                                            <flux:icon.pencil-square class="h-3.5 w-3.5" />
                                             Edit
                                         </button>
                                         <button type="button" wire:click="confirmDelete({{ $kategori->id }})" class="btn-ghost btn-sm text-destructive hover:text-destructive" title="Hapus kategori">
-                                            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg>
+                                            <flux:icon.trash class="h-3.5 w-3.5" />
                                             Hapus
                                         </button>
                                     @endif

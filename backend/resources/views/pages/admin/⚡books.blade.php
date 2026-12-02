@@ -260,11 +260,11 @@ new #[Layout('layouts::admin')] #[Title('Kelola Buku - Perpustakaan')] class ext
 
             <div class="flex gap-2">
                 <a href="{{ route('admin.categories') }}" class="btn-outline">
-                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2H2v10l9.29 9.29a1 1 0 0 0 1.42 0l8.58-8.58a1 1 0 0 0 0-1.42Z" /><path d="M7 7h.01" /></svg>
+                    <flux:icon.tag class="h-4 w-4" />
                     Kelola Kategori
                 </a>
                 <a href="{{ route('admin.books.create') }}" class="btn-primary">
-                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="M12 5v14" /></svg>
+                    <flux:icon.plus class="h-4 w-4" />
                     Tambah Buku
                 </a>
             </div>
@@ -280,7 +280,7 @@ new #[Layout('layouts::admin')] #[Title('Kelola Buku - Perpustakaan')] class ext
         <div class="card mb-4 p-4">
             <div class="flex flex-wrap items-center gap-3">
                 <div class="relative min-w-[240px] flex-1">
-                    <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+                    <flux:icon.magnifying-glass class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                     <input type="text" wire:model.live.debounce.300ms="search" placeholder="Cari judul, penulis, penerbit, atau ISBN..." class="input pl-9">
                 </div>
 
@@ -346,10 +346,10 @@ new #[Layout('layouts::admin')] #[Title('Kelola Buku - Perpustakaan')] class ext
                                         <div class="flex items-center gap-1">
                                             <input type="number" min="0" wire:model="quickStockVal" class="input h-8 w-16 px-2 py-1">
                                             <button type="button" wire:click="saveStock" class="btn h-7 w-7 bg-emerald-600 p-0 text-white hover:bg-emerald-700" title="Simpan stok">
-                                                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+                                                <flux:icon.check class="h-3.5 w-3.5" />
                                             </button>
                                             <button type="button" wire:click="cancelStock" class="btn-outline h-7 w-7 p-0" title="Batal">
-                                                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+                                                <flux:icon.x-mark class="h-3.5 w-3.5" />
                                             </button>
                                         </div>
                                         @error('quickStockVal')
@@ -361,22 +361,22 @@ new #[Layout('layouts::admin')] #[Title('Kelola Buku - Perpustakaan')] class ext
                                                 {{ $book['stok_tersedia'] > 0 ? 'Tersedia' : 'Habis' }}
                                             </span>
                                             <span class="text-xs text-muted-foreground">{{ $book['stok_tersedia'] }}/{{ $book['stok'] }}</span>
-                                            <svg class="h-3 w-3 text-muted-foreground opacity-0 transition group-hover:opacity-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" /></svg>
+                                            <flux:icon.pencil-square class="h-3 w-3 text-muted-foreground opacity-0 transition group-hover:opacity-100" />
                                         </button>
                                     @endif
                                 </td>
                                 <td class="px-4 py-3">
                                     <div class="flex justify-end gap-1">
                                         <button type="button" wire:click="openDetail({{ $book['id'] }})" class="btn-ghost btn-sm text-blue-600 hover:text-blue-700">
-                                            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" /><circle cx="12" cy="12" r="3" /></svg>
+                                            <flux:icon.eye class="h-3.5 w-3.5" />
                                             Detail
                                         </button>
                                         <a href="{{ route('admin.books.edit', $book['id']) }}" class="btn-outline btn-sm">
-                                            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" /></svg>
+                                            <flux:icon.pencil-square class="h-3.5 w-3.5" />
                                             Edit
                                         </a>
                                         <button type="button" wire:click="confirmDelete({{ $book['id'] }})" class="btn-ghost btn-sm text-destructive hover:text-destructive">
-                                            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg>
+                                            <flux:icon.trash class="h-3.5 w-3.5" />
                                             Hapus
                                         </button>
                                     </div>
@@ -408,7 +408,7 @@ new #[Layout('layouts::admin')] #[Title('Kelola Buku - Perpustakaan')] class ext
                         <p class="text-sm text-muted-foreground">Oleh <span class="font-semibold text-foreground">{{ $detail['penulis'] }}</span></p>
                     </div>
                     <button type="button" wire:click="closeDetail" class="rounded p-1 text-muted-foreground hover:bg-muted">
-                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+                        <flux:icon.x-mark class="h-5 w-5" />
                     </button>
                 </div>
 
@@ -467,7 +467,7 @@ new #[Layout('layouts::admin')] #[Title('Kelola Buku - Perpustakaan')] class ext
         <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
             <div class="card w-full max-w-md p-6">
                 <div class="mb-2 flex items-center gap-2 text-destructive">
-                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" /><path d="M12 9v4" /><path d="M12 17h.01" /></svg>
+                    <flux:icon.exclamation-triangle class="h-5 w-5" />
                     <h2 class="text-lg font-semibold">Konfirmasi Hapus Buku</h2>
                 </div>
                 <p class="text-sm text-muted-foreground">Apakah Anda yakin ingin menghapus buku ini? Buku yang sedang memiliki peminjaman aktif atau riwayat peminjaman tidak dapat dihapus.</p>
