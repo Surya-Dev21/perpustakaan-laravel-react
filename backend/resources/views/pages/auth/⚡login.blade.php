@@ -134,6 +134,5 @@ new #[Layout('layouts::app')] #[Title('Login - Perpustakaan')] class extends Com
         rel="noopener noreferrer"
         class="relative z-10 mt-6 text-[0.7rem] text-white/60 hover:text-white/90"
     >
-        Foto: Giammarco Boscaro / Unsplash
     </a>
 </div>

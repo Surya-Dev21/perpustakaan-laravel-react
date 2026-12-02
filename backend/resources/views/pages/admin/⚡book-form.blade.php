@@ -7,7 +7,7 @@ use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
-new #[Layout('layouts::app')] #[Title('Form Buku - Perpustakaan')] class extends Component
+new #[Layout('layouts::admin')] #[Title('Form Buku - Perpustakaan')] class extends Component
 {
     public ?Buku $buku = null;
 
@@ -109,10 +109,9 @@ new #[Layout('layouts::app')] #[Title('Form Buku - Perpustakaan')] class extends
     $kategoris = \App\Models\Kategori::orderBy('nama_kategori')->get();
 @endphp
 
-<div class="min-h-screen bg-background">
-    @include('partials.admin-navbar')
+<div>
 
-    <main class="mx-auto max-w-4xl px-4 py-8 sm:px-6">
+    <div class="mx-auto max-w-4xl">
         <header class="mb-6 flex flex-wrap items-center justify-between gap-3">
             <div>
                 <h1 class="text-2xl font-bold">{{ $isEdit ? 'Ubah Informasi Buku' : 'Tambah Buku Baru' }}</h1>
@@ -211,5 +210,5 @@ new #[Layout('layouts::app')] #[Title('Form Buku - Perpustakaan')] class extends
                 </button>
             </div>
         </form>
-    </main>
+    </div>
 </div>

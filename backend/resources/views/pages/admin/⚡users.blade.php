@@ -8,7 +8,7 @@ use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
-new #[Layout('layouts::app')] #[Title('Kelola Pengguna - Perpustakaan')] class extends Component
+new #[Layout('layouts::admin')] #[Title('Kelola Pengguna - Perpustakaan')] class extends Component
 {
     public string $search = '';
 
@@ -200,10 +200,9 @@ new #[Layout('layouts::app')] #[Title('Kelola Pengguna - Perpustakaan')] class e
     }
 }; ?>
 
-<div class="min-h-screen bg-background">
-    @include('partials.admin-navbar')
+<div>
 
-    <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <div class="mx-auto max-w-6xl">
         <header class="mb-6">
             <h1 class="text-2xl font-bold sm:text-3xl">Kelola Pengguna</h1>
             <p class="mt-1 text-sm text-muted-foreground">Kelola informasi dan akun pengguna perpustakaan.</p>
@@ -308,7 +307,7 @@ new #[Layout('layouts::app')] #[Title('Kelola Pengguna - Perpustakaan')] class e
                 </table>
             </div>
         </div>
-    </main>
+    </div>
 
     @if ($deletingId)
         <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
