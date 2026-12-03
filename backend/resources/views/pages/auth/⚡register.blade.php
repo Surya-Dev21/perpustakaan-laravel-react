@@ -107,7 +107,7 @@ new #[Layout('layouts::app')] #[Title('Daftar - Perpustakaan')] class extends Co
 
             <p class="mt-5 text-center text-sm text-muted-foreground">
                 Sudah punya akun?
-                <a href="{{ route('login') }}" class="font-semibold text-primary hover:underline">Login di sini</a>
+                <a href="{{ route('login') }}" wire:navigate class="font-semibold text-primary hover:underline">Login di sini</a>
             </p>
         </div>
     </div>

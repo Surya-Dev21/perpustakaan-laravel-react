@@ -116,7 +116,7 @@ new #[Layout('layouts::app')] #[Title('Login - Perpustakaan')] class extends Com
             <div class="mt-6 border-t border-[#dce4f2] pt-5 text-center">
                 <flux:text class="text-sm text-[#5a6582]">
                     Belum punya akun?
-                    <flux:link href="{{ route('register') }}" class="font-semibold text-[#2554c7] hover:text-[#0b248a]">
+                    <flux:link href="{{ route('register') }}" wire:navigate class="font-semibold text-[#2554c7] hover:text-[#0b248a]">
                         Daftar sekarang
                     </flux:link>
                 </flux:text>

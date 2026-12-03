@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" wire:transition.navigate>
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -18,6 +18,7 @@
         <flux:sidebar sticky collapsible="mobile" class="border-r border-border bg-zinc-50/80 dark:bg-zinc-900">
             <flux:sidebar.header>
                 <flux:sidebar.brand
+                    wire:navigate
                     href="{{ route('admin.dashboard') }}"
                     name="Admin Perpus"
                 >
@@ -34,6 +35,7 @@
             <flux:sidebar.nav>
                 <flux:sidebar.item
                     icon="home"
+                    wire:navigate
                     href="{{ route('admin.dashboard') }}"
                     :current="request()->routeIs('admin.dashboard')"
                 >
@@ -42,6 +44,7 @@
 
                 <flux:sidebar.item
                     icon="book-open"
+                    wire:navigate
                     href="{{ route('admin.books') }}"
                     :current="request()->routeIs('admin.books*')"
                 >
@@ -50,6 +53,7 @@
 
                 <flux:sidebar.item
                     icon="tag"
+                    wire:navigate
                     href="{{ route('admin.categories') }}"
                     :current="request()->routeIs('admin.categories')"
                 >
@@ -58,6 +62,7 @@
 
                 <flux:sidebar.item
                     icon="users"
+                    wire:navigate
                     href="{{ route('admin.users') }}"
                     :current="request()->routeIs('admin.users')"
                 >
@@ -66,6 +71,7 @@
 
                 <flux:sidebar.item
                     icon="arrow-up-tray"
+                    wire:navigate
                     href="{{ route('admin.loans') }}"
                     :current="request()->routeIs('admin.loans')"
                 >
@@ -74,6 +80,7 @@
 
                 <flux:sidebar.item
                     icon="arrow-uturn-left"
+                    wire:navigate
                     href="{{ route('admin.returns') }}"
                     :current="request()->routeIs('admin.returns')"
                 >
@@ -82,6 +89,7 @@
 
                 <flux:sidebar.item
                     icon="clock"
+                    wire:navigate
                     href="{{ route('admin.history') }}"
                     :current="request()->routeIs('admin.history')"
                 >
@@ -94,6 +102,7 @@
             <flux:sidebar.nav>
                 <flux:sidebar.item
                     icon="arrow-top-right-on-square"
+                    wire:navigate
                     href="{{ route('katalog') }}"
                 >
                     Lihat Katalog
@@ -120,13 +129,13 @@
         </flux:main>
 
         @if (session('success'))
-            <div class="fixed right-4 top-4 z-[100] max-w-sm rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700 shadow-lg">
+            <div wire:transition class="fixed right-4 top-4 z-[100] max-w-sm rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700 shadow-lg">
                 {{ session('success') }}
             </div>
         @endif
 
         @if (session('error'))
-            <div class="fixed right-4 top-4 z-[100] max-w-sm rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 shadow-lg">
+            <div wire:transition class="fixed right-4 top-4 z-[100] max-w-sm rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 shadow-lg">
                 {{ session('error') }}
             </div>
         @endif

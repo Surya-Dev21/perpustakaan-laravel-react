@@ -107,7 +107,7 @@ new #[Layout('layouts::app')] #[Title('Katalog Buku - Perpustakaan')] class exte
                                 <p class="mt-2 text-xs font-medium text-blue-600">Sedang Anda pinjam</p>
                             @endif
 
-                            <a href="{{ route('buku.detail', $book['id']) }}" class="btn-outline mt-4 w-full">Detail</a>
+                            <a href="{{ route('buku.detail', $book['id']) }}" wire:navigate class="btn-outline mt-4 w-full">Detail</a>
                         </div>
                     </article>
                 @endforeach

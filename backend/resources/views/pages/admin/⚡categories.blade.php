@@ -141,7 +141,7 @@ new #[Layout('layouts::admin')] #[Title('Kelola Kategori - Perpustakaan')] class
                 <h1 class="text-2xl font-bold sm:text-3xl">Kelola Kategori Buku</h1>
                 <p class="mt-1 text-sm text-muted-foreground">Tambah, ubah, atau hapus kategori. Kategori yang masih dipakai buku tidak dapat dihapus.</p>
             </div>
-            <a href="{{ route('admin.books') }}" class="btn-outline">Kembali ke Buku</a>
+            <a href="{{ route('admin.books') }}" wire:navigate class="btn-outline">Kembali ke Buku</a>
         </header>
 
         @if ($error)

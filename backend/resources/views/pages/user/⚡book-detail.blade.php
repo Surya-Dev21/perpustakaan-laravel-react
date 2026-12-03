@@ -47,7 +47,7 @@ new #[Layout('layouts::app')] #[Title('Detail Buku - Perpustakaan')] class exten
 
     <main class="mx-auto max-w-4xl px-4 py-8 sm:px-6">
         <div class="mb-4">
-            <a href="{{ route('katalog') }}" class="btn-outline btn-sm">
+            <a href="{{ route('katalog') }}" wire:navigate class="btn-outline btn-sm">
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg>
                 Kembali ke Katalog
             </a>
