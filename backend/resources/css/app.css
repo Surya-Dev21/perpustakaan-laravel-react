@@ -167,4 +167,36 @@
     .badge-destructive {
         @apply border-transparent bg-red-100 text-red-700;
     }
+
+    /* Entrance reveal untuk dashboard (stagger via inline animation-delay) */
+    .dash-reveal {
+        animation: dash-reveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+}
+
+@keyframes dash-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Hormati preferensi pengguna: matikan animasi/transisi non-esensial */
+@media (prefers-reduced-motion: reduce) {
+    .dash-reveal {
+        animation: none;
+    }
+
+    *,
+    ::before,
+    ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }

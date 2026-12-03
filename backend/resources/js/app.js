@@ -2,6 +2,32 @@ import './bootstrap';
 import Chart from 'chart.js/auto';
 
 document.addEventListener('alpine:init', () => {
+    window.Alpine.data('liveClock', () => ({
+        time: '',
+        timer: null,
+
+        init() {
+            const tick = () => {
+                this.time = new Date().toLocaleString('id-ID', {
+                    weekday: 'long',
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit',
+                });
+            };
+
+            tick();
+            this.timer = setInterval(tick, 1000);
+        },
+
+        destroy() {
+            clearInterval(this.timer);
+        },
+    }));
+
     window.Alpine.data('lineChart', ({ labels, values, label = '' }) => ({
         chart: null,
 
@@ -31,43 +57,6 @@ document.addEventListener('alpine:init', () => {
                             grid: { color: 'rgba(0, 0, 0, 0.06)' },
                         },
                         x: { grid: { display: false } },
-                    },
-                },
-            });
-        },
-
-        destroy() {
-            this.chart?.destroy();
-        },
-    }));
-
-    window.Alpine.data('barChart', ({ labels, values, label = '' }) => ({
-        chart: null,
-
-        init() {
-            this.chart = new Chart(this.$refs.canvas, {
-                type: 'bar',
-                data: {
-                    labels,
-                    datasets: [{
-                        label,
-                        data: values,
-                        backgroundColor: '#0b248a',
-                        borderRadius: 4,
-                    }],
-                },
-                options: {
-                    indexAxis: 'y',
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: { legend: { display: false } },
-                    scales: {
-                        x: {
-                            beginAtZero: true,
-                            ticks: { precision: 0 },
-                            grid: { color: 'rgba(0, 0, 0, 0.06)' },
-                        },
-                        y: { grid: { display: false } },
                     },
                 },
             });

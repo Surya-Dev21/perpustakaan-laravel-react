@@ -27,11 +27,12 @@
         @endforeach
     </div>
 
-    @if (auth()->user()?->role === 'admin')
+    @if (auth()->user()?->role === 'Admin')
         <a href="{{ route('admin.dashboard') }}" wire:navigate class="hidden whitespace-nowrap text-xs font-medium text-muted-foreground hover:text-foreground sm:inline">
             Mode Admin
         </a>
     @endif
+    
 
     <span class="hidden text-xs text-muted-foreground md:inline">{{ auth()->user()?->username }}</span>
 
