@@ -79,7 +79,7 @@ new #[Layout('layouts::app')] #[Title('Buku Dipinjam - Perpustakaan')] class ext
                         @empty
                             <tr>
                                 <td colspan="5" class="px-4 py-12 text-center text-muted-foreground">
-                                    Anda belum meminjam buku. <a href="{{ route('katalog') }}" class="font-semibold text-primary hover:underline">Jelajahi katalog</a>.
+                                    Anda belum meminjam buku. <a href="{{ route('katalog') }}" wire:navigate class="font-semibold text-primary hover:underline">Jelajahi katalog</a>.
                                 </td>
                             </tr>
                         @endforelse

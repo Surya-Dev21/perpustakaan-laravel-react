@@ -47,11 +47,11 @@ new #[Layout('layouts::admin')] #[Title('Dashboard Admin - Perpustakaan')] class
             </div>
 
             <div class="flex gap-2">
-                <a href="{{ route('admin.books.create') }}" class="btn-primary">
+                <a href="{{ route('admin.books.create') }}" wire:navigate class="btn-primary">
                     <flux:icon.plus class="h-4 w-4" />
                     Tambah Buku
                 </a>
-                <a href="{{ route('admin.categories') }}" class="btn-outline">
+                <a href="{{ route('admin.categories') }}" wire:navigate class="btn-outline">
                     <flux:icon.tag class="h-4 w-4" />
                     Kelola Kategori
                 </a>
@@ -95,7 +95,7 @@ new #[Layout('layouts::admin')] #[Title('Dashboard Admin - Perpustakaan')] class
             @endphp
 
             @foreach ($quickNav as $item)
-                <a href="{{ $item['url'] }}" class="card group block p-6 transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md">
+                <a href="{{ $item['url'] }}" wire:navigate class="card group block p-6 transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md">
                     <div class="mb-3 flex items-center justify-between">
                         <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
                             <flux:icon :icon="$item['heroicon']" class="h-4 w-4" />

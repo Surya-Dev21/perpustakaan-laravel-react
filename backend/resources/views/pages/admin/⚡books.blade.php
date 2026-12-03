@@ -259,11 +259,11 @@ new #[Layout('layouts::admin')] #[Title('Kelola Buku - Perpustakaan')] class ext
             </div>
 
             <div class="flex gap-2">
-                <a href="{{ route('admin.categories') }}" class="btn-outline">
+                <a href="{{ route('admin.categories') }}" wire:navigate class="btn-outline">
                     <flux:icon.tag class="h-4 w-4" />
                     Kelola Kategori
                 </a>
-                <a href="{{ route('admin.books.create') }}" class="btn-primary">
+                <a href="{{ route('admin.books.create') }}" wire:navigate class="btn-primary">
                     <flux:icon.plus class="h-4 w-4" />
                     Tambah Buku
                 </a>
@@ -371,7 +371,7 @@ new #[Layout('layouts::admin')] #[Title('Kelola Buku - Perpustakaan')] class ext
                                             <flux:icon.eye class="h-3.5 w-3.5" />
                                             Detail
                                         </button>
-                                        <a href="{{ route('admin.books.edit', $book['id']) }}" class="btn-outline btn-sm">
+                                        <a href="{{ route('admin.books.edit', $book['id']) }}" wire:navigate class="btn-outline btn-sm">
                                             <flux:icon.pencil-square class="h-3.5 w-3.5" />
                                             Edit
                                         </a>

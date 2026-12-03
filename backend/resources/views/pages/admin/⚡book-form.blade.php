@@ -119,7 +119,7 @@ new #[Layout('layouts::admin')] #[Title('Form Buku - Perpustakaan')] class exten
                     {{ $isEdit ? 'Perbarui metadata buku, kuantitas stok, dan kategori.' : 'Lengkapi informasi metadata buku ke dalam katalog perpustakaan.' }}
                 </p>
             </div>
-            <a href="{{ route('admin.books') }}" class="btn-outline">
+            <a href="{{ route('admin.books') }}" wire:navigate class="btn-outline">
                 <flux:icon.arrow-left class="h-4 w-4" />
                 Kembali
             </a>
@@ -202,7 +202,7 @@ new #[Layout('layouts::admin')] #[Title('Form Buku - Perpustakaan')] class exten
             </div>
 
             <div class="flex justify-end gap-2 border-t pt-4">
-                <a href="{{ route('admin.books') }}" class="btn-outline">Batal</a>
+                <a href="{{ route('admin.books') }}" wire:navigate class="btn-outline">Batal</a>
                 <button type="submit" class="btn-primary" wire:loading.attr="disabled" wire:target="save">
                     <flux:icon.check class="h-4 w-4" />
                     <span wire:loading.remove wire:target="save">{{ $isEdit ? 'Simpan Perubahan' : 'Tambah Buku' }}</span>
