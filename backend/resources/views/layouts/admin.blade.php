@@ -95,33 +95,67 @@
                 >
                     Riwayat
                 </flux:sidebar.item>
-            </flux:sidebar.nav>
 
-            <flux:sidebar.spacer />
-
-            <flux:sidebar.nav>
                 <flux:sidebar.item
-                    icon="arrow-top-right-on-square"
+                    icon="cog-6-tooth"
                     wire:navigate
-                    href="{{ route('katalog') }}"
+                    href="{{ route('admin.settings') }}"
+                    :current="request()->routeIs('admin.settings')"
                 >
-                    Lihat Katalog
+                    Settings
                 </flux:sidebar.item>
             </flux:sidebar.nav>
         </flux:sidebar>
 
         <flux:header sticky class="border-b border-border bg-background/95 backdrop-blur">
             <flux:sidebar.toggle class="lg:hidden" icon="bars-2" inset="left" />
+            <span class="ms-2 text-sm font-semibold text-foreground">Dashboard</span>
 
             <flux:spacer />
 
-            <form method="POST" action="{{ route('logout') }}" class="shrink-0">
-                @csrf
-                <button type="submit" class="btn-outline btn-sm">
-                    <flux:icon.arrow-right-start-on-rectangle class="h-4 w-4" />
-                    <span>Logout</span>
-                </button>
-            </form>
+            <div class="flex items-center gap-1">
+                <flux:button
+                    x-data
+                    x-on:click="$flux.dark = ! $flux.dark"
+                    icon="moon"
+                    variant="subtle"
+                    aria-label="Toggle dark mode"
+                />
+
+                <flux:button icon="bell" variant="subtle" aria-label="Notifikasi" />
+
+                <flux:dropdown hover position="bottom" align="end">
+                    <flux:button variant="ghost" class="gap-2">
+                        <flux:avatar name="{{ auth()->user()->username ?? 'Admin' }}" size="sm" />
+                        <span class="hidden text-sm font-medium md:inline">
+                            {{ auth()->user()->username ?? 'Admin' }}
+                        </span>
+                        <flux:icon.chevron-down class="size-4 text-muted-foreground" />
+                    </flux:button>
+
+                    <flux:menu>
+                        <div class="px-3 py-2">
+                            <p class="text-sm font-semibold">{{ auth()->user()->username ?? 'Admin' }}</p>
+                            <p class="truncate text-xs text-muted-foreground">{{ auth()->user()->email }}</p>
+                        </div>
+
+                        <flux:menu.separator />
+
+                        <flux:menu.item icon="cog-6-tooth" href="{{ route('admin.settings') }}" wire:navigate>
+                            Profil Admin
+                        </flux:menu.item>
+
+                        <flux:menu.separator />
+
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <flux:menu.item as="button" type="submit" variant="danger" icon="arrow-right-start-on-rectangle" class="w-full">
+                                Logout
+                            </flux:menu.item>
+                        </form>
+                    </flux:menu>
+                </flux:dropdown>
+            </div>
         </flux:header>
 
         <flux:main>

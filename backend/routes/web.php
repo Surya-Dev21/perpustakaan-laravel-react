@@ -42,4 +42,5 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::livewire('/peminjaman', 'pages::admin.loans')->name('loans');
     Route::livewire('/pengembalian', 'pages::admin.returns')->name('returns');
     Route::livewire('/riwayat', 'pages::admin.history')->name('history');
+    Route::livewire('/settings', 'pages::admin.settings')->name('settings');
 });
