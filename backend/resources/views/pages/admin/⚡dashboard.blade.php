@@ -112,7 +112,7 @@ new #[Layout('layouts::admin')] #[Title('Dashboard Admin - Perpustakaan')] class
 <div>
     <div class="mx-auto max-w-7xl">
         <header
-            class="mb-8 flex flex-wrap items-center justify-between gap-4"
+            class="mb-7 flex flex-wrap items-center justify-between gap-4"
             x-data="{ time: '' }"
             x-init="time = new Date().toLocaleString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' }); setInterval(() => { time = new Date().toLocaleString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' }); }, 1000)"
         >
@@ -122,7 +122,7 @@ new #[Layout('layouts::admin')] #[Title('Dashboard Admin - Perpustakaan')] class
             </div>
         </header>
 
-        <section class="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+        <section class="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 xl:gap-5">
             @php
                 $metricCards = [
                     ['key' => 'total_judul_buku', 'label' => 'Total Judul Buku', 'sub' => 'Katalog judul terdaftar', 'icon' => 'bg-blue-50 text-blue-600 dark:bg-blue-950/40 dark:text-blue-400', 'heroicon' => 'book-open'],
@@ -134,7 +134,7 @@ new #[Layout('layouts::admin')] #[Title('Dashboard Admin - Perpustakaan')] class
             @endphp
 
             @foreach ($metricCards as $metric)
-                <flux:card class="p-5">
+                <flux:card class="p-5 shadow-sm dark:shadow-none sm:p-6">
                     <div class="flex items-center gap-4">
                         <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl {{ $metric['icon'] }}">
                             <flux:icon :icon="$metric['heroicon']" class="h-5 w-5" />
@@ -142,23 +142,23 @@ new #[Layout('layouts::admin')] #[Title('Dashboard Admin - Perpustakaan')] class
                         <div class="min-w-0">
                             <p class="text-xs font-semibold text-muted-foreground">{{ $metric['label'] }}</p>
                             <p class="text-2xl font-bold {{ $metric['key'] === 'stok_habis' ? 'text-red-600 dark:text-red-400' : '' }}">{{ $stats[$metric['key']] }}</p>
-                            <p class="truncate text-[11px] text-muted-foreground/80">{{ $metric['sub'] }}</p>
+                            <p class="truncate text-[11px] text-muted-foreground">{{ $metric['sub'] }}</p>
                         </div>
                     </div>
                 </flux:card>
             @endforeach
         </section>
 
-        <section class="mt-6 grid gap-6 lg:grid-cols-2">
-            <flux:card class="p-5">
+        <section class="mt-6 grid gap-5 lg:grid-cols-2 xl:gap-6">
+            <flux:card class="p-5 shadow-sm dark:shadow-none sm:p-6">
                 <flux:heading size="lg">Pengguna Paling Aktif</flux:heading>
                 <flux:text class="mt-1 text-sm">5 pengguna dengan peminjaman terbanyak.</flux:text>
 
                 <div class="mt-4 space-y-3">
                     @forelse ($topUsers as $index => $user)
-                        <div class="flex items-center justify-between gap-3">
+                        <div class="flex items-center justify-between gap-3 border-b border-border/60 py-2.5 last:border-0 last:pb-0 first:pt-0">
                             <div class="flex min-w-0 items-center gap-3">
-                                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-semibold">
+                                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary">
                                     {{ $index + 1 }}
                                 </span>
                                 <span class="truncate text-sm font-medium">{{ $user['name'] }}</span>
@@ -166,20 +166,22 @@ new #[Layout('layouts::admin')] #[Title('Dashboard Admin - Perpustakaan')] class
                             <flux:badge color="zinc">{{ $user['total'] }} pinjam</flux:badge>
                         </div>
                     @empty
-                        <flux:text class="text-sm text-muted-foreground">Belum ada data peminjaman.</flux:text>
+                        <div class="rounded-lg border border-dashed border-border/70 bg-muted/20 px-4 py-5 text-center text-sm text-muted-foreground">
+                            Belum ada data peminjaman.
+                        </div>
                     @endforelse
                 </div>
             </flux:card>
 
-            <flux:card class="p-5">
+            <flux:card class="p-5 shadow-sm dark:shadow-none sm:p-6">
                 <flux:heading size="lg">Buku Paling Sering Dipinjam</flux:heading>
                 <flux:text class="mt-1 text-sm">5 buku dengan frekuensi peminjaman tertinggi.</flux:text>
 
                 <div class="mt-4 space-y-3">
                     @forelse ($topBooks as $index => $book)
-                        <div class="flex items-center justify-between gap-3">
+                        <div class="flex items-center justify-between gap-3 border-b border-border/60 py-2.5 last:border-0 last:pb-0 first:pt-0">
                             <div class="flex min-w-0 items-center gap-3">
-                                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-semibold">
+                                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary">
                                     {{ $index + 1 }}
                                 </span>
                                 <span class="truncate text-sm font-medium">{{ $book['title'] }}</span>
@@ -187,17 +189,20 @@ new #[Layout('layouts::admin')] #[Title('Dashboard Admin - Perpustakaan')] class
                             <flux:badge color="zinc">{{ $book['total'] }} pinjam</flux:badge>
                         </div>
                     @empty
-                        <flux:text class="text-sm text-muted-foreground">Belum ada data peminjaman.</flux:text>
+                        <div class="rounded-lg border border-dashed border-border/70 bg-muted/20 px-4 py-5 text-center text-sm text-muted-foreground">
+                            Belum ada data peminjaman.
+                        </div>
                     @endforelse
                 </div>
             </flux:card>
         </section>
 
-        <section class="mt-6 grid gap-6 lg:grid-cols-2">
-            <flux:card class="p-5">
+        <section class="mt-6 grid gap-5 lg:grid-cols-2 xl:gap-6">
+            <flux:card class="p-5 shadow-sm dark:shadow-none sm:p-6">
                 <flux:heading size="lg">Peminjaman per Bulan</flux:heading>
+                <flux:text class="mt-1 text-xs text-muted-foreground">Total transaksi peminjaman dalam 6 bulan terakhir.</flux:text>
                 <div
-                    class="mt-4 h-64"
+                    class="mt-5 h-60 xl:h-64"
                     x-data="lineChart({
                         labels: @js(collect($monthlyLoans)->pluck('label')->all()),
                         values: @js(collect($monthlyLoans)->pluck('total')->all()),
@@ -208,10 +213,11 @@ new #[Layout('layouts::admin')] #[Title('Dashboard Admin - Perpustakaan')] class
                 </div>
             </flux:card>
 
-            <flux:card class="p-5">
+            <flux:card class="p-5 shadow-sm dark:shadow-none sm:p-6">
                 <flux:heading size="lg">Visitors 14 Hari</flux:heading>
+                <flux:text class="mt-1 text-xs text-muted-foreground">Jumlah sesi aktif per hari.</flux:text>
                 <div
-                    class="mt-4 h-64"
+                    class="mt-5 h-60 xl:h-64"
                     x-data="lineChart({
                         labels: @js(collect($visitorTrend)->pluck('label')->all()),
                         values: @js(collect($visitorTrend)->pluck('total')->all()),
@@ -222,10 +228,11 @@ new #[Layout('layouts::admin')] #[Title('Dashboard Admin - Perpustakaan')] class
                 </div>
             </flux:card>
 
-            <flux:card class="p-5 lg:col-span-2">
+            <flux:card class="p-5 shadow-sm dark:shadow-none lg:col-span-2 sm:p-6">
                 <flux:heading size="lg">Browser</flux:heading>
+                <flux:text class="mt-1 text-xs text-muted-foreground">Distribusi browser dari sesi yang tercatat.</flux:text>
                 <div
-                    class="mt-4 h-64"
+                    class="mt-5 h-60 xl:h-64"
                     x-data="barChart({
                         labels: @js(array_keys($browserStats)),
                         values: @js(array_values($browserStats)),
