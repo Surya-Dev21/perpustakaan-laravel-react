@@ -1,0 +1,61 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Peminjaman;
+use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
+
+class LoanController extends Controller
+{
+    public function index()
+    {
+        $loans = Peminjaman::with(['user', 'buku'])
+            ->whereNull('tgl_pengembalian')
+            ->orderBy('batas_peminjaman')
+            ->get()
+            ->map(function (Peminjaman $p) {
+                $batas = Carbon::parse($p->batas_peminjaman);
+                $hari = (int) now()->startOfDay()->diffInDays($batas, false);
+
+                return [
+                    'id' => $p->id,
+                    'user_nama' => $p->user?->username ?? '-',
+                    'user_email' => $p->user?->email ?? '-',
+                    'judul' => $p->buku?->judul ?? '-',
+                    'isbn' => $p->buku?->isbn ?? '-',
+                    'tgl_peminjaman' => Carbon::parse($p->tgl_peminjaman)->format('d M Y'),
+                    'batas_peminjaman' => $batas->format('d M Y'),
+                    'hari' => $hari,
+                    'terlambat' => $hari < 0,
+                ];
+            });
+
+        return view('admin.loans.index', compact('loans'));
+    }
+
+    public function return(Request $request, Peminjaman $peminjaman)
+    {
+        if (! $peminjaman || $peminjaman->tgl_pengembalian) {
+            return back()->with('error', 'Data peminjaman tidak ditemukan atau sudah dikembalikan.');
+        }
+
+        $peminjaman->update(['tgl_pengembalian' => now()->toDateString()]);
+
+        return back()->with('success', "Peminjaman \"{$peminjaman->buku?->judul}\" oleh {$peminjaman->user?->username} berhasil diproses.");
+    }
+
+    public function extend(Request $request, Peminjaman $peminjaman)
+    {
+        if (! $peminjaman || $peminjaman->tgl_pengembalian) {
+            return back()->with('error', 'Data peminjaman tidak ditemukan atau sudah dikembalikan.');
+        }
+
+        $peminjaman->update([
+            'batas_peminjaman' => Carbon::parse($peminjaman->batas_peminjaman)->addDays(7)->toDateString(),
+        ]);
+
+        return back()->with('success', 'Batas peminjaman berhasil diperpanjang 7 hari.');
+    }
+}
