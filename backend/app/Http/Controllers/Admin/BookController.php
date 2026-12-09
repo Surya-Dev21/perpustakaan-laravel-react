@@ -55,8 +55,15 @@ class BookController extends Controller
                 'stok' => (int) $b->stok,
                 'stok_tersedia' => $tersedia,
                 'status_ketersediaan' => $tersedia > 0 ? 'Tersedia' : 'Habis',
+                'cover_id' => $b->cover_id,
             ];
         })->all();
+
+        $statusCounts = [
+            'all' => count($books),
+            'tersedia' => count(array_filter($books, fn ($b) => $b['stok_tersedia'] > 0)),
+            'habis' => count(array_filter($books, fn ($b) => $b['stok_tersedia'] === 0)),
+        ];
 
         if (in_array($statusFilter, ['tersedia', 'habis'], true)) {
             $target = $statusFilter;
@@ -80,7 +87,7 @@ class BookController extends Controller
 
         return view('admin.books.index', compact(
             'paginator', 'categories', 'search', 'kategoriFilter', 'statusFilter',
-            'sortBy', 'order', 'perPage'
+            'sortBy', 'order', 'perPage', 'statusCounts'
         ));
     }
 
@@ -88,7 +95,7 @@ class BookController extends Controller
     {
         $kategoris = Kategori::orderBy('nama_kategori')->get();
 
-        return view('admin.books.form', compact('kategoris'));
+        return view('admin.books.form', compact('kategoris'))->with('isEdit', false);
     }
 
     public function store(Request $request)
@@ -104,7 +111,7 @@ class BookController extends Controller
     {
         $kategoris = Kategori::orderBy('nama_kategori')->get();
 
-        return view('admin.books.form', compact('buku', 'kategoris'));
+        return view('admin.books.form', compact('buku', 'kategoris'))->with('isEdit', true);
     }
 
     public function update(Request $request, Buku $buku)
@@ -125,33 +132,58 @@ class BookController extends Controller
         return redirect()->route('admin.books')->with('success', 'Data buku berhasil diperbarui.');
     }
 
-    public function destroy(Buku $buku)
+    public function destroy(Request $request, Buku $buku)
     {
         if (Peminjaman::where('buku_id', $buku->id)->whereNull('tgl_pengembalian')->exists()) {
-            return back()->with('error', 'Buku sedang dipinjam dan tidak dapat dihapus.');
+            $message = 'Buku sedang dipinjam dan tidak dapat dihapus.';
+
+            return $request->expectsJson()
+                ? response()->json(['message' => $message], 422)
+                : back()->with('error', $message);
         }
 
         if (Peminjaman::where('buku_id', $buku->id)->exists()) {
-            return back()->with('error', 'Buku memiliki riwayat peminjaman dan tidak dapat dihapus.');
+            $message = 'Buku memiliki riwayat peminjaman dan tidak dapat dihapus.';
+
+            return $request->expectsJson()
+                ? response()->json(['message' => $message], 422)
+                : back()->with('error', $message);
         }
 
         $judul = $buku->judul;
         $buku->delete();
 
-        return back()->with('success', "Buku \"{$judul}\" berhasil dihapus.");
+        $message = "Buku \"{$judul}\" berhasil dihapus.";
+
+        return $request->expectsJson()
+            ? response()->json(['message' => $message])
+            : back()->with('success', $message);
     }
 
     public function updateStock(Request $request, Buku $buku)
     {
         $validated = $request->validate([
-            'stok' => ['required', 'numeric', 'min:0'],
+            'stok' => ['required', 'integer', 'min:0'],
         ], [
             'stok.required' => 'Jumlah stok wajib diisi.',
-            'stok.numeric' => 'Jumlah stok harus berupa angka.',
+            'stok.integer' => 'Jumlah stok harus berupa angka bulat.',
             'stok.min' => 'Jumlah stok tidak boleh negatif.',
         ]);
 
         $buku->update(['stok' => (int) $validated['stok']]);
+
+        $dipinjam = Peminjaman::where('buku_id', $buku->id)->whereNull('tgl_pengembalian')->count();
+        $stokTersedia = max(0, (int) $buku->stok - $dipinjam);
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'message' => "Stok \"{$buku->judul}\" diperbarui menjadi {$buku->stok}.",
+                'stok' => (int) $buku->stok,
+                'stok_tersedia' => $stokTersedia,
+                'dipinjam' => $dipinjam,
+                'status_ketersediaan' => $stokTersedia > 0 ? 'Tersedia' : 'Habis',
+            ]);
+        }
 
         return back()->with('success', 'Stok berhasil diperbarui.');
     }

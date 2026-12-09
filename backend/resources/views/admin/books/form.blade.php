@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', '{{ $isEdit ? 'Ubah Informasi Buku' : 'Tambah Buku Baru' }}')
+@section('title', $isEdit ? 'Ubah Informasi Buku' : 'Tambah Buku Baru')
 
 @section('content')
 <div class="mx-auto max-w-4xl">
