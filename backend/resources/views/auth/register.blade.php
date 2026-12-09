@@ -1,3 +1,8 @@
+@extends('layouts.app')
+
+@section('title', 'Daftar - Perpustakaan')
+
+@section('content')
 <div class="flex min-h-screen items-center justify-center bg-gradient-to-br from-slate-100 via-background to-blue-50 px-4 py-10">
     <div class="w-full max-w-md">
         <div class="mb-6 text-center">
@@ -60,3 +65,4 @@
         </div>
     </div>
 </div>
+@endsection
