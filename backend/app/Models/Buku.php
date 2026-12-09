@@ -36,4 +36,21 @@ class Buku extends Model
     {
         return $this->stok_tersedia > 0 ? 'Tersedia' : 'Habis';
     }
+
+    /**
+     * URL sampul buku dari Open Library.
+     * Prioritas cover_id (paling akurat), lalu ISBN sebagai cadangan.
+     */
+    public function coverUrl(string $size = 'M'): ?string
+    {
+        if (filled($this->cover_id)) {
+            return "https://covers.openlibrary.org/b/id/{$this->cover_id}-{$size}.jpg?default=false";
+        }
+
+        $isbn = preg_replace('/[^0-9X]/i', '', (string) $this->isbn);
+
+        return $isbn !== ''
+            ? "https://covers.openlibrary.org/b/isbn/{$isbn}-{$size}.jpg?default=false"
+            : null;
+    }
 }

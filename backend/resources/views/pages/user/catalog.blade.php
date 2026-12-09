@@ -47,8 +47,16 @@
                 @foreach ($books as $book)
                     <article class="card flex flex-col overflow-hidden">
                         <div class="flex h-52 items-center justify-center bg-muted/40">
-                            @if ($book['cover_id'])
-                                <img src="https://covers.openlibrary.org/b/id/{{ $book['cover_id'] }}-M.jpg?default=false" alt="{{ $book['judul'] }}" class="h-full w-full object-contain p-2">
+                            @php
+                                $coverSrc = $book['cover_url'] ?? null;
+                            @endphp
+                            @if ($coverSrc)
+                                <img src="{{ $coverSrc }}"
+                                     alt="{{ $book['judul'] }}"
+                                     loading="lazy"
+                                     onerror="this.style.display='none'; this.nextElementSibling?.classList.remove('hidden');"
+                                     class="h-full w-full object-contain p-2">
+                                <span class="hidden text-xs text-muted-foreground">Tidak ada cover</span>
                             @else
                                 <span class="text-xs text-muted-foreground">Tidak ada cover</span>
                             @endif

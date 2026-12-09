@@ -129,9 +129,21 @@
                             class="hover:bg-slate-50/70 dark:hover:bg-slate-700/40 transition-colors">
                             <td class="min-w-[240px] max-w-[320px] px-4 py-3">
                                 <div class="flex items-center gap-3.5">
-                                    <span class="h-14 w-10 shrink-0 rounded-lg flex items-center justify-center p-1 text-center text-[9px] font-bold uppercase leading-tight text-white select-none {{ $coverColors[$book['id'] % count($coverColors)] }}" aria-hidden="true">
-                                        {{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::limit(\Illuminate\Support\Str::before(trim($book['judul']), ' '), 7, '')) }}
-                                    </span>
+                                    @php
+                                        $coverSrc = $book['cover_url'] ?? null;
+                                    @endphp
+                                    <div class="relative h-14 w-10 shrink-0 overflow-hidden rounded-lg {{ $coverColors[$book['id'] % count($coverColors)] }}">
+                                        <span class="flex h-full w-full items-center justify-center p-1 text-center text-[9px] font-bold uppercase leading-tight text-white select-none" aria-hidden="true">
+                                            {{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::limit(\Illuminate\Support\Str::before(trim($book['judul']), ' '), 7, '')) }}
+                                        </span>
+                                        @if ($coverSrc)
+                                            <img src="{{ $coverSrc }}"
+                                                 alt="Sampul {{ $book['judul'] }}"
+                                                 loading="lazy"
+                                                 onerror="this.remove()"
+                                                 class="absolute inset-0 h-full w-full object-cover">
+                                        @endif
+                                    </div>
                                     <div class="flex min-w-0 flex-col gap-0.5">
                                         <span class="font-semibold text-slate-900 dark:text-slate-50">{{ $book['judul'] }}</span>
                                         <span class="text-xs text-slate-500 dark:text-slate-400">oleh {{ $book['penulis'] }}</span>

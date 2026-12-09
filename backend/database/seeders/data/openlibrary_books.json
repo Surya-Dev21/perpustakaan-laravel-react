@@ -1,0 +1,902 @@
+[
+    {
+        "isbn": "9780735605053",
+        "judul": "Code",
+        "penulis": "Charles Petzold",
+        "penerbit": "Microsoft Press",
+        "tahun_terbit": 1999,
+        "cover_id": 11346602,
+        "kategori": "Teknologi"
+    },
+    {
+        "isbn": "9780077079369",
+        "judul": "Software Engineering",
+        "penulis": "Roger S. Pressman",
+        "penerbit": "McGraw-Hill Publishing Co.",
+        "tahun_terbit": 1994,
+        "cover_id": 66463,
+        "kategori": "Teknologi"
+    },
+    {
+        "isbn": "9780805309003",
+        "judul": "Computer science",
+        "penulis": "J. Glenn Brookshear",
+        "penerbit": "Benjamin\/Cummings Pub. Co.",
+        "tahun_terbit": 1985,
+        "cover_id": 15138149,
+        "kategori": "Teknologi"
+    },
+    {
+        "isbn": "9780321210265",
+        "judul": "Software Engineering 7",
+        "penulis": "Ian Sommerville",
+        "penerbit": "Pearson\/Addison-Wesley",
+        "tahun_terbit": 2004,
+        "cover_id": 193043,
+        "kategori": "Teknologi"
+    },
+    {
+        "isbn": "9780120121403",
+        "judul": "Advances in computers.",
+        "penulis": "Marvin V. Zelkowitz",
+        "penerbit": "Academic Press",
+        "tahun_terbit": 1995,
+        "cover_id": 8666254,
+        "kategori": "Teknologi"
+    },
+    {
+        "isbn": "9780120121625",
+        "judul": "Advances in Computers, Volume 62",
+        "penulis": "Marvin V. Zelkowitz",
+        "penerbit": "Academic Press",
+        "tahun_terbit": 2004,
+        "cover_id": 1094427,
+        "kategori": "Teknologi"
+    },
+    {
+        "isbn": "9789043002172",
+        "judul": "Design Patterns",
+        "penulis": "Erich Gamma",
+        "penerbit": "Addison-Wesley",
+        "tahun_terbit": 2000,
+        "cover_id": 14596707,
+        "kategori": "Teknologi"
+    },
+    {
+        "isbn": "9788131700075",
+        "judul": "Design Patterns: Elements of Reusable Object-Oriented Software (Addison-Wesley Professional Computing Series)",
+        "penulis": "Erich Gamma",
+        "penerbit": "AW",
+        "tahun_terbit": 1995,
+        "cover_id": 8764627,
+        "kategori": "Teknologi"
+    },
+    {
+        "isbn": "9781305075771",
+        "judul": "Invitation to Computer Science - Standalone book",
+        "penulis": "G. Michael Schneider",
+        "penerbit": "Cengage Learning",
+        "tahun_terbit": 2015,
+        "cover_id": 8962206,
+        "kategori": "Teknologi"
+    },
+    {
+        "isbn": "9781418836542",
+        "judul": "Invitation to computer science",
+        "penulis": "G. Michael Schneider",
+        "penerbit": "Thomson Course Technology",
+        "tahun_terbit": 2007,
+        "cover_id": 15125708,
+        "kategori": "Teknologi"
+    },
+    {
+        "isbn": "9780716772842",
+        "judul": "Mathematical Structures for Computer Science",
+        "penulis": "Judith L. Gersting",
+        "penerbit": "W. H. Freeman and Company",
+        "tahun_terbit": 2006,
+        "cover_id": 15472723,
+        "kategori": "Teknologi"
+    },
+    {
+        "isbn": "9783446154971",
+        "judul": "Programmieren in C. ANSI C (2. A.). Mit dem C- Reference Manual.",
+        "penulis": "Brian W. Kernighan",
+        "penerbit": "Hanser Fachbuch",
+        "tahun_terbit": 1990,
+        "cover_id": 1007688,
+        "kategori": "Teknologi"
+    },
+    {
+        "isbn": "9787115156174",
+        "judul": "人月神话",
+        "penulis": "Frederick P. Brooks",
+        "penerbit": "Ren min you dian chu ban she",
+        "tahun_terbit": 2007,
+        "cover_id": 8775413,
+        "kategori": "Teknologi"
+    },
+    {
+        "isbn": "9780201835953",
+        "judul": "The Mythical Man-Month",
+        "penulis": "Frederick P. Brooks",
+        "penerbit": "Addison-Wesley Professional",
+        "tahun_terbit": 1995,
+        "cover_id": 10653425,
+        "kategori": "Teknologi"
+    },
+    {
+        "isbn": "9780132119160",
+        "judul": "Mythical Man-Month, Anniversary Edition",
+        "penulis": "Frederick P. Brooks",
+        "penerbit": "Addison Wesley",
+        "tahun_terbit": 1995,
+        "cover_id": 15178083,
+        "kategori": "Teknologi"
+    },
+    {
+        "isbn": "9780321278616",
+        "judul": "Java Software Solutions",
+        "penulis": "Lewis, John",
+        "penerbit": "Not Avail",
+        "tahun_terbit": 2004,
+        "cover_id": 1176390,
+        "kategori": "Teknologi"
+    },
+    {
+        "isbn": "9780997316025",
+        "judul": "Computer Science Distilled",
+        "penulis": "Wladston Ferreira Filho",
+        "penerbit": "Code Energy LLC",
+        "tahun_terbit": 2017,
+        "cover_id": 10859200,
+        "kategori": "Teknologi"
+    },
+    {
+        "isbn": "9780070664371",
+        "judul": "Numerical methods for engineers",
+        "penulis": "Steven C. Chapra",
+        "penerbit": "McGraw-Hill",
+        "tahun_terbit": 1985,
+        "cover_id": 13255826,
+        "kategori": "Teknologi"
+    },
+    {
+        "isbn": "9780070854673",
+        "judul": "Operating Systems (Computer Science)",
+        "penulis": "Stuart E. Madnick",
+        "penerbit": "McGraw-Hill Education (ISE Editions)",
+        "tahun_terbit": 1978,
+        "cover_id": 15160205,
+        "kategori": "Teknologi"
+    },
+    {
+        "isbn": "9780074632734",
+        "judul": "Operating systems",
+        "penulis": "Stuart E. Madnick",
+        "penerbit": "McGraw-Hill",
+        "tahun_terbit": 1974,
+        "cover_id": 10528456,
+        "kategori": "Teknologi"
+    },
+    {
+        "isbn": "9781907155123",
+        "judul": "Sciencia",
+        "penulis": "Burkard Polster",
+        "penerbit": "Wooden",
+        "tahun_terbit": 2011,
+        "cover_id": 10508348,
+        "kategori": "Sains"
+    },
+    {
+        "isbn": "9780802778994",
+        "judul": "Sciencia: Mathematics, Physics, Chemistry, Biology, and Astronomy for All (Wooden Books)",
+        "penulis": "Burkard Polster",
+        "penerbit": "Walker & Company",
+        "tahun_terbit": 2011,
+        "cover_id": 7374380,
+        "kategori": "Sains"
+    },
+    {
+        "isbn": "9781119114727",
+        "judul": "Astrochemistry",
+        "penulis": "Andrew M. Shaw",
+        "penerbit": "Wiley & Sons, Limited, John",
+        "tahun_terbit": 2021,
+        "cover_id": 12439584,
+        "kategori": "Sains"
+    },
+    {
+        "isbn": "9781921209222",
+        "judul": "Scientifica",
+        "penulis": "Allan R. Glanville",
+        "penerbit": "Millennium House Pty Ltd",
+        "tahun_terbit": 2008,
+        "cover_id": 8778194,
+        "kategori": "Sains"
+    },
+    {
+        "isbn": "9780823025404",
+        "judul": "Illustrating for science",
+        "penulis": "George V. Kelvin",
+        "penerbit": "Watson-Guptill",
+        "tahun_terbit": 1992,
+        "cover_id": 10499736,
+        "kategori": "Sains"
+    },
+    {
+        "isbn": "9780309038416",
+        "judul": "Fundamental Physics and Chemistry",
+        "penulis": "National Research Council (US)",
+        "penerbit": "National Academies Press",
+        "tahun_terbit": 1988,
+        "cover_id": 5402716,
+        "kategori": "Sains"
+    },
+    {
+        "isbn": "9780387495750",
+        "judul": "The Gaither's dictionary of scientific quotations",
+        "penulis": "Carl C. Gaither",
+        "penerbit": "Springer",
+        "tahun_terbit": 2008,
+        "cover_id": 8652676,
+        "kategori": "Sains"
+    },
+    {
+        "isbn": "9781461411130",
+        "judul": "Gaither's dictionary of scientific quotations",
+        "penulis": "Carl C. Gaither",
+        "penerbit": "Springer",
+        "tahun_terbit": 2012,
+        "cover_id": 9906939,
+        "kategori": "Sains"
+    },
+    {
+        "isbn": "9780825146251",
+        "judul": "Top shelf.",
+        "penulis": "Brian Pressley",
+        "penerbit": "J. Weston Walch",
+        "tahun_terbit": 2003,
+        "cover_id": 12661475,
+        "kategori": "Sains"
+    },
+    {
+        "isbn": "9780825146275",
+        "judul": "Top Shelf",
+        "penulis": "Walch",
+        "penerbit": "Walch Pub.",
+        "tahun_terbit": 2003,
+        "cover_id": 2656650,
+        "kategori": "Sains"
+    },
+    {
+        "isbn": "9781441916464",
+        "judul": "Cosmic Biology How Life Could Evolve On Other Worlds",
+        "penulis": "Louis N. Irwin",
+        "penerbit": "Praxis Publications Inc",
+        "tahun_terbit": 2011,
+        "cover_id": 7506225,
+        "kategori": "Sains"
+    },
+    {
+        "isbn": "9781497374331",
+        "judul": "Sciences of the ancient Hindus",
+        "penulis": "Alok Kumar",
+        "penerbit": "Createspace Independent Publishing Platform",
+        "tahun_terbit": 2014,
+        "cover_id": 12769521,
+        "kategori": "Sains"
+    },
+    {
+        "isbn": "9780679444787",
+        "judul": "The  order of things",
+        "penulis": "Barbara Ann Kipfer",
+        "penerbit": "Random House",
+        "tahun_terbit": 1998,
+        "cover_id": 418522,
+        "kategori": "Sains"
+    },
+    {
+        "isbn": "9780375719691",
+        "judul": "The Order of Things",
+        "penulis": "Barbara Ann Kipfer",
+        "penerbit": "Random House Reference",
+        "tahun_terbit": 2001,
+        "cover_id": 229299,
+        "kategori": "Sains"
+    },
+    {
+        "isbn": "9780609801093",
+        "judul": "The complete home learning sourcebook",
+        "penulis": "Rebecca Rupp",
+        "penerbit": "Three Rivers Press",
+        "tahun_terbit": 1998,
+        "cover_id": 6805500,
+        "kategori": "Sains"
+    },
+    {
+        "isbn": "9780738610948",
+        "judul": "CLEP natural sciences",
+        "penulis": "Laurie Callihan",
+        "penerbit": "Research & Education Association",
+        "tahun_terbit": 2013,
+        "cover_id": 12465423,
+        "kategori": "Sains"
+    },
+    {
+        "isbn": "9781743634585",
+        "judul": "365 incredible science experiments",
+        "penulis": "Estelle Longfield",
+        "penerbit": "Hinkler",
+        "tahun_terbit": 2013,
+        "cover_id": 12997969,
+        "kategori": "Sains"
+    },
+    {
+        "isbn": "9781592577965",
+        "judul": "The complete idiot's guide to the science of everything",
+        "penulis": "Miller, Steve",
+        "penerbit": "Alpha",
+        "tahun_terbit": 2008,
+        "cover_id": 8630542,
+        "kategori": "Sains"
+    },
+    {
+        "isbn": "9783540439882",
+        "judul": "Intelligent life in the universe",
+        "penulis": "P. Ulmschneider",
+        "penerbit": "Springer-Verlag",
+        "tahun_terbit": 2003,
+        "cover_id": 8663732,
+        "kategori": "Sains"
+    },
+    {
+        "isbn": "9780717212224",
+        "judul": "The new book of popular science.",
+        "penulis": "Grolier Incorporated",
+        "penerbit": "Grolier",
+        "tahun_terbit": 2000,
+        "cover_id": 6936497,
+        "kategori": "Sains"
+    },
+    {
+        "isbn": "9780062696120",
+        "judul": "Brave New World",
+        "penulis": "Aldous Huxley",
+        "penerbit": "Harper",
+        "tahun_terbit": 2017,
+        "cover_id": 14353196,
+        "kategori": "Sejarah"
+    },
+    {
+        "isbn": "9780072417845",
+        "judul": "A history of the modern world",
+        "penulis": "R. R. Palmer",
+        "penerbit": "McGraw-Hill",
+        "tahun_terbit": 2002,
+        "cover_id": 13199662,
+        "kategori": "Sejarah"
+    },
+    {
+        "isbn": "9780393265347",
+        "judul": "Western Civilizations",
+        "penulis": "Joshua Cole",
+        "penerbit": "W. W. Norton & Company",
+        "tahun_terbit": 2015,
+        "cover_id": 10369551,
+        "kategori": "Sejarah"
+    },
+    {
+        "isbn": "9781408889930",
+        "judul": "Silk Roads",
+        "penulis": "Peter Frankopan",
+        "penerbit": "Bloomsbury Publishing Plc",
+        "tahun_terbit": 2018,
+        "cover_id": 10552150,
+        "kategori": "Sejarah"
+    },
+    {
+        "isbn": "9781665150781",
+        "judul": "The Silk Roads",
+        "penulis": "Peter Frankopan",
+        "penerbit": "Highbridge Audio and Blackstone Publishing",
+        "tahun_terbit": 2021,
+        "cover_id": 11232450,
+        "kategori": "Sejarah"
+    },
+    {
+        "isbn": "9780534600198",
+        "judul": "Western Civilization",
+        "penulis": "Jackson J. Spielvogel",
+        "penerbit": "Wadsworth Pub Co",
+        "tahun_terbit": 2002,
+        "cover_id": 5062722,
+        "kategori": "Sejarah"
+    },
+    {
+        "isbn": "9789734668465",
+        "judul": "Sapiens",
+        "penulis": "Yuval Noah Harari",
+        "penerbit": "Editura Polirom",
+        "tahun_terbit": 2017,
+        "cover_id": 8202298,
+        "kategori": "Sejarah"
+    },
+    {
+        "isbn": "9780743231497",
+        "judul": "The Clash of Civilizations",
+        "penulis": "Samuel P. Huntington",
+        "penerbit": "Free Press",
+        "tahun_terbit": 2002,
+        "cover_id": 472725,
+        "kategori": "Sejarah"
+    },
+    {
+        "isbn": "9788811599722",
+        "judul": "Lo scontro delle civilta   e il nuovo ordine mondiale",
+        "penulis": "Samuel P. Huntington",
+        "penerbit": "Garzanti",
+        "tahun_terbit": 1997,
+        "cover_id": 10255863,
+        "kategori": "Sejarah"
+    },
+    {
+        "isbn": "9781602069312",
+        "judul": "A Short History of the World",
+        "penulis": "H. G. Wells",
+        "penerbit": "Cosimo Classics",
+        "tahun_terbit": 2007,
+        "cover_id": 10209462,
+        "kategori": "Sejarah"
+    },
+    {
+        "isbn": "9781256467915",
+        "judul": "World history",
+        "penulis": "Elisabeth Gaynor Ellis",
+        "penerbit": "Pearson Prentice Hall",
+        "tahun_terbit": 2011,
+        "cover_id": 14590693,
+        "kategori": "Sejarah"
+    },
+    {
+        "isbn": "9780131930414",
+        "judul": "The ancient world",
+        "penulis": "D. Brendan Nagle",
+        "penerbit": "Pearson\/Prentice Hall",
+        "tahun_terbit": 2006,
+        "cover_id": 89043,
+        "kategori": "Sejarah"
+    },
+    {
+        "isbn": "9780199858989",
+        "judul": "Patterns of world history",
+        "penulis": "Peter Von Sivers",
+        "penerbit": "Oxford University Press",
+        "tahun_terbit": 2012,
+        "cover_id": 10346331,
+        "kategori": "Sejarah"
+    },
+    {
+        "isbn": "9780673994271",
+        "judul": "World civilizations",
+        "penulis": "Peter N. Stearns",
+        "penerbit": "HarperCollins College Publishers",
+        "tahun_terbit": 1996,
+        "cover_id": 1335599,
+        "kategori": "Sejarah"
+    },
+    {
+        "isbn": "9780385408189",
+        "judul": "A Short History of Nearly Everything",
+        "penulis": "Bill Bryson",
+        "penerbit": "Doubleday",
+        "tahun_terbit": 2003,
+        "cover_id": 12725606,
+        "kategori": "Sejarah"
+    },
+    {
+        "isbn": "9788467211054",
+        "judul": "Una breve historia de casi todo",
+        "penulis": "Bill Bryson",
+        "penerbit": "Circulo de Lectores",
+        "tahun_terbit": 2003,
+        "cover_id": 11183086,
+        "kategori": "Sejarah"
+    },
+    {
+        "isbn": "9788371779268",
+        "judul": "Świat Lodu i Ognia",
+        "penulis": "George R. R. Martin",
+        "penerbit": "Wydawnictwo Czwarta Strona",
+        "tahun_terbit": 2014,
+        "cover_id": 9684873,
+        "kategori": "Sejarah"
+    },
+    {
+        "isbn": "9780345535559",
+        "judul": "The World of Ice & Fire: The Untold History of Westeros and the Game of Thrones (A Song of Ice and Fire)",
+        "penulis": "George R. R. Martin",
+        "penerbit": "Bantam",
+        "tahun_terbit": 2014,
+        "cover_id": 8407120,
+        "kategori": "Sejarah"
+    },
+    {
+        "isbn": "9780007580910",
+        "judul": "The World of Ice & Fire",
+        "penulis": "George R. R. Martin",
+        "penerbit": "Harper Voyager",
+        "tahun_terbit": 2014,
+        "cover_id": 15126292,
+        "kategori": "Sejarah"
+    },
+    {
+        "isbn": "9781541617605",
+        "judul": "Fabric of Civilization",
+        "penulis": "Virginia Postrel",
+        "penerbit": "Basic Books",
+        "tahun_terbit": 2020,
+        "cover_id": 10513142,
+        "kategori": "Sejarah"
+    },
+    {
+        "isbn": "9780679726135",
+        "judul": "The autobiography",
+        "penulis": "Benjamin Franklin",
+        "penerbit": "Vintage Books\/Library of America",
+        "tahun_terbit": 1990,
+        "cover_id": 9755326,
+        "kategori": "Biografi"
+    },
+    {
+        "isbn": "9789002277986",
+        "judul": "Gender Queer",
+        "penulis": "Maia Kobabe",
+        "penerbit": "Davidsfonds Infodok",
+        "tahun_terbit": 2023,
+        "cover_id": 15139398,
+        "kategori": "Biografi"
+    },
+    {
+        "isbn": "9788467940473",
+        "judul": "Genero Queer",
+        "penulis": "Maia Kobabe",
+        "penerbit": "Astronave",
+        "tahun_terbit": 2020,
+        "cover_id": 10417446,
+        "kategori": "Biografi"
+    },
+    {
+        "isbn": "9781406537048",
+        "judul": "A Mind that Found Itself",
+        "penulis": "Clifford Whittingham Beers",
+        "penerbit": "Dodo Press",
+        "tahun_terbit": 2007,
+        "cover_id": 4977192,
+        "kategori": "Biografi"
+    },
+    {
+        "isbn": "9781414242668",
+        "judul": "Up From Slavery",
+        "penulis": "Booker T. Washington",
+        "penerbit": "IndyPublish.com",
+        "tahun_terbit": 2005,
+        "cover_id": 1783978,
+        "kategori": "Biografi"
+    },
+    {
+        "isbn": "9781450584555",
+        "judul": "Up From Slavery :",
+        "penulis": "Booker T. Washington",
+        "penerbit": "CreateSpace Independent Publishing Platform",
+        "tahun_terbit": 2010,
+        "cover_id": 10837929,
+        "kategori": "Biografi"
+    },
+    {
+        "isbn": "9780307263483",
+        "judul": "Unbowed",
+        "penulis": "Wangari Maathai",
+        "penerbit": "Knopf",
+        "tahun_terbit": 2006,
+        "cover_id": 10021358,
+        "kategori": "Biografi"
+    },
+    {
+        "isbn": "9781494713072",
+        "judul": "Autobiography by John Stuart Mill",
+        "penulis": "John Stuart Mill",
+        "penerbit": "CreateSpace Independent Publishing Platform",
+        "tahun_terbit": 2013,
+        "cover_id": 9033980,
+        "kategori": "Biografi"
+    },
+    {
+        "isbn": "9788863441147",
+        "judul": "Autobiografia",
+        "penulis": "John Stuart Mill",
+        "penerbit": "Casa Editrice Rocco Carabba",
+        "tahun_terbit": 2010,
+        "cover_id": 7111374,
+        "kategori": "Biografi"
+    },
+    {
+        "isbn": "9781426441295",
+        "judul": "Autobiography (Large Print Edition)",
+        "penulis": "John Stuart Mill",
+        "penerbit": "BiblioBazaar",
+        "tahun_terbit": 2006,
+        "cover_id": 1845638,
+        "kategori": "Biografi"
+    },
+    {
+        "isbn": "9780525510673",
+        "judul": "Educated",
+        "penulis": "Tara Westover",
+        "penerbit": "HarperCollins Publishers",
+        "tahun_terbit": 2018,
+        "cover_id": 11549278,
+        "kategori": "Biografi"
+    },
+    {
+        "isbn": "9783462050127",
+        "judul": "Befreit",
+        "penulis": "Tara Westover",
+        "penerbit": "Kiepenheuer & Witsch GmbH",
+        "tahun_terbit": 2018,
+        "cover_id": 10117930,
+        "kategori": "Biografi"
+    },
+    {
+        "isbn": "9788447333479",
+        "judul": "Mientras escribo",
+        "penulis": "Stephen King",
+        "penerbit": "RBA",
+        "tahun_terbit": 2004,
+        "cover_id": 10161223,
+        "kategori": "Biografi"
+    },
+    {
+        "isbn": "9780340820469",
+        "judul": "On Writing",
+        "penulis": "Stephen King",
+        "penerbit": "New English Library Ltd",
+        "tahun_terbit": 2001,
+        "cover_id": 2401549,
+        "kategori": "Biografi"
+    },
+    {
+        "isbn": "9781529033786",
+        "judul": "Crying in H Mart",
+        "penulis": "Michelle Zauner",
+        "penerbit": "Open Library Press",
+        "tahun_terbit": 2015,
+        "cover_id": 10960189,
+        "kategori": "Biografi"
+    },
+    {
+        "isbn": "9780413774743",
+        "judul": "Autobiography of A Face",
+        "penulis": "Lucy Grealy",
+        "penerbit": "Methuen",
+        "tahun_terbit": 2004,
+        "cover_id": 261860,
+        "kategori": "Biografi"
+    },
+    {
+        "isbn": "9781466805361",
+        "judul": "Night",
+        "penulis": "Elie Wiesel",
+        "penerbit": "Hill and Wang",
+        "tahun_terbit": 2011,
+        "cover_id": 8970915,
+        "kategori": "Biografi"
+    },
+    {
+        "isbn": "9788172242879",
+        "judul": "Autobiography of an Unknown Indian",
+        "penulis": "Nirad C. Chaudhuri",
+        "penerbit": "South Asia Books",
+        "tahun_terbit": 2000,
+        "cover_id": 4889488,
+        "kategori": "Biografi"
+    },
+    {
+        "isbn": "9780201155761",
+        "judul": "The autobiography of an unknown Indian",
+        "penulis": "Nirad C. Chaudhuri",
+        "penerbit": "Addison-Wesley",
+        "tahun_terbit": 1989,
+        "cover_id": 9259386,
+        "kategori": "Biografi"
+    },
+    {
+        "isbn": "9781568959634",
+        "judul": "Angela's ashes",
+        "penulis": "Frank McCourt",
+        "penerbit": "Large Print Press",
+        "tahun_terbit": 1999,
+        "cover_id": 11368476,
+        "kategori": "Biografi"
+    },
+    {
+        "isbn": "9783103973723",
+        "judul": "Die Wurzeln des Lebens",
+        "penulis": "Richard Powers",
+        "penerbit": "FISCHER, S.",
+        "tahun_terbit": 2018,
+        "cover_id": 10144462,
+        "kategori": "Fiksi"
+    },
+    {
+        "isbn": "9789025452773",
+        "judul": "Tot in de hemel",
+        "penulis": "Richard Powers",
+        "penerbit": "Atlas Contact",
+        "tahun_terbit": 2018,
+        "cover_id": 13125874,
+        "kategori": "Fiksi"
+    },
+    {
+        "isbn": "9780393356687",
+        "judul": "The Overstory",
+        "penulis": "Richard Powers",
+        "penerbit": "W. W. Norton & Company",
+        "tahun_terbit": 2019,
+        "cover_id": 8809047,
+        "kategori": "Fiksi"
+    },
+    {
+        "isbn": "9780374378493",
+        "judul": "Tuck para siempre",
+        "penulis": "Natalie Babbitt",
+        "penerbit": "Farrar, Straus, Giroux",
+        "tahun_terbit": 1991,
+        "cover_id": 3963657,
+        "kategori": "Fiksi"
+    },
+    {
+        "isbn": "9781566449854",
+        "judul": "Tuck Everlasting",
+        "penulis": "Natalie Babbitt",
+        "penerbit": "Educational Impressions",
+        "tahun_terbit": 1996,
+        "cover_id": 13500859,
+        "kategori": "Fiksi"
+    },
+    {
+        "isbn": "9782264038470",
+        "judul": "Maurice",
+        "penulis": "E. M. Forster",
+        "penerbit": "10 X 18",
+        "tahun_terbit": 2006,
+        "cover_id": 13181073,
+        "kategori": "Fiksi"
+    },
+    {
+        "isbn": "9780606267380",
+        "judul": "Drama",
+        "penulis": "Raina Telgemeier",
+        "penerbit": "Turtleback",
+        "tahun_terbit": 2012,
+        "cover_id": 9063060,
+        "kategori": "Fiksi"
+    },
+    {
+        "isbn": "9781443125222",
+        "judul": "Drame",
+        "penulis": "Raina Telgemeier",
+        "penerbit": "Scholastic Canada, Limited",
+        "tahun_terbit": 2013,
+        "cover_id": 11622356,
+        "kategori": "Fiksi"
+    },
+    {
+        "isbn": "9780593497487",
+        "judul": "Foundation",
+        "penulis": "Isaac Asimov",
+        "penerbit": "Del Rey",
+        "tahun_terbit": 2021,
+        "cover_id": 12750589,
+        "kategori": "Fiksi"
+    },
+    {
+        "isbn": "9781797141343",
+        "judul": "The Spanish Love Deception",
+        "penulis": "Elena Armas",
+        "penerbit": "Simon & Schuster Audio and Blackstone Publishing",
+        "tahun_terbit": 2021,
+        "cover_id": 13116183,
+        "kategori": "Fiksi"
+    },
+    {
+        "isbn": "9788467202281",
+        "judul": "Middlesex",
+        "penulis": "Jeffrey Eugenides",
+        "penerbit": "Círculo de Lectores",
+        "tahun_terbit": 2003,
+        "cover_id": 8258536,
+        "kategori": "Fiksi"
+    },
+    {
+        "isbn": "9780061844041",
+        "judul": "Post Office",
+        "penulis": "Charles Bukowski",
+        "penerbit": "HarperCollins",
+        "tahun_terbit": 2007,
+        "cover_id": 6422021,
+        "kategori": "Fiksi"
+    },
+    {
+        "isbn": "9783423123884",
+        "judul": "Der Mann mit der Ledertasche",
+        "penulis": "Charles Bukowski",
+        "penerbit": "Deutscher Taschenbuch Verlag",
+        "tahun_terbit": 1999,
+        "cover_id": 10878854,
+        "kategori": "Fiksi"
+    },
+    {
+        "isbn": "9788172344771",
+        "judul": "Dracula",
+        "penulis": "Bram Stoker",
+        "penerbit": "Prakash Book Depot",
+        "tahun_terbit": 2013,
+        "cover_id": 14808151,
+        "kategori": "Fiksi"
+    },
+    {
+        "isbn": "9780061535871",
+        "judul": "Making Money",
+        "penulis": "Terry Pratchett",
+        "penerbit": "HarperCollins",
+        "tahun_terbit": 2007,
+        "cover_id": 6422811,
+        "kategori": "Fiksi"
+    },
+    {
+        "isbn": "9788499899657",
+        "judul": "Dinero a mansalva",
+        "penulis": "Terry Pratchett",
+        "penerbit": "DEBOLSILLO",
+        "tahun_terbit": 2013,
+        "cover_id": 7263358,
+        "kategori": "Fiksi"
+    },
+    {
+        "isbn": "9782843372810",
+        "judul": "L'hibiscus pourpre",
+        "penulis": "Chimamanda Ngozi Adichie",
+        "penerbit": "Editions Anne Carrière",
+        "tahun_terbit": 2004,
+        "cover_id": 13455225,
+        "kategori": "Fiksi"
+    },
+    {
+        "isbn": "9781664444386",
+        "judul": "Purple Hibiscus",
+        "penulis": "Chimamanda Ngozi Adichie",
+        "penerbit": "Recorded Books, Inc. and Blackstone Publishing",
+        "tahun_terbit": 2004,
+        "cover_id": 11267861,
+        "kategori": "Fiksi"
+    },
+    {
+        "isbn": "9780613190039",
+        "judul": "Nervous Conditions",
+        "penulis": "Tsitsi Dangarembga",
+        "penerbit": "Econo-Clad Books",
+        "tahun_terbit": 2001,
+        "cover_id": 5005492,
+        "kategori": "Fiksi"
+    },
+    {
+        "isbn": "9783499129568",
+        "judul": "Der Preis der Freiheit",
+        "penulis": "Tsitsi Dangarembga",
+        "penerbit": "Rowohlt",
+        "tahun_terbit": 1991,
+        "cover_id": 11018989,
+        "kategori": "Fiksi"
+    }
+]

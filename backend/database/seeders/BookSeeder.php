@@ -26,6 +26,7 @@ class BookSeeder extends Seeder
         $books = [
             [
                 'isbn' => '978-602-03-8591-4',
+                'cover_id' => 8065615,
                 'judul' => 'Clean Code: Panduan Praktis Pemrograman Berkelanjutan',
                 'penulis' => 'Robert C. Martin',
                 'penerbit' => 'Prentice Hall',
@@ -36,6 +37,7 @@ class BookSeeder extends Seeder
             ],
             [
                 'isbn' => '978-602-06-3317-6',
+                'cover_id' => 7079796,
                 'judul' => 'Laskar Pelangi',
                 'penulis' => 'Andrea Hirata',
                 'penerbit' => 'Bentang Pustaka',
@@ -46,6 +48,7 @@ class BookSeeder extends Seeder
             ],
             [
                 'isbn' => '978-602-424-694-5',
+                'cover_id' => 15247651,
                 'judul' => 'Sapiens: Riwayat Singkat Umat Manusia',
                 'penulis' => 'Yuval Noah Harari',
                 'penerbit' => 'Kepustakaan Populer Gramedia',
@@ -56,6 +59,7 @@ class BookSeeder extends Seeder
             ],
             [
                 'isbn' => '978-013-235-088-4',
+                'cover_id' => 10143650,
                 'judul' => 'The Pragmatic Programmer',
                 'penulis' => 'Andrew Hunt & David Thomas',
                 'penerbit' => 'Addison-Wesley',
@@ -66,6 +70,7 @@ class BookSeeder extends Seeder
             ],
             [
                 'isbn' => '978-602-03-3160-7',
+                'cover_id' => 6643692,
                 'judul' => 'Bumi Manusia',
                 'penulis' => 'Pramoedya Ananta Toer',
                 'penerbit' => 'Lentera Dipantara',
@@ -76,6 +81,7 @@ class BookSeeder extends Seeder
             ],
             [
                 'isbn' => '978-602-03-2478-4',
+                'cover_id' => 8283901,
                 'judul' => 'Cosmos',
                 'penulis' => 'Carl Sagan',
                 'penerbit' => 'Gramedia Pustaka Utama',
@@ -86,6 +92,7 @@ class BookSeeder extends Seeder
             ],
             [
                 'isbn' => '978-602-03-1811-0',
+                'cover_id' => 12374726,
                 'judul' => 'Steve Jobs: Biografi Resmi',
                 'penulis' => 'Walter Isaacson',
                 'penerbit' => 'Simon & Schuster',
