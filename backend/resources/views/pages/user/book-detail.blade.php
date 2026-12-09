@@ -16,15 +16,33 @@
 
         <article class="card overflow-hidden">
             <div class="border-b bg-muted/30 p-6">
-                <span class="badge-secondary">{{ $buku->kategori?->nama_kategori ?? 'Tanpa kategori' }}</span>
-                <h1 class="mt-2 text-2xl font-bold sm:text-3xl">{{ $buku->judul }}</h1>
-                <p class="mt-1 text-sm text-muted-foreground">Oleh <span class="font-semibold text-foreground">{{ $buku->penulis ?: 'Penulis tidak diketahui' }}</span></p>
+                <div class="flex flex-col gap-6 sm:flex-row sm:items-start">
+                    @php($coverSrc = $buku->coverUrl('L'))
+                    <div class="relative mx-auto h-56 w-40 shrink-0 overflow-hidden rounded-xl border bg-muted sm:mx-0">
+                        <span class="flex h-full w-full items-center justify-center p-3 text-center text-xs text-muted-foreground">
+                            Tidak ada sampul
+                        </span>
+                        @if ($coverSrc)
+                            <img src="{{ $coverSrc }}"
+                                 alt="Sampul {{ $buku->judul }}"
+                                 loading="lazy"
+                                 onerror="this.remove()"
+                                 class="absolute inset-0 h-full w-full object-cover">
+                        @endif
+                    </div>
 
-                <div class="mt-4 flex flex-wrap items-center gap-3">
-                    <span class="badge {{ $buku->status_ketersediaan === 'Tersedia' ? 'badge-success' : 'badge-destructive' }}">
-                        {{ $buku->status_ketersediaan }}
-                    </span>
-                    <span class="text-sm text-muted-foreground">Stok tersedia: {{ $buku->stok_tersedia }} dari {{ $buku->stok }}</span>
+                    <div class="min-w-0 flex-1">
+                        <span class="badge-secondary">{{ $buku->kategori?->nama_kategori ?? 'Tanpa kategori' }}</span>
+                        <h1 class="mt-2 text-2xl font-bold sm:text-3xl">{{ $buku->judul }}</h1>
+                        <p class="mt-1 text-sm text-muted-foreground">Oleh <span class="font-semibold text-foreground">{{ $buku->penulis ?: 'Penulis tidak diketahui' }}</span></p>
+
+                        <div class="mt-4 flex flex-wrap items-center gap-3">
+                            <span class="badge {{ $buku->status_ketersediaan === 'Tersedia' ? 'badge-success' : 'badge-destructive' }}">
+                                {{ $buku->status_ketersediaan }}
+                            </span>
+                            <span class="text-sm text-muted-foreground">Stok tersedia: {{ $buku->stok_tersedia }} dari {{ $buku->stok }}</span>
+                        </div>
+                    </div>
                 </div>
             </div>
 

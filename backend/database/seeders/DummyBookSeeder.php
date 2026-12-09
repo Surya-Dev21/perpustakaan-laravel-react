@@ -9,71 +9,63 @@ use Illuminate\Database\Seeder;
 class DummyBookSeeder extends Seeder
 {
     /**
-     * Seed 100 dummy data buku dengan kategori, ISBN, dan stok bervariasi.
+     * Seed/replace 100 dummy buku menggunakan data asli dari Open Library API
+     * (judul, penulis, penerbit, tahun terbit, ISBN-13, dan cover_id).
      */
     public function run(): void
     {
-        $kategoriIds = Kategori::pluck('id')->all();
+        $jsonPath = database_path('seeders/data/openlibrary_books.json');
+        if (! file_exists($jsonPath)) {
+            return;
+        }
 
-        if (empty($kategoriIds)) {
-            foreach (['Fiksi', 'Sejarah', 'Sains', 'Teknologi', 'Biografi'] as $nama) {
-                $kategoriIds[] = Kategori::create(['nama_kategori' => $nama])->id;
+        $items = json_decode(file_get_contents($jsonPath), true) ?: [];
+        if (empty($items)) {
+            return;
+        }
+
+        $kategoriMap = Kategori::pluck('id', 'nama_kategori')->toArray();
+        foreach (['Fiksi', 'Sejarah', 'Sains', 'Teknologi', 'Biografi'] as $nama) {
+            if (! isset($kategoriMap[$nama])) {
+                $kategoriMap[$nama] = Kategori::create(['nama_kategori' => $nama])->id;
             }
         }
 
-        $faker = fake('id_ID');
-        $prefixes = [
-            'Pengantar', 'Dasar-Dasar', 'Memahami', 'Panduan Praktis', 'Arsitektur',
-            'Sejarah Singkat', 'Misteri', 'Catatan', 'Filosofi', 'Eksplorasi',
-            'Algoritma', 'Seni', 'Rahasia', 'Jejak', 'Revolusi',
-            'Dinamika', 'Strategi', 'Kisah', 'Logika', 'Kumpulan',
-        ];
-        $topics = [
-            'Pemrograman Web', 'Basis Data', 'Kecerdasan Buatan', 'Nusantara', 'Astronomi',
-            'Fisika Kuantum', 'Sastra Modern', 'Ekonomi Digital', 'Desain Antarmuka', 'Biologi Sel',
-            'Jaringan Komputer', 'Matematika Diskrit', 'Peradaban Kuno', 'Psikologi Kognitif', 'Kepemimpinan',
-            'Etika Profesi', 'Cloud Computing', 'Keamanan Siber', 'Ekosistem Laut', 'Inovasi Produk',
-        ];
-        $publishers = [
-            'Gramedia Pustaka Utama', 'Bentang Pustaka', 'Mizan Pustaka', 'Erlangga',
-            'Penerbit Andi', 'Kepustakaan Populer Gramedia', 'Lentera Dipantara', 'Penerbit Buku Kompas',
-            'Informatika Bandung', 'O\'Reilly Media',
-        ];
+        // Ambil buku dummy lama (pola judul "... (#N)") agar bisa di-update in-place
+        // tanpa memutus relasi peminjaman yang sudah ada.
+        $existingDummy = Buku::where('judul', 'like', '% (#%)')
+            ->orderBy('id')
+            ->get()
+            ->values();
 
-        $now = now();
-        $rows = [];
+        foreach ($items as $index => $item) {
+            $stok = (($index + 1) % 10 === 0) ? 0 : ((($index + 1) % 9) + 1);
+            $kategoriId = $kategoriMap[$item['kategori']] ?? reset($kategoriMap);
 
-        for ($i = 1; $i <= 100; $i++) {
-            $prefix = $prefixes[($i - 1) % count($prefixes)];
-            $topic = $topics[($i * 3) % count($topics)];
-            $seri = $i > 20 ? ' Jilid ' . (($i % 5) + 1) : '';
-            $judul = "{$prefix} {$topic}{$seri} (#{$i})";
-
-            $isbn = sprintf(
-                '978-602-%03d-%03d-%d',
-                100 + (($i * 7) % 899),
-                100 + (($i * 13) % 899),
-                $i % 10
-            );
-
-            $stok = ($i % 10 === 0) ? 0 : (($i % 9) + 1);
-
-            $rows[] = [
-                'isbn' => $isbn,
-                'judul' => $judul,
-                'penulis' => $faker->name(),
-                'penerbit' => $publishers[$i % count($publishers)],
-                'tahun_terbit' => 1995 + (($i * 3) % 31),
-                'deskripsi' => "Buku {$judul} membahas topik {$topic} secara mendalam untuk pembaca umum maupun mahasiswa.",
-                'kategori_id' => $kategoriIds[$i % count($kategoriIds)],
+            $payload = [
+                'isbn' => $item['isbn'],
+                'judul' => $item['judul'],
+                'penulis' => $item['penulis'],
+                'penerbit' => $item['penerbit'],
+                'tahun_terbit' => (int) $item['tahun_terbit'],
+                'deskripsi' => "Buku \"{$item['judul']}\" karya {$item['penulis']} diterbitkan oleh {$item['penerbit']} ({$item['tahun_terbit']}).",
+                'cover_id' => (int) $item['cover_id'],
+                'kategori_id' => $kategoriId,
                 'stok' => $stok,
-                'created_at' => $now,
-                'updated_at' => $now,
             ];
-        }
 
-        foreach (array_chunk($rows, 50) as $chunk) {
-            Buku::insertOrIgnore($chunk);
+            if (isset($existingDummy[$index])) {
+                // Pastikan tidak bentrok ISBN jika sudah ada buku lain dengan ISBN yang sama
+                $duplicate = Buku::where('isbn', $payload['isbn'])
+                    ->where('id', '!=', $existingDummy[$index]->id)
+                    ->exists();
+                if (! $duplicate) {
+                    $existingDummy[$index]->update($payload);
+                    continue;
+                }
+            }
+
+            Buku::updateOrCreate(['isbn' => $payload['isbn']], $payload);
         }
     }
 }

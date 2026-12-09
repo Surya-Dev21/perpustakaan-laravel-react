@@ -56,6 +56,7 @@ class BookController extends Controller
                 'stok_tersedia' => $tersedia,
                 'status_ketersediaan' => $tersedia > 0 ? 'Tersedia' : 'Habis',
                 'cover_id' => $b->cover_id,
+                'cover_url' => $b->coverUrl('S'),
             ];
         })->all();
 

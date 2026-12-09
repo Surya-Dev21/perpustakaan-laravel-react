@@ -38,11 +38,13 @@ class CatalogController extends Controller
 
             return [
                 'id' => $buku->id,
+                'isbn' => $buku->isbn,
                 'judul' => $buku->judul,
                 'penulis' => $buku->penulis,
                 'penerbit' => $buku->penerbit,
                 'kategori' => $buku->kategori?->nama_kategori ?? 'Tanpa kategori',
                 'cover_id' => $buku->cover_id,
+                'cover_url' => $buku->coverUrl('M'),
                 'stok' => (int) $buku->stok,
                 'stok_tersedia' => $tersedia,
                 'sudah_dipinjam' => in_array($buku->id, $dipinjamUser, true),
