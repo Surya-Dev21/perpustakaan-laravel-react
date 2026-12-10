@@ -82,6 +82,19 @@ class AdminLoansPageTest extends TestCase
         $this->assertSame(now()->addDays(7)->toDateString(), $loan->fresh()->batas_peminjaman);
     }
 
+    public function test_extending_a_future_loan_adds_seven_days_to_current_deadline(): void
+    {
+        $admin = $this->makeUser('admin');
+        $member = $this->makeUser('pengguna');
+        $loan = $this->makeLoan($member, $this->makeBook('Buku Aman'), 5);
+
+        $this->actingAs($admin)
+            ->put(route('admin.loans.extend', $loan))
+            ->assertRedirect();
+
+        $this->assertSame(now()->addDays(12)->toDateString(), $loan->fresh()->batas_peminjaman);
+    }
+
     public function test_returning_a_loan_stores_the_return_date(): void
     {
         $admin = $this->makeUser('admin');

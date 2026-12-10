@@ -52,10 +52,17 @@ class LoanController extends Controller
             return back()->with('error', 'Data peminjaman tidak ditemukan atau sudah dikembalikan.');
         }
 
-        // Perpanjangan dihitung dari hari ini, bukan dari batas lama,
-        // sehingga buku yang terlambat tetap mendapat 7 hari penuh.
+        // Perpanjangan menambah 7 hari dari batas yang ada.
+        // Buku yang sudah lewat batas tetap mendapat 7 hari penuh (dihitung dari hari ini).
+        $batas = Carbon::parse($peminjaman->batas_peminjaman)->startOfDay();
+        $hariIni = now()->startOfDay();
+
+        if ($batas->lessThan($hariIni)) {
+            $batas = $hariIni;
+        }
+
         $peminjaman->update([
-            'batas_peminjaman' => now()->startOfDay()->addDays(7)->toDateString(),
+            'batas_peminjaman' => $batas->copy()->addDays(7)->toDateString(),
         ]);
 
         return back()->with('success', 'Batas peminjaman berhasil diperpanjang 7 hari.');
