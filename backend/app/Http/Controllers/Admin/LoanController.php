@@ -25,8 +25,8 @@ class LoanController extends Controller
                     'user_email' => $p->user?->email ?? '-',
                     'judul' => $p->buku?->judul ?? '-',
                     'isbn' => $p->buku?->isbn ?? '-',
-                    'tgl_peminjaman' => Carbon::parse($p->tgl_peminjaman)->format('d M Y'),
-                    'batas_peminjaman' => $batas->format('d M Y'),
+                    'tgl_peminjaman' => Carbon::parse($p->tgl_peminjaman)->locale('id')->translatedFormat('d M Y'),
+                    'batas_peminjaman' => $batas->copy()->locale('id')->translatedFormat('d M Y'),
                     'hari' => $hari,
                     'terlambat' => $hari < 0,
                 ];
@@ -52,8 +52,10 @@ class LoanController extends Controller
             return back()->with('error', 'Data peminjaman tidak ditemukan atau sudah dikembalikan.');
         }
 
+        // Perpanjangan dihitung dari hari ini, bukan dari batas lama,
+        // sehingga buku yang terlambat tetap mendapat 7 hari penuh.
         $peminjaman->update([
-            'batas_peminjaman' => Carbon::parse($peminjaman->batas_peminjaman)->addDays(7)->toDateString(),
+            'batas_peminjaman' => now()->startOfDay()->addDays(7)->toDateString(),
         ]);
 
         return back()->with('success', 'Batas peminjaman berhasil diperpanjang 7 hari.');
