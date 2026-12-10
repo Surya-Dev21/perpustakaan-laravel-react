@@ -171,6 +171,15 @@
         @apply border-transparent bg-red-100 text-red-700;
     }
 
+    /* Chip filter status: gaya aktif dikendalikan lewat aria-pressed */
+    .filter-chip {
+        @apply inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-slate-50;
+    }
+
+    .filter-chip[aria-pressed='true'] {
+        @apply border-blue-200 bg-blue-50 text-blue-700 dark:border-blue-800 dark:bg-blue-900/30 dark:text-blue-300;
+    }
+
     /* Entrance reveal untuk dashboard (stagger via inline animation-delay) */
     .dash-reveal {
         animation: dash-reveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
