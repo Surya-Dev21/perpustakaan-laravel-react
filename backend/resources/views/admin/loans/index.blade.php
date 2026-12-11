@@ -60,7 +60,7 @@
     $focus = 'transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40';
 
     // Kelas chip filter: dipakai Blade untuk render awal dan JS saat toggle.
-    $chipBase = 'inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium '.$focus;
+    $chipBase = 'filter-chip inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium '.$focus;
     $chipActive = 'border-blue-600 bg-blue-600 text-white hover:bg-blue-700 dark:border-blue-500 dark:bg-blue-600 dark:text-white dark:hover:bg-blue-500';
     $chipIdle = 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700';
 
@@ -642,3 +642,5 @@
     });
 </script>
 @endpush
+
+

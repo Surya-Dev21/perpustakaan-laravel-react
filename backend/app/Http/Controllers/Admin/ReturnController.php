@@ -22,9 +22,12 @@ class ReturnController extends Controller
                 return [
                     'id' => $p->id,
                     'user_nama' => $p->user?->username ?? '-',
+                    'user_email' => $p->user?->email ?? '-',
                     'judul' => $p->buku?->judul ?? '-',
-                    'tgl_peminjaman' => Carbon::parse($p->tgl_peminjaman)->format('d M Y'),
-                    'batas_peminjaman' => $batas->format('d M Y'),
+                    'isbn' => $p->buku?->isbn ?? '-',
+                    'penulis' => $p->buku?->penulis ?? '-',
+                    'tgl_peminjaman' => Carbon::parse($p->tgl_peminjaman)->locale('id')->translatedFormat('d M Y'),
+                    'batas_peminjaman' => $batas->copy()->locale('id')->translatedFormat('d M Y'),
                     'hari' => $hari,
                     'terlambat' => $hari < 0,
                 ];
