@@ -14,6 +14,29 @@ toggle?.addEventListener('click', () => {
 
 overlay?.addEventListener('click', () => setSidebar(false));
 
+const sidebarClose = document.getElementById('sidebar-close');
+sidebarClose?.addEventListener('click', () => setSidebar(false));
+
+// Sidebar menu website (tampilan pengguna)
+const webSidebar = document.getElementById('website-sidebar');
+const webOverlay = document.getElementById('website-overlay');
+const webToggle = document.getElementById('website-menu-toggle');
+
+function setWebSidebar(open) {
+    webSidebar?.classList.toggle('-translate-x-full', !open);
+    webOverlay?.classList.toggle('hidden', !open);
+    webToggle?.setAttribute('aria-expanded', String(open));
+}
+
+webToggle?.addEventListener('click', () => {
+    setWebSidebar(webToggle.getAttribute('aria-expanded') !== 'true');
+});
+
+webOverlay?.addEventListener('click', () => setWebSidebar(false));
+
+const webSidebarClose = document.getElementById('website-sidebar-close');
+webSidebarClose?.addEventListener('click', () => setWebSidebar(false));
+
 document.getElementById('theme-toggle')?.addEventListener('click', () => {
     const dark = document.documentElement.classList.toggle('dark');
 

@@ -62,7 +62,7 @@ class LoanController extends Controller
         }
 
         $peminjaman->update([
-            'batas_peminjaman' => $batas->copy()->addDays(7)->toDateString(),
+            'batas_peminjaman' => $batas->copy()->modify('+7 day')->toDateString(),
         ]);
 
         return back()->with('success', 'Batas peminjaman berhasil diperpanjang 7 hari.');
