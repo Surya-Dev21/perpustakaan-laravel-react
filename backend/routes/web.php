@@ -78,6 +78,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::put('/returns/{peminjaman}/process', [ReturnController::class, 'process'])->name('returns.process');
 
     Route::get('/history', [HistoryController::class, 'index'])->name('history');
+    Route::get('/history/print', [HistoryController::class, 'preview'])->name('history.print');
 
     Route::get('/settings', [SettingController::class, 'edit'])->name('settings');
     Route::put('/settings', [SettingController::class, 'update'])->name('settings.update');
