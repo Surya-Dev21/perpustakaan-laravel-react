@@ -4,7 +4,8 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <title>Preview PDF - Riwayat Transaksi</title>
+        {{-- Chrome memakai <title> sebagai nama file saat "Save as PDF". --}}
+        <title>Riwayat Transaksi - {{ $generatedAt }}</title>
 
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=outfit:400,500,600,700&display=swap" rel="stylesheet" />
@@ -39,6 +40,18 @@
                 print-color-adjust: exact;
             }
 
+            .sr-only {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                padding: 0;
+                margin: -1px;
+                overflow: hidden;
+                clip: rect(0, 0, 0, 0);
+                white-space: nowrap;
+                border: 0;
+            }
+
             /* Toolbar preview: tidak ikut tercetak */
             .toolbar {
                 position: sticky;
@@ -62,13 +75,24 @@
                 min-width: 0;
             }
 
+            .toolbar-icon {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 34px;
+                height: 34px;
+                border-radius: 9px;
+                background: #eff6ff;
+                color: var(--blue-600);
+            }
+
             .toolbar-title strong {
                 display: block;
                 font-size: 14px;
                 font-weight: 600;
             }
 
-            .toolbar-title span {
+            .toolbar-title span.sub {
                 display: block;
                 font-size: 12px;
                 color: var(--slate-500);
@@ -166,6 +190,7 @@
             }
 
             .brand-name {
+                margin: 0;
                 font-size: 12px;
                 font-weight: 600;
                 letter-spacing: 0.08em;
@@ -203,6 +228,10 @@
                 margin: 16px 0 20px;
                 font-size: 12px;
                 color: var(--slate-500);
+            }
+
+            .summary p {
+                margin: 0;
             }
 
             .summary strong {
@@ -333,9 +362,24 @@
                 color: var(--slate-500);
             }
 
+            /* Nomor halaman otomatis (didukung Chrome/Edge terbaru). */
             @page {
                 size: A4 landscape;
-                margin: 12mm;
+                margin: 12mm 12mm 16mm;
+
+                @bottom-right {
+                    content: 'Halaman ' counter(page) ' dari ' counter(pages);
+                    font-family: 'Outfit', sans-serif;
+                    font-size: 9px;
+                    color: #64748b;
+                }
+
+                @bottom-left {
+                    content: 'Riwayat Transaksi Peminjaman';
+                    font-family: 'Outfit', sans-serif;
+                    font-size: 9px;
+                    color: #64748b;
+                }
             }
 
             @media print {
@@ -370,7 +414,7 @@
         {{-- Toolbar preview (tidak tercetak) --}}
         <div class="toolbar no-print">
             <div class="toolbar-title">
-                <span style="display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;background:#eff6ff;color:#2563eb;" aria-hidden="true">
+                <span class="toolbar-icon" aria-hidden="true">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
                         <path d="M14 2v6h6" />
@@ -378,7 +422,7 @@
                 </span>
                 <div>
                     <strong>Preview PDF — Riwayat Transaksi</strong>
-                    <span>Periksa dokumen, lalu cetak atau simpan sebagai PDF.</span>
+                    <span class="sub">Periksa dokumen, lalu cetak atau simpan sebagai PDF.</span>
                 </div>
             </div>
 
@@ -398,7 +442,7 @@
             </div>
 
             <p class="hint">
-                Pada dialog cetak pilih tujuan <strong>Save as PDF</strong>. Aktifkan opsi <em>Headers and footers</em> bila ingin nomor halaman.
+                Pada dialog cetak pilih tujuan <strong>Save as PDF</strong>. Nomor halaman sudah otomatis; bila tidak muncul, aktifkan opsi <em>Headers and footers</em>.
             </p>
         </div>
 
@@ -425,14 +469,12 @@
             </header>
 
             <div class="summary">
-                <p style="margin:0;">Filter status: <strong>{{ $filterStatusLabel }}</strong></p>
-                <p style="margin:0;">Pencarian: <strong>{{ $search !== '' ? $search : 'Semua data' }}</strong></p>
+                <p>Filter status: <strong>{{ $filterStatusLabel }}</strong></p>
+                <p>Pencarian: <strong>{{ $search !== '' ? $search : 'Semua data' }}</strong></p>
             </div>
 
             <table>
-                <caption class="sr-only" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">
-                    Riwayat transaksi peminjaman dan pengembalian buku
-                </caption>
+                <caption class="sr-only">Riwayat transaksi peminjaman dan pengembalian buku</caption>
                 <thead>
                     <tr>
                         <th scope="col" class="num">No</th>
@@ -459,7 +501,7 @@
                             </td>
                             <td class="nowrap">{{ $row['tgl_peminjaman'] }}</td>
                             <td class="nowrap">{{ $row['batas_peminjaman'] }}</td>
-                            <td class="nowrap">{{ $row['tgl_pengembalian'] }}</td>
+                            <td class="nowrap">{{ $row['tgl_pengembalian'] ?? '-' }}</td>
                             <td class="nowrap">
                                 <span class="status status-{{ $row['status_key'] }}">{{ $row['status_label'] }}</span>
                             </td>
