@@ -29,46 +29,71 @@ class DashboardController extends Controller
             'stok_habis' => $stokHabis,
         ];
 
-        $months = collect(range(11, 0))
-            ->map(fn ($i) => now()->startOfMonth()->subMonths($i));
+        $loans = [
+            'daily' => $this->loanSeries('daily'),
+            'weekly' => $this->loanSeries('weekly'),
+            'monthly' => $this->loanSeries('monthly'),
+        ];
 
-        $monthlyLoans = $months->map(function ($month) {
-            $start = $month->copy()->startOfMonth();
-            $end = $month->copy()->endOfMonth();
+        $visitors = [
+            'daily' => $this->visitorSeries('daily'),
+            'weekly' => $this->visitorSeries('weekly'),
+            'monthly' => $this->visitorSeries('monthly'),
+        ];
 
-            return [
-                'label' => $start->locale('id')->translatedFormat('M Y'),
-                // Carbon (bukan toDateString) agar hari terakhir bulan tetap terhitung
-                // jika kolom tgl_peminjaman bertipe datetime.
-                'total' => Peminjaman::whereBetween('tgl_peminjaman', [$start, $end])->count(),
-            ];
-        })->values()->toArray();
+        $loanTotals = collect($loans)
+            ->map(fn (array $rows) => array_sum(array_column($rows, 'total')))
+            ->all();
 
-        $monthlyVisitors = $months->map(function ($month) {
-            $start = $month->copy()->startOfMonth();
-            $end = $month->copy()->endOfMonth();
+        return view('admin.dashboard', compact('stats', 'loans', 'visitors', 'loanTotals'));
+    }
 
-            return [
-                'label' => $start->locale('id')->translatedFormat('M Y'),
-                'total' => Visit::whereBetween('visited_on', [$start->toDateString(), $end->toDateString()])->count(),
-            ];
-        })->values()->toArray();
+    /**
+     * Bucket waktu per mode. daily = 7 hari, weekly = 8 minggu, monthly = 12 bulan.
+     *
+     * @return array<int, array{start: \Illuminate\Support\Carbon, end: \Illuminate\Support\Carbon, label: string}>
+     */
+    private function buckets(string $mode): array
+    {
+        if ($mode === 'daily') {
+            return collect(range(6, 0))->map(function (int $i) {
+                $day = now()->startOfDay()->subDays($i);
 
-        $weeklyVisitors = collect(range(7, 0))->map(function ($i) {
-            $start = now()->startOfWeek()->subWeeks($i);
-            $end = $start->copy()->endOfWeek();
+                return ['start' => $day, 'end' => $day->copy()->endOfDay(), 'label' => $day->format('d/m')];
+            })->all();
+        }
 
-            return [
-                'label' => $start->format('d/m'),
-                'total' => Visit::whereBetween('visited_on', [$start->toDateString(), $end->toDateString()])->count(),
-            ];
-        })->values()->toArray();
+        if ($mode === 'weekly') {
+            return collect(range(7, 0))->map(function (int $i) {
+                $start = now()->startOfWeek()->subWeeks($i);
 
-        return view('admin.dashboard', compact(
-            'stats',
-            'monthlyLoans',
-            'monthlyVisitors',
-            'weeklyVisitors',
-        ));
+                return ['start' => $start->copy()->startOfDay(), 'end' => $start->copy()->endOfWeek(), 'label' => $start->format('d/m')];
+            })->all();
+        }
+
+        return collect(range(11, 0))->map(function (int $i) {
+            $start = now()->startOfMonth()->subMonths($i);
+
+            return ['start' => $start, 'end' => $start->copy()->endOfMonth(), 'label' => $start->locale('id')->translatedFormat('M Y')];
+        })->all();
+    }
+
+    private function loanSeries(string $mode): array
+    {
+        return array_map(fn (array $bucket) => [
+            'label' => $bucket['label'],
+            // Kolom tgl_peminjaman bertipe date, jadi batas bawah harus string tanggal
+            // (pembanding string 'Y-m-d' vs 'Y-m-d 00:00:00' di SQLite menghapus hari pertama).
+            // Batas atas tetap Carbon agar hari terakhir bucket selalu ikut terhitung.
+            'total' => Peminjaman::whereBetween('tgl_peminjaman', [$bucket['start']->toDateString(), $bucket['end']])->count(),
+        ], $this->buckets($mode));
+    }
+
+    private function visitorSeries(string $mode): array
+    {
+        return array_map(fn (array $bucket) => [
+            'label' => $bucket['label'],
+            'total' => Visit::whereBetween('visited_on', [$bucket['start']->toDateString(), $bucket['end']->toDateString()])->count(),
+        ], $this->buckets($mode));
     }
 }

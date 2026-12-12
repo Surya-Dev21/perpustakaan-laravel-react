@@ -60,7 +60,10 @@ class AdminDashboardTest extends TestCase
             ->assertOk()
             ->assertSee('Halo, '.$admin->username.'!')
             ->assertSee('Aktivitas Pengguna')
-            ->assertSee('Peminjaman per Bulan')
+            ->assertSee('Peminjaman')
+            ->assertSee('Harian')
+            ->assertSee('Mingguan')
+            ->assertSee('Bulanan')
             ->assertSee('Pengunjung');
     }
 
