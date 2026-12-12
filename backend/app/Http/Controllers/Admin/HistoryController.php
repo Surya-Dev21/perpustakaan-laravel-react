@@ -13,6 +13,14 @@ class HistoryController extends Controller
     /** Status filter yang dikenal halaman riwayat. */
     private const STATUSES = ['all', 'active', 'returned', 'overdue'];
 
+    /** Label filter status untuk ringkasan dokumen cetak. */
+    private const STATUS_LABELS = [
+        'all' => 'Semua',
+        'active' => 'Sedang Dipinjam',
+        'returned' => 'Dikembalikan',
+        'overdue' => 'Terlambat',
+    ];
+
     public function index(Request $request)
     {
         $search = trim((string) $request->query('search', ''));
@@ -27,7 +35,10 @@ class HistoryController extends Controller
         return view('admin.history.index', compact('loans', 'search', 'status'));
     }
 
-    public function export(Request $request)
+    /**
+     * Halaman preview PDF (HTML print-friendly) di tab baru.
+     */
+    public function preview(Request $request)
     {
         $search = trim((string) $request->query('search', ''));
         $status = $this->normalizeStatus($request->query('status', 'all'));
@@ -37,37 +48,39 @@ class HistoryController extends Controller
             ->orderByDesc('id')
             ->get();
 
-        // Cegah CSV injection: nilai yang diawali karakter formula diberi prefix apostrof.
-        $safe = fn ($value) => preg_match('/^[=+\-@\t]/', (string) $value) ? "'".$value : $value;
+        $rows = $loans->map(function (Peminjaman $loan) {
+            $statusKey = $this->statusOf($loan);
+            $batas = Carbon::parse($loan->batas_peminjaman)->startOfDay();
+            $sisa = (int) now()->startOfDay()->diffInDays($batas, false);
 
-        return response()->streamDownload(function () use ($loans, $safe) {
-            $out = fopen('php://output', 'w');
+            $statusLabel = match ($statusKey) {
+                'returned' => 'Dikembalikan',
+                'overdue' => 'Terlambat '.abs($sisa).' hari',
+                default => 'Sedang Dipinjam',
+            };
 
-            // BOM UTF-8 agar Excel membaca karakter Indonesia dengan benar.
-            fwrite($out, "\xEF\xBB\xBF");
+            return [
+                'id' => $loan->id,
+                'user_nama' => $loan->user?->username ?? '-',
+                'user_email' => $loan->user?->email ?? '-',
+                'judul' => $loan->buku?->judul ?? '-',
+                'penulis' => $loan->buku?->penulis ?? '-',
+                'isbn' => $loan->buku?->isbn ?? '-',
+                'kategori' => $loan->buku?->kategori?->nama_kategori ?? '-',
+                'tgl_peminjaman' => Carbon::parse($loan->tgl_peminjaman)->locale('id')->translatedFormat('d M Y'),
+                'batas_peminjaman' => $batas->copy()->locale('id')->translatedFormat('d M Y'),
+                'tgl_pengembalian' => $loan->tgl_pengembalian
+                    ? Carbon::parse($loan->tgl_pengembalian)->locale('id')->translatedFormat('d M Y')
+                    : '-',
+                'status_key' => $statusKey,
+                'status_label' => $statusLabel,
+            ];
+        });
 
-            fputcsv($out, ['ID', 'Peminjam', 'Email', 'Judul Buku', 'Penulis', 'ISBN', 'Kategori', 'Tanggal Pinjam', 'Batas Kembali', 'Tanggal Kembali', 'Status']);
+        $filterStatusLabel = self::STATUS_LABELS[$status];
+        $generatedAt = now()->locale('id')->translatedFormat('l, d F Y H:i');
 
-            foreach ($loans as $loan) {
-                fputcsv($out, [
-                    $loan->id,
-                    $safe($loan->user?->username ?? '-'),
-                    $safe($loan->user?->email ?? '-'),
-                    $safe($loan->buku?->judul ?? '-'),
-                    $safe($loan->buku?->penulis ?? '-'),
-                    $safe($loan->buku?->isbn ?? '-'),
-                    $safe($loan->buku?->kategori?->nama_kategori ?? '-'),
-                    Carbon::parse($loan->tgl_peminjaman)->format('Y-m-d'),
-                    Carbon::parse($loan->batas_peminjaman)->format('Y-m-d'),
-                    $loan->tgl_pengembalian ? Carbon::parse($loan->tgl_pengembalian)->format('Y-m-d') : '-',
-                    $this->statusOf($loan),
-                ]);
-            }
-
-            fclose($out);
-        }, 'riwayat-peminjaman-'.now()->format('Ymd-His').'.csv', [
-            'Content-Type' => 'text/csv; charset=UTF-8',
-        ]);
+        return view('admin.history.print', compact('rows', 'search', 'status', 'filterStatusLabel', 'generatedAt'));
     }
 
     private function filteredQuery(string $search, string $status): Builder

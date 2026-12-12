@@ -72,7 +72,8 @@ class AdminHistoryPageTest extends TestCase
             ->assertSee('Buku Riwayat Uji')
             ->assertSee('filter-chip', false)
             ->assertSee('x-data', false)
-            ->assertSee('Export CSV');
+            ->assertSee('Export PDF')
+            ->assertSee('target="_blank"', false);
     }
 
     public function test_guests_are_redirected_and_non_admins_are_forbidden(): void
@@ -161,41 +162,31 @@ class AdminHistoryPageTest extends TestCase
             ->assertSee('Buku Status Asing');
     }
 
-    public function test_export_streams_filtered_csv_with_headers_and_data(): void
+    public function test_print_preview_renders_landscape_document_with_active_filter(): void
     {
         $admin = $this->makeUser('admin');
         $member = $this->makeUser('pengguna');
 
-        $this->makeLoan($member, $this->makeBook('Buku Export Aktif'), 5);
-        $this->makeLoan($member, $this->makeBook('Buku Export Kembali'), 5, now()->toDateString());
+        $this->makeLoan($member, $this->makeBook('Buku Preview Aktif'), 5);
+        $this->makeLoan($member, $this->makeBook('Buku Preview Kembali'), 5, now()->toDateString());
 
-        $response = $this->actingAs($admin)
-            ->get(route('admin.history.export', ['status' => 'returned']));
-
-        $response->assertOk();
-        $this->assertStringContainsString('text/csv', $response->headers->get('content-type'));
-        $this->assertStringContainsString('.csv', $response->headers->get('content-disposition'));
-
-        $content = $response->streamedContent();
-
-        $this->assertStringContainsString('ID,Peminjam,Email', $content);
-        $this->assertStringContainsString('Judul Buku', $content);
-        $this->assertStringContainsString('Tanggal Kembali', $content);
-        $this->assertStringContainsString('Buku Export Kembali', $content);
-        $this->assertStringContainsString('returned', $content);
-        $this->assertStringNotContainsString('Buku Export Aktif', $content);
+        $this->actingAs($admin)
+            ->get(route('admin.history.print', ['status' => 'returned']))
+            ->assertOk()
+            ->assertSee('Riwayat Transaksi Peminjaman')
+            ->assertSee('Cetak / Simpan PDF')
+            ->assertSee('window.print()', false)
+            ->assertSee('size: A4 landscape', false)
+            ->assertSee('Buku Preview Kembali')
+            ->assertSee('Dikembalikan')
+            ->assertDontSee('Buku Preview Aktif');
     }
 
-    public function test_export_escapes_csv_injection_values(): void
+    public function test_print_preview_is_admin_only(): void
     {
-        $admin = $this->makeUser('admin');
-        $member = $this->makeUser('pengguna');
+        $this->get(route('admin.history.print'))->assertRedirect('/login');
 
-        $this->makeLoan($member, $this->makeBook('=SUM(1,1)'), 5);
-
-        $response = $this->actingAs($admin)->get(route('admin.history.export'));
-
-        $response->assertOk();
-        $this->assertStringContainsString("'=SUM(1,1)", $response->streamedContent());
+        $user = $this->makeUser('pengguna');
+        $this->actingAs($user)->get(route('admin.history.print'))->assertForbidden();
     }
 }
