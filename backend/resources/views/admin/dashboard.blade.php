@@ -20,8 +20,6 @@
         ['key' => 'stok_habis', 'label' => 'Stok Habis', 'icon' => 'alert', 'href' => route('admin.books', ['status' => 'habis']),
             'tone' => 'bg-rose-50 text-rose-600 dark:bg-rose-900/30 dark:text-rose-400'],
     ];
-
-    $loanTotal = (int) collect($monthlyLoans)->sum('total');
 @endphp
 
 <div class="mx-auto max-w-7xl space-y-6">
@@ -108,54 +106,92 @@
 
     {{-- Grafik --}}
     <section class="grid gap-6 lg:grid-cols-2">
-        {{-- Peminjaman per bulan --}}
-        <div class="{{ $card }} p-4 sm:p-5">
+        {{-- Peminjaman --}}
+        <div class="{{ $card }} p-4 sm:p-5"
+             x-data="{
+                mode: 'daily',
+                totals: @js($loanTotals),
+                ranges: { daily: '7 hari terakhir', weekly: '8 minggu terakhir', monthly: '12 bulan terakhir' }
+             }">
             <div class="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                    <h2 class="text-base font-semibold text-slate-900 dark:text-slate-50">Peminjaman per Bulan</h2>
-                    <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">12 bulan terakhir.</p>
+                    <h2 class="text-base font-semibold text-slate-900 dark:text-slate-50">Peminjaman</h2>
+                    <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400" x-text="ranges[mode]">7 hari terakhir</p>
                 </div>
-                <span class="inline-flex items-center rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-medium text-blue-700 dark:bg-blue-900/30 dark:text-blue-300">
-                    Total {{ number_format($loanTotal, 0, ',', '.') }}
-                </span>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="inline-flex items-center rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-medium text-blue-700 dark:bg-blue-900/30 dark:text-blue-300">
+                        Total <span class="ml-1 tabular-nums" x-text="new Intl.NumberFormat('id-ID').format(totals[mode])">{{ number_format($loanTotals['daily'], 0, ',', '.') }}</span>
+                    </span>
+
+                    {{-- Kontrol segmen. Select tersembunyi tetap dipakai script grafik (charts.js). --}}
+                    <div role="group" aria-label="Rentang grafik peminjaman" class="inline-flex rounded-lg bg-slate-100 p-0.5 dark:bg-slate-900">
+                        @foreach (['daily' => 'Harian', 'weekly' => 'Mingguan', 'monthly' => 'Bulanan'] as $key => $label)
+                            <button type="button"
+                                    @click="mode = '{{ $key }}'; $refs.filter.value = mode; $refs.filter.dispatchEvent(new Event('change'))"
+                                    :aria-pressed="mode === '{{ $key }}'"
+                                    :class="mode === '{{ $key }}'
+                                        ? 'bg-white text-slate-900 ring-1 ring-slate-200 dark:bg-slate-700 dark:text-slate-50 dark:ring-slate-600'
+                                        : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200'"
+                                    class="rounded-md px-3 py-1 text-xs font-medium transition-colors {{ $focus }}">
+                                {{ $label }}
+                            </button>
+                        @endforeach
+                    </div>
+
+                    <select id="loan-filter" x-ref="filter" class="sr-only" tabindex="-1" aria-hidden="true">
+                        <option value="daily" selected>Per Hari</option>
+                        <option value="weekly">Per Minggu</option>
+                        <option value="monthly">Per Bulan</option>
+                    </select>
+                </div>
             </div>
+
             <div class="relative mt-4 h-64 sm:h-72">
-                <canvas id="loan-chart" data-series='@json($monthlyLoans)' aria-label="Grafik peminjaman per bulan" role="img"></canvas>
+                <canvas id="loan-chart"
+                        data-daily='@json($loans['daily'])'
+                        data-weekly='@json($loans['weekly'])'
+                        data-monthly='@json($loans['monthly'])'
+                        aria-label="Grafik peminjaman" role="img"></canvas>
             </div>
         </div>
 
         {{-- Pengunjung --}}
-        <div class="{{ $card }} p-4 sm:p-5" x-data="{ mode: 'weekly' }">
+        <div class="{{ $card }} p-4 sm:p-5" x-data="{ mode: 'daily', ranges: { daily: '7 hari terakhir', weekly: '8 minggu terakhir', monthly: '12 bulan terakhir' } }">
             <div class="flex flex-wrap items-start justify-between gap-3">
                 <div>
                     <h2 class="text-base font-semibold text-slate-900 dark:text-slate-50">Pengunjung</h2>
-                    <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Data terkumpul sejak pencatatan pengunjung aktif.</p>
+                    <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400" x-text="ranges[mode]">7 hari terakhir</p>
                 </div>
 
-                {{-- Kontrol segmen. Select tersembunyi tetap dipakai script grafik (charts.js). --}}
-                <div role="group" aria-label="Rentang grafik pengunjung" class="inline-flex rounded-lg bg-slate-100 p-0.5 dark:bg-slate-900">
-                    @foreach (['weekly' => 'Mingguan', 'monthly' => 'Bulanan'] as $key => $label)
-                        <button type="button"
-                                @click="mode = '{{ $key }}'; $refs.filter.value = mode; $refs.filter.dispatchEvent(new Event('change'))"
-                                :aria-pressed="mode === '{{ $key }}'"
-                                :class="mode === '{{ $key }}'
-                                    ? 'bg-white text-slate-900 ring-1 ring-slate-200 dark:bg-slate-700 dark:text-slate-50 dark:ring-slate-600'
-                                    : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200'"
-                                class="rounded-md px-3 py-1 text-xs font-medium transition-colors {{ $focus }}">
-                            {{ $label }}
-                        </button>
-                    @endforeach
+                <div class="flex flex-wrap items-center gap-2">
+                    <div role="group" aria-label="Rentang grafik pengunjung" class="inline-flex rounded-lg bg-slate-100 p-0.5 dark:bg-slate-900">
+                        @foreach (['daily' => 'Harian', 'weekly' => 'Mingguan', 'monthly' => 'Bulanan'] as $key => $label)
+                            <button type="button"
+                                    @click="mode = '{{ $key }}'; $refs.filter.value = mode; $refs.filter.dispatchEvent(new Event('change'))"
+                                    :aria-pressed="mode === '{{ $key }}'"
+                                    :class="mode === '{{ $key }}'
+                                        ? 'bg-white text-slate-900 ring-1 ring-slate-200 dark:bg-slate-700 dark:text-slate-50 dark:ring-slate-600'
+                                        : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200'"
+                                    class="rounded-md px-3 py-1 text-xs font-medium transition-colors {{ $focus }}">
+                                {{ $label }}
+                            </button>
+                        @endforeach
+                    </div>
+
+                    <select id="visitor-filter" x-ref="filter" class="sr-only" tabindex="-1" aria-hidden="true">
+                        <option value="daily" selected>Per Hari</option>
+                        <option value="weekly">Per Minggu</option>
+                        <option value="monthly">Per Bulan</option>
+                    </select>
                 </div>
-                <select id="visitor-filter" x-ref="filter" class="sr-only" tabindex="-1" aria-hidden="true">
-                    <option value="weekly">Per Minggu</option>
-                    <option value="monthly">Per Bulan</option>
-                </select>
             </div>
             <div class="relative mt-4 h-64 sm:h-72">
                 <canvas
                     id="visitor-chart"
-                    data-weekly='@json($weeklyVisitors)'
-                    data-monthly='@json($monthlyVisitors)'
+                    data-daily='@json($visitors['daily'])'
+                    data-weekly='@json($visitors['weekly'])'
+                    data-monthly='@json($visitors['monthly'])'
                     aria-label="Grafik pengunjung"
                     role="img"
                 ></canvas>

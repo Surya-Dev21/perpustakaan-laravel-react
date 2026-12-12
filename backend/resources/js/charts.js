@@ -32,23 +32,29 @@ function makeChart(canvas, type, label, rows) {
     });
 }
 
+function bindFilter(canvas, select, chart) {
+    if (!canvas || !select) return;
+
+    select.addEventListener('change', (event) => {
+        const rows = JSON.parse(canvas.dataset[event.target.value] || '[]');
+        chart.data.labels = rows.map((row) => row.label);
+        chart.data.datasets[0].data = rows.map((row) => row.total);
+        chart.update();
+    });
+}
+
 const loanEl = document.getElementById('loan-chart');
 if (loanEl) {
-    charts.push(makeChart(loanEl, 'bar', 'Peminjaman', JSON.parse(loanEl.dataset.series)));
+    const chart = makeChart(loanEl, 'bar', 'Peminjaman', JSON.parse(loanEl.dataset.daily));
+    charts.push(chart);
+    bindFilter(loanEl, document.getElementById('loan-filter'), chart);
 }
 
 const visitorEl = document.getElementById('visitor-chart');
 if (visitorEl) {
-    const visitorChart = makeChart(visitorEl, 'line', 'Pengunjung', JSON.parse(visitorEl.dataset.weekly));
-    charts.push(visitorChart);
-
-    const filter = document.getElementById('visitor-filter');
-    filter?.addEventListener('change', (event) => {
-        const rows = JSON.parse(visitorEl.dataset[event.target.value]);
-        visitorChart.data.labels = rows.map((row) => row.label);
-        visitorChart.data.datasets[0].data = rows.map((row) => row.total);
-        visitorChart.update();
-    });
+    const chart = makeChart(visitorEl, 'line', 'Pengunjung', JSON.parse(visitorEl.dataset.daily));
+    charts.push(chart);
+    bindFilter(visitorEl, document.getElementById('visitor-filter'), chart);
 }
 
 function applyTheme() {
