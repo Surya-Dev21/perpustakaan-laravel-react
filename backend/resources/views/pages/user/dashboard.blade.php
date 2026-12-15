@@ -6,7 +6,7 @@
     <div class="min-w-0">
         <h1 class="truncate text-base font-semibold sm:text-lg">
             Halo, {{ $user->username }}!
-            <span aria-hidden="true">👋</span>
+            <span aria-hidden="true"></span>
         </h1>
         <p class="truncate text-[11px] text-muted-foreground sm:text-xs">
             {{ now()->locale('id')->translatedFormat('l, j F Y') }} &bull; PustakaNusa
