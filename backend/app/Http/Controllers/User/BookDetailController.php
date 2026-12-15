@@ -12,7 +12,44 @@ class BookDetailController extends Controller
     {
         $buku->load('kategori');
 
-        return view('pages.user.book-detail', compact('buku'));
+        $sudahDipinjam = Peminjaman::where('user_id', auth()->id())
+            ->where('buku_id', $buku->id)
+            ->whereNull('tgl_pengembalian')
+            ->exists();
+
+        $estimasiKembali = now()->addDays(7)->format('d M Y');
+
+        $dipinjamUser = Peminjaman::where('user_id', auth()->id())
+            ->whereNull('tgl_pengembalian')
+            ->pluck('buku_id')
+            ->all();
+
+        $relatedBooks = collect();
+
+        if ($buku->kategori_id) {
+            $relatedBooks = Buku::with('kategori')
+                ->withCount(['peminjaman as dipinjam_count' => fn ($q) => $q->whereNull('tgl_pengembalian')])
+                ->where('kategori_id', $buku->kategori_id)
+                ->where('id', '!=', $buku->id)
+                ->orderBy('judul')
+                ->limit(4)
+                ->get()
+                ->map(fn (Buku $item) => [
+                    'id' => $item->id,
+                    'isbn' => $item->isbn,
+                    'judul' => $item->judul,
+                    'penulis' => $item->penulis,
+                    'penerbit' => $item->penerbit,
+                    'kategori' => $item->kategori?->nama_kategori ?? 'Tanpa kategori',
+                    'cover_id' => $item->cover_id,
+                    'cover_url' => $item->coverUrl('M'),
+                    'stok' => (int) $item->stok,
+                    'stok_tersedia' => max(0, (int) $item->stok - (int) $item->dipinjam_count),
+                    'sudah_dipinjam' => in_array($item->id, $dipinjamUser, true),
+                ]);
+        }
+
+        return view('pages.user.book-detail', compact('buku', 'sudahDipinjam', 'estimasiKembali', 'relatedBooks'));
     }
 
     public function borrow(Buku $buku)

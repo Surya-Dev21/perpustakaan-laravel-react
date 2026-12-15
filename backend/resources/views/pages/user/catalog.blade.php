@@ -3,6 +3,10 @@
 @section('title', 'Katalog Buku - Perpustakaan')
 
 @section('content')
+@php
+    $hasFilter = $search !== '' || filled($selectedCategory) || $onlyAvailable || $sort !== 'judul_asc';
+@endphp
+
 <div class="min-h-screen bg-background">
     @include('partials.user-navbar')
 
@@ -25,64 +29,78 @@
                         aria-label="Cari buku"
                     >
                 </div>
-                <button type="submit" class="btn-primary">Cari</button>
-                @if ($search !== '')
+                <button type="submit" class="btn-primary cursor-pointer">Cari</button>
+                @if ($hasFilter)
                     <a href="{{ route('katalog') }}" class="btn-outline">Reset</a>
                 @endif
+            </div>
+
+            <div class="mt-3 flex flex-wrap items-center gap-3">
+                <label class="sr-only" for="filter-kategori">Kategori</label>
+                <select
+                    id="filter-kategori"
+                    name="kategori"
+                    onchange="this.form.submit()"
+                    class="input h-10 w-full cursor-pointer sm:w-auto sm:min-w-44"
+                >
+                    <option value="">Semua Kategori</option>
+                    @foreach ($categories as $category)
+                        <option value="{{ $category->id }}" @selected((string) $selectedCategory === (string) $category->id)>
+                            {{ $category->nama_kategori }}
+                        </option>
+                    @endforeach
+                </select>
+
+                <label class="sr-only" for="filter-sort">Urutkan</label>
+                <select
+                    id="filter-sort"
+                    name="sort"
+                    onchange="this.form.submit()"
+                    class="input h-10 w-full cursor-pointer sm:w-auto sm:min-w-40"
+                >
+                    <option value="judul_asc" @selected($sort === 'judul_asc')>Judul A–Z</option>
+                    <option value="terbaru" @selected($sort === 'terbaru')>Terbaru</option>
+                    <option value="stok_desc" @selected($sort === 'stok_desc')>Stok Terbanyak</option>
+                </select>
+
+                <label class="flex cursor-pointer items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground">
+                    <input
+                        type="checkbox"
+                        name="tersedia"
+                        value="1"
+                        onchange="this.form.submit()"
+                        @checked($onlyAvailable)
+                        class="h-4 w-4 cursor-pointer rounded border-input"
+                    >
+                    Hanya yang tersedia
+                </label>
             </div>
         </form>
 
         @if ($books->isEmpty())
             <div class="card p-12 text-center">
                 <h3 class="text-lg font-semibold">Buku tidak ditemukan</h3>
-                <p class="mt-1 text-sm text-muted-foreground">Coba gunakan kata kunci pencarian yang berbeda.</p>
+                <p class="mt-1 text-sm text-muted-foreground">Coba gunakan kata kunci pencarian atau filter yang berbeda.</p>
+                @if ($hasFilter)
+                    <a href="{{ route('katalog') }}" class="btn-outline mt-4">Reset Filter</a>
+                @endif
             </div>
         @else
-            <div class="mb-3 flex items-center justify-between">
+            <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
                 <h2 class="font-semibold">Daftar Buku</h2>
-                <span class="text-sm text-muted-foreground">{{ $books->count() }} buku</span>
+                <span class="text-sm text-muted-foreground">
+                    Menampilkan {{ $books->firstItem() }}–{{ $books->lastItem() }} dari {{ $books->total() }} buku
+                </span>
             </div>
 
             <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 @foreach ($books as $book)
-                    <article class="card flex flex-col overflow-hidden">
-                        <div class="flex h-52 items-center justify-center bg-muted/40">
-                            @php
-                                $coverSrc = $book['cover_url'] ?? null;
-                            @endphp
-                            @if ($coverSrc)
-                                <img src="{{ $coverSrc }}"
-                                     alt="{{ $book['judul'] }}"
-                                     loading="lazy"
-                                     onerror="this.style.display='none'; this.nextElementSibling?.classList.remove('hidden');"
-                                     class="h-full w-full object-contain p-2">
-                                <span class="hidden text-xs text-muted-foreground">Tidak ada cover</span>
-                            @else
-                                <span class="text-xs text-muted-foreground">Tidak ada cover</span>
-                            @endif
-                        </div>
-
-                        <div class="flex flex-1 flex-col p-4">
-                            <span class="badge-secondary w-fit">{{ $book['kategori'] }}</span>
-                            <h3 class="mt-2 line-clamp-2 font-semibold">{{ $book['judul'] }}</h3>
-                            <p class="mt-1 text-sm text-muted-foreground">{{ $book['penulis'] ?: 'Penulis tidak diketahui' }}</p>
-                            <p class="text-xs text-muted-foreground/70">{{ $book['penerbit'] ?: 'Penerbit tidak diketahui' }}</p>
-
-                            <div class="mt-3 flex items-center justify-between">
-                                <span class="badge {{ $book['stok_tersedia'] > 0 ? 'badge-success' : 'badge-destructive' }}">
-                                    {{ $book['stok_tersedia'] > 0 ? 'Tersedia' : 'Tidak tersedia' }}
-                                </span>
-                                <span class="text-xs text-muted-foreground">Stok: {{ $book['stok_tersedia'] }}/{{ $book['stok'] }}</span>
-                            </div>
-
-                            @if ($book['sudah_dipinjam'])
-                                <p class="mt-2 text-xs font-medium text-blue-600">Sedang Anda pinjam</p>
-                            @endif
-
-                            <a href="{{ route('buku.detail', $book['id']) }}" class="btn-outline mt-4 w-full">Detail</a>
-                        </div>
-                    </article>
+                    <x-user.book-card :book="$book" />
                 @endforeach
+            </div>
+
+            <div class="mt-6">
+                {{ $books->links() }}
             </div>
         @endif
     </main>

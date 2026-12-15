@@ -21,6 +21,7 @@ class BorrowedController extends Controller
 
                 return [
                     'id' => $peminjaman->id,
+                    'buku_id' => $peminjaman->buku_id,
                     'judul' => $peminjaman->buku?->judul ?? '-',
                     'penulis' => $peminjaman->buku?->penulis ?? '-',
                     'kategori' => $peminjaman->buku?->kategori?->nama_kategori ?? '-',
@@ -31,6 +32,12 @@ class BorrowedController extends Controller
                 ];
             });
 
-        return view('pages.user.borrowed', compact('loans'));
+        $summary = [
+            'total' => $loans->count(),
+            'segera' => $loans->where('terlambat', false)->where('hari', '<=', 2)->count(),
+            'terlambat' => $loans->where('terlambat', true)->count(),
+        ];
+
+        return view('pages.user.borrowed', compact('loans', 'summary'));
     }
 }

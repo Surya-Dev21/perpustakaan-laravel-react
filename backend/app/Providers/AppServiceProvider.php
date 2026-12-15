@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Models\Peminjaman;
 use App\Observers\PeminjamanObserver;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -22,5 +23,24 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Peminjaman::observe(PeminjamanObserver::class);
+
+        View::composer('partials.user-navbar', function ($view) {
+            $activeLoanCount = 0;
+            $hasOverdueLoan = false;
+
+            if (auth()->check()) {
+                $userId = auth()->id();
+                $activeLoanCount = Peminjaman::where('user_id', $userId)
+                    ->whereNull('tgl_pengembalian')
+                    ->count();
+
+                $hasOverdueLoan = Peminjaman::where('user_id', $userId)
+                    ->whereNull('tgl_pengembalian')
+                    ->whereDate('batas_peminjaman', '<', now()->toDateString())
+                    ->exists();
+            }
+
+            $view->with(compact('activeLoanCount', 'hasOverdueLoan'));
+        });
     }
 }
