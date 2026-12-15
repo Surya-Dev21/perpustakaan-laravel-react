@@ -7,6 +7,7 @@ use App\Models\Kategori;
 use App\Models\Peminjaman;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 class UserPagesTest extends TestCase
@@ -247,5 +248,56 @@ class UserPagesTest extends TestCase
             ->assertSee($late->judul)
             ->assertDontSee($active->judul)
             ->assertSee('Terlambat saat kembali');
+    }
+
+    public function test_user_dashboard_renders_welcome_and_layout_navigation(): void
+    {
+        $user = $this->makeUser();
+
+        $this->actingAs($user)
+            ->get(route('beranda'))
+            ->assertOk()
+            ->assertSee('Selamat datang, '.$user->username.'!')
+            ->assertSee('Beranda')
+            ->assertSee('Katalog Buku')
+            ->assertSee('Pinjaman Saya')
+            ->assertSee('Riwayat Peminjaman')
+            ->assertSee('id="theme-toggle"', false)
+            ->assertSee('id="website-menu-toggle"', false)
+            ->assertSee('id="website-sidebar"', false);
+    }
+
+    public function test_user_can_mark_notifications_as_read(): void
+    {
+        $user = $this->makeUser();
+
+        $notification = $user->notifications()->create([
+            'id' => (string) Str::uuid(),
+            'type' => 'App\\Notifications\\DueSoonNotification',
+            'data' => ['message' => 'Batas pengembalian buku mendekat.'],
+        ]);
+
+        $this->assertNull($notification->read_at);
+
+        $this->actingAs($user)
+            ->get(route('beranda'))
+            ->assertOk()
+            ->assertSee('Batas pengembalian buku mendekat.');
+
+        $this->actingAs($user)
+            ->post(route('notifications.read'))
+            ->assertRedirect();
+
+        $this->assertNotNull($notification->fresh()->read_at);
+    }
+
+    public function test_login_redirects_member_to_beranda(): void
+    {
+        $user = $this->makeUser();
+
+        $this->post('/login', [
+            'email' => $user->email,
+            'password' => 'password',
+        ])->assertRedirect(route('beranda'));
     }
 }

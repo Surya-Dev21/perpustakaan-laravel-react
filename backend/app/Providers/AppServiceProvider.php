@@ -24,7 +24,7 @@ class AppServiceProvider extends ServiceProvider
     {
         Peminjaman::observe(PeminjamanObserver::class);
 
-        View::composer('partials.user-navbar', function ($view) {
+        View::composer(['partials.user-navbar', 'partials.user-sidebar'], function ($view) {
             $activeLoanCount = 0;
             $hasOverdueLoan = false;
 

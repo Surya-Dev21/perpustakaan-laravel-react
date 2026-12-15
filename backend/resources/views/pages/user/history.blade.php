@@ -1,6 +1,6 @@
-@extends('layouts.app')
+@extends('layouts.user')
 
-@section('title', 'Riwayat Peminjaman - Perpustakaan')
+@section('title', 'Riwayat Peminjaman')
 
 @section('content')
 @php
@@ -11,10 +11,7 @@
     ];
 @endphp
 
-<div class="min-h-screen bg-background">
-    @include('partials.user-navbar')
-
-    <main class="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+<div class="mx-auto max-w-5xl">
         <header class="mb-6">
             <h1 class="text-2xl font-bold sm:text-3xl">Riwayat Peminjaman</h1>
             <p class="mt-1 text-sm text-muted-foreground">Seluruh transaksi peminjaman yang pernah Anda lakukan.</p>
@@ -66,7 +63,7 @@
                         </dl>
 
                         <div class="mt-3 flex flex-wrap gap-2">
-                            <span class="badge {{ $loan['aktif'] ? 'border-transparent bg-blue-100 text-blue-700' : 'badge-success' }}">
+                            <span class="badge {{ $loan['aktif'] ? 'border-transparent bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300' : 'badge-success' }}">
                                 {{ $loan['aktif'] ? 'Sedang Dipinjam' : 'Dikembalikan' }}
                             </span>
                             @if ($loan['pernah_terlambat'])
@@ -102,7 +99,7 @@
                                     <td class="px-4 py-3">{{ $loan['tgl_pengembalian'] ?? '-' }}</td>
                                     <td class="px-4 py-3">
                                         <div class="flex flex-wrap gap-2">
-                                            <span class="badge {{ $loan['aktif'] ? 'border-transparent bg-blue-100 text-blue-700' : 'badge-success' }}">
+                                            <span class="badge {{ $loan['aktif'] ? 'border-transparent bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300' : 'badge-success' }}">
                                                 {{ $loan['aktif'] ? 'Sedang Dipinjam' : 'Dikembalikan' }}
                                             </span>
                                             @if ($loan['pernah_terlambat'])
@@ -121,6 +118,5 @@
                 {{ $loans->links() }}
             </div>
         @endif
-    </main>
 </div>
 @endsection

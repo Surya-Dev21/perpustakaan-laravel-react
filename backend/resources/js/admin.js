@@ -21,15 +21,35 @@ sidebarClose?.addEventListener('click', () => setSidebar(false));
 const webSidebar = document.getElementById('website-sidebar');
 const webOverlay = document.getElementById('website-overlay');
 const webToggle = document.getElementById('website-menu-toggle');
+const webMainWrapper = document.getElementById('user-main-wrapper');
+const desktopQuery = window.matchMedia('(min-width: 1024px)');
+let webSidebarOpen = desktopQuery.matches;
 
 function setWebSidebar(open) {
+    webSidebarOpen = open;
+    const desktop = desktopQuery.matches;
+
     webSidebar?.classList.toggle('-translate-x-full', !open);
-    webOverlay?.classList.toggle('hidden', !open);
+    webSidebar?.classList.toggle('lg:-translate-x-full', !open && desktop);
+    webSidebar?.classList.toggle('lg:translate-x-0', open || !desktop);
+    webOverlay?.classList.toggle('hidden', !open || desktop);
+    webMainWrapper?.classList.toggle('lg:pl-0', !open && desktop);
+    webMainWrapper?.classList.toggle('lg:pl-64', open || !desktop);
     webToggle?.setAttribute('aria-expanded', String(open));
+
+    if (webSidebar) {
+        webSidebar.inert = !open;
+    }
 }
 
+setWebSidebar(webSidebarOpen);
+
+desktopQuery.addEventListener('change', (event) => {
+    setWebSidebar(event.matches);
+});
+
 webToggle?.addEventListener('click', () => {
-    setWebSidebar(webToggle.getAttribute('aria-expanded') !== 'true');
+    setWebSidebar(!webSidebarOpen);
 });
 
 webOverlay?.addEventListener('click', () => setWebSidebar(false));

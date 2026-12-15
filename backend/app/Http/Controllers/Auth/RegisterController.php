@@ -41,6 +41,6 @@ class RegisterController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->route('katalog')->with('success', 'Registrasi berhasil. Selamat datang!');
+        return redirect()->route('beranda')->with('success', 'Registrasi berhasil. Selamat datang!');
     }
 }
