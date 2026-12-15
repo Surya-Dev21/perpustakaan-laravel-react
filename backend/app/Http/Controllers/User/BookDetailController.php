@@ -67,6 +67,14 @@ class BookDetailController extends Controller
             return back()->with('error', 'Stok buku ini sedang tidak tersedia.');
         }
 
+        $activeLoanCount = Peminjaman::where('user_id', auth()->id())
+            ->whereNull('tgl_pengembalian')
+            ->count();
+
+        if ($activeLoanCount >= Peminjaman::MAX_ACTIVE_LOANS) {
+            return back()->with('error', 'Batas maksimal '.Peminjaman::MAX_ACTIVE_LOANS.' buku aktif tercapai. Kembalikan buku terlebih dahulu.');
+        }
+
         Peminjaman::create([
             'user_id' => auth()->id(),
             'buku_id' => $buku->id,

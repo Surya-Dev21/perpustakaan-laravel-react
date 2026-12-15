@@ -27,6 +27,7 @@ class AppServiceProvider extends ServiceProvider
         View::composer(['partials.user-navbar', 'partials.user-sidebar'], function ($view) {
             $activeLoanCount = 0;
             $hasOverdueLoan = false;
+            $unreadNotificationCount = 0;
 
             if (auth()->check()) {
                 $userId = auth()->id();
@@ -38,9 +39,11 @@ class AppServiceProvider extends ServiceProvider
                     ->whereNull('tgl_pengembalian')
                     ->whereDate('batas_peminjaman', '<', now()->toDateString())
                     ->exists();
+
+                $unreadNotificationCount = auth()->user()->unreadNotifications()->count();
             }
 
-            $view->with(compact('activeLoanCount', 'hasOverdueLoan'));
+            $view->with(compact('activeLoanCount', 'hasOverdueLoan', 'unreadNotificationCount'));
         });
     }
 }
