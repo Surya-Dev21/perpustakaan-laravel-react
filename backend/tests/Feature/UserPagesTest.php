@@ -7,6 +7,7 @@ use App\Models\Kategori;
 use App\Models\Peminjaman;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 class UserPagesTest extends TestCase
@@ -198,7 +199,7 @@ class UserPagesTest extends TestCase
             ->assertOk()
             ->assertSee('Anda sedang meminjam buku ini')
             ->assertSee('Lihat di Buku Dipinjam')
-            ->assertDontSee('Pinjam Buku')
+            ->assertDontSee('id="pinjam-form"', false)
             ->assertSee('Buku Serupa');
     }
 
@@ -247,5 +248,133 @@ class UserPagesTest extends TestCase
             ->assertSee($late->judul)
             ->assertDontSee($active->judul)
             ->assertSee('Terlambat saat kembali');
+    }
+
+    public function test_user_dashboard_renders_welcome_and_layout_navigation(): void
+    {
+        $user = $this->makeUser();
+
+        $this->actingAs($user)
+            ->get(route('beranda'))
+            ->assertOk()
+            ->assertSee('Halo, '.$user->username.'!')
+            ->assertSee('Beranda')
+            ->assertSee('Katalog & Cari Buku')
+            ->assertSee('Pinjaman Saya')
+            ->assertSee('Riwayat Peminjaman')
+            ->assertSee('Buku Dipinjam')
+            ->assertSee('Tenggat Terdekat')
+            ->assertSee('Buku Dikembalikan')
+            ->assertSee('Keterlambatan')
+            ->assertSee('Rekomendasi Buku')
+            ->assertSee('id="theme-toggle"', false)
+            ->assertSee('id="website-menu-toggle"', false)
+            ->assertSee('id="website-sidebar"', false)
+            ->assertSee('id="navbar-search"', false);
+    }
+
+    public function test_user_dashboard_shows_loans_and_book_recommendations(): void
+    {
+        $user = $this->makeUser();
+
+        $dueSoon = $this->makeBook('Biologi Kelas XI');
+        Peminjaman::create([
+            'user_id' => $user->id,
+            'buku_id' => $dueSoon->id,
+            'tgl_peminjaman' => now()->subDays(4)->toDateString(),
+            'batas_peminjaman' => now()->addDays(2)->toDateString(),
+        ]);
+
+        $overdue = $this->makeBook('Laskar Pelangi');
+        Peminjaman::create([
+            'user_id' => $user->id,
+            'buku_id' => $overdue->id,
+            'tgl_peminjaman' => now()->subDays(10)->toDateString(),
+            'batas_peminjaman' => now()->subDay()->toDateString(),
+        ]);
+
+        $returned = $this->makeBook('Fisika Terapan XI');
+        Peminjaman::create([
+            'user_id' => $user->id,
+            'buku_id' => $returned->id,
+            'tgl_peminjaman' => now()->subDays(20)->toDateString(),
+            'batas_peminjaman' => now()->subDays(13)->toDateString(),
+            'tgl_pengembalian' => now()->subDays(15)->toDateString(),
+        ]);
+
+        $this->actingAs($user)
+            ->get(route('beranda'))
+            ->assertOk()
+            ->assertSee('Biologi Kelas XI')
+            ->assertSee('Laskar Pelangi')
+            ->assertSee('Fisika Terapan XI')
+            ->assertSee('Terlambat 1 Hari')
+            ->assertSee('Sedang Dipinjam')
+            ->assertSee('Pinjam Buku')
+            ->assertSee('Pinjaman Lainnya')
+            ->assertSee('Kuota pinjam: 2/5 terpakai')
+            ->assertSee('33% Dikembalikan');
+    }
+
+    public function test_borrow_is_blocked_when_active_loan_limit_is_reached(): void
+    {
+        $user = $this->makeUser();
+
+        for ($i = 1; $i <= Peminjaman::MAX_ACTIVE_LOANS; $i++) {
+            $book = $this->makeBook('Buku Aktif '.$i);
+
+            Peminjaman::create([
+                'user_id' => $user->id,
+                'buku_id' => $book->id,
+                'tgl_peminjaman' => now()->toDateString(),
+                'batas_peminjaman' => now()->addDays(7)->toDateString(),
+            ]);
+        }
+
+        $newBook = $this->makeBook('Buku Baru');
+
+        $this->actingAs($user)
+            ->post(route('buku.borrow', $newBook))
+            ->assertRedirect()
+            ->assertSessionHas('error');
+
+        $this->assertDatabaseMissing('peminjaman', [
+            'user_id' => $user->id,
+            'buku_id' => $newBook->id,
+        ]);
+    }
+
+    public function test_user_can_mark_notifications_as_read(): void
+    {
+        $user = $this->makeUser();
+
+        $notification = $user->notifications()->create([
+            'id' => (string) Str::uuid(),
+            'type' => 'App\\Notifications\\DueSoonNotification',
+            'data' => ['message' => 'Batas pengembalian buku mendekat.'],
+        ]);
+
+        $this->assertNull($notification->read_at);
+
+        $this->actingAs($user)
+            ->get(route('beranda'))
+            ->assertOk()
+            ->assertSee('Batas pengembalian buku mendekat.');
+
+        $this->actingAs($user)
+            ->post(route('notifications.read'))
+            ->assertRedirect();
+
+        $this->assertNotNull($notification->fresh()->read_at);
+    }
+
+    public function test_login_redirects_member_to_beranda(): void
+    {
+        $user = $this->makeUser();
+
+        $this->post('/login', [
+            'email' => $user->email,
+            'password' => 'password',
+        ])->assertRedirect(route('beranda'));
     }
 }

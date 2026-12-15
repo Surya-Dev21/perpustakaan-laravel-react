@@ -1,16 +1,13 @@
-@extends('layouts.app')
+@extends('layouts.user')
 
-@section('title', 'Katalog Buku - Perpustakaan')
+@section('title', 'Katalog Buku')
 
 @section('content')
 @php
     $hasFilter = $search !== '' || filled($selectedCategory) || $onlyAvailable || $sort !== 'judul_asc';
 @endphp
 
-<div class="min-h-screen bg-background">
-    @include('partials.user-navbar')
-
-    <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+<div class="mx-auto max-w-7xl">
         <header class="mb-6">
             <h1 class="text-2xl font-bold sm:text-3xl">Katalog Buku</h1>
             <p class="mt-1 text-sm text-muted-foreground">Temukan buku yang ingin Anda baca.</p>
@@ -103,6 +100,5 @@
                 {{ $books->links() }}
             </div>
         @endif
-    </main>
 </div>
 @endsection

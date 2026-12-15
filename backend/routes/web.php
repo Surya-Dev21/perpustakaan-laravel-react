@@ -13,13 +13,14 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\User\BorrowedController;
 use App\Http\Controllers\User\CatalogController;
 use App\Http\Controllers\User\BookDetailController;
+use App\Http\Controllers\User\DashboardController as UserDashboardController;
 use App\Http\Controllers\User\HistoryController as UserHistoryController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return redirect()->route(auth()->check() ? 'katalog' : 'login');
+    return redirect()->route(auth()->check() ? 'beranda' : 'login');
 });
 
 Route::middleware('guest')->group(function () {
@@ -39,11 +40,18 @@ Route::post('/logout', function (Request $request) {
 })->middleware('auth')->name('logout');
 
 Route::middleware('auth')->group(function () {
+    Route::get('/beranda', [UserDashboardController::class, 'index'])->name('beranda');
     Route::get('/katalog', [CatalogController::class, 'index'])->name('katalog');
     Route::get('/buku/{buku}', [BookDetailController::class, 'show'])->name('buku.detail');
     Route::post('/buku/{buku}/pinjam', [BookDetailController::class, 'borrow'])->name('buku.borrow');
     Route::get('/dipinjam', [BorrowedController::class, 'index'])->name('dipinjam');
     Route::get('/riwayat', [UserHistoryController::class, 'index'])->name('riwayat');
+
+    Route::post('/notifications/read', function (Request $request) {
+        $request->user()->unreadNotifications()->update(['read_at' => now()]);
+
+        return back();
+    })->name('notifications.read');
 });
 
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {

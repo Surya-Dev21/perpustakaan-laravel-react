@@ -25,7 +25,7 @@
         @endif
 
         @if ($book['sudah_dipinjam'])
-            <span class="badge absolute left-2.5 top-2.5 border-transparent bg-blue-100 text-blue-700 shadow-sm">Sedang Dipinjam</span>
+            <span class="badge absolute left-2.5 top-2.5 border-transparent bg-blue-100 text-blue-700 shadow-sm dark:bg-blue-900/40 dark:text-blue-200">Sedang Dipinjam</span>
         @endif
     </a>
 

@@ -44,6 +44,6 @@ class LoginController extends Controller
 
     protected function redirectFor(?string $role)
     {
-        return redirect()->intended($role === 'admin' ? route('admin.dashboard') : route('katalog'));
+        return redirect()->intended($role === 'admin' ? route('admin.dashboard') : route('beranda'));
     }
 }

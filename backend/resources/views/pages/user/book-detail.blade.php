@@ -1,12 +1,9 @@
-@extends('layouts.app')
+@extends('layouts.user')
 
-@section('title', 'Detail Buku - Perpustakaan')
+@section('title', 'Detail Buku')
 
 @section('content')
-<div class="min-h-screen bg-background">
-    @include('partials.user-navbar')
-
-    <main class="mx-auto max-w-4xl px-4 py-8 sm:px-6">
+<div class="mx-auto max-w-4xl">
         <div class="mb-4">
             <a href="{{ route('katalog') }}" class="btn-outline btn-sm">
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg>
@@ -67,12 +64,12 @@
                 </p>
 
                 @if ($sudahDipinjam)
-                    <div class="mt-6 rounded-lg border border-blue-200 bg-blue-50 p-4">
-                        <strong class="flex items-center gap-2 text-sm text-blue-700">
+                    <div class="mt-6 rounded-lg border border-blue-200 bg-blue-50 p-4 dark:border-blue-800 dark:bg-blue-950/40">
+                        <strong class="flex items-center gap-2 text-sm text-blue-700 dark:text-blue-300">
                             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 8h.01" /><path d="M11 12h1v4h1" /></svg>
                             Anda sedang meminjam buku ini
                         </strong>
-                        <p class="mt-1 text-sm text-blue-700/80">
+                        <p class="mt-1 text-sm text-blue-700/80 dark:text-blue-200/80">
                             Buku ini tercatat aktif di peminjaman Anda. Lihat detail dan batas pengembaliannya di halaman Buku Dipinjam.
                         </p>
                     </div>
@@ -81,14 +78,14 @@
                         <a href="{{ route('dipinjam') }}" class="btn-outline">Lihat di Buku Dipinjam</a>
                     </div>
                 @else
-                    <div class="mt-6 rounded-lg border p-4 {{ $buku->stok_tersedia > 0 ? 'border-emerald-200 bg-emerald-50' : 'border-red-200 bg-red-50' }}">
-                        <strong class="text-sm {{ $buku->stok_tersedia > 0 ? 'text-emerald-700' : 'text-red-700' }}">
+                    <div class="mt-6 rounded-lg border p-4 {{ $buku->stok_tersedia > 0 ? 'border-emerald-200 bg-emerald-50 dark:border-emerald-800 dark:bg-emerald-950/40' : 'border-red-200 bg-red-50 dark:border-red-800 dark:bg-red-950/40' }}">
+                        <strong class="text-sm {{ $buku->stok_tersedia > 0 ? 'text-emerald-700 dark:text-emerald-300' : 'text-red-700 dark:text-red-300' }}">
                             {{ $buku->stok_tersedia > 0 ? 'Buku tersedia' : 'Buku sedang tidak tersedia' }}
                         </strong>
-                        <p class="mt-1 text-sm {{ $buku->stok_tersedia > 0 ? 'text-emerald-700/80' : 'text-red-700/80' }}">
+                        <p class="mt-1 text-sm {{ $buku->stok_tersedia > 0 ? 'text-emerald-700/80 dark:text-emerald-200/80' : 'text-red-700/80 dark:text-red-200/80' }}">
                             @if ($buku->stok_tersedia > 0)
                                 Buku ini tersedia untuk dipinjam. Jika dipinjam hari ini, batas pengembalian:
-                                <strong class="text-emerald-700">{{ $estimasiKembali }}</strong> (7 hari).
+                                <strong class="text-emerald-700 dark:text-emerald-300">{{ $estimasiKembali }}</strong> (7 hari).
                             @else
                                 Saat ini tidak ada stok buku yang tersedia untuk dipinjam.
                             @endif
@@ -143,6 +140,5 @@
                 </div>
             </section>
         @endif
-    </main>
 </div>
 @endsection
