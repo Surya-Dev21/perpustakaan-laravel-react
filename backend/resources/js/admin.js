@@ -61,6 +61,7 @@ document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
 
     setSidebar(false);
+    setWebSidebar(false);
     document.querySelectorAll('details[data-dropdown]').forEach((dropdown) => {
         dropdown.open = false;
     });

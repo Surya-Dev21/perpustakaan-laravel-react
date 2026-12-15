@@ -23,18 +23,20 @@ class UserPagesTest extends TestCase
         ]);
     }
 
-    private function makeBook(string $judul = 'Buku Uji'): Buku
+    private function makeBook(string $judul = 'Buku Uji', int $stok = 2): Buku
     {
+        static $isbnSeq = 0;
+
         $kategori = Kategori::create(['nama_kategori' => 'Fiksi']);
 
         return Buku::create([
-            'isbn' => '9780000000001',
+            'isbn' => '978'.str_pad((string) ++$isbnSeq, 10, '0', STR_PAD_LEFT),
             'judul' => $judul,
             'penulis' => 'Penulis Uji',
             'penerbit' => 'Penerbit Uji',
             'tahun_terbit' => 2026,
             'kategori_id' => $kategori->id,
-            'stok' => 2,
+            'stok' => $stok,
         ]);
     }
 
@@ -105,7 +107,145 @@ class UserPagesTest extends TestCase
             'batas_peminjaman' => now()->addDays(7)->toDateString(),
         ]);
 
-        $this->actingAs($user)->get(route('dipinjam'))->assertOk()->assertSee($book->judul);
-        $this->actingAs($user)->get(route('riwayat'))->assertOk()->assertSee($book->judul);
+        $this->actingAs($user)->get(route('dipinjam'))
+            ->assertOk()
+            ->assertSee($book->judul)
+            ->assertSee('Total Sedang Dipinjam')
+            ->assertSee('Mendekati Jatuh Tempo')
+            ->assertSee(route('buku.detail', $book), false);
+
+        $this->actingAs($user)->get(route('riwayat'))
+            ->assertOk()
+            ->assertSee($book->judul)
+            ->assertSee('Sedang Dipinjam')
+            ->assertSee(route('buku.detail', $book), false);
+    }
+
+    public function test_catalog_paginates_ten_books_and_keeps_filters_in_links(): void
+    {
+        $user = $this->makeUser();
+        $kategori = Kategori::create(['nama_kategori' => 'Fiksi']);
+
+        foreach (range(1, 12) as $i) {
+            Buku::create([
+                'isbn' => '97800000000'.str_pad((string) $i, 2, '0', STR_PAD_LEFT),
+                'judul' => sprintf('Buku %02d', $i),
+                'penulis' => 'Penulis Uji',
+                'penerbit' => 'Penerbit Uji',
+                'tahun_terbit' => 2026,
+                'kategori_id' => $kategori->id,
+                'stok' => 2,
+            ]);
+        }
+
+        $this->actingAs($user)
+            ->get(route('katalog'))
+            ->assertOk()
+            ->assertSee('Menampilkan 1–10 dari 12 buku')
+            ->assertSee('Buku 01')
+            ->assertDontSee('Buku 11');
+
+        $this->actingAs($user)
+            ->get(route('katalog', [
+                'kategori' => $kategori->id,
+                'tersedia' => 1,
+                'sort' => 'stok_desc',
+                'page' => 2,
+            ]))
+            ->assertOk()
+            ->assertSee('Menampilkan 11–12 dari 12 buku')
+            ->assertSee('Buku 12')
+            ->assertSee('kategori='.$kategori->id, false)
+            ->assertSee('tersedia=1', false);
+    }
+
+    public function test_catalog_availability_filter_hides_fully_borrowed_books(): void
+    {
+        $user = $this->makeUser();
+        $available = $this->makeBook('Buku Tersedia');
+        $borrowed = $this->makeBook('Buku Habis', 1);
+
+        Peminjaman::create([
+            'user_id' => $user->id,
+            'buku_id' => $borrowed->id,
+            'tgl_peminjaman' => now()->toDateString(),
+            'batas_peminjaman' => now()->addDays(7)->toDateString(),
+        ]);
+
+        $this->actingAs($user)
+            ->get(route('katalog', ['tersedia' => 1]))
+            ->assertOk()
+            ->assertSee($available->judul)
+            ->assertDontSee($borrowed->judul);
+    }
+
+    public function test_book_detail_reflects_active_loan_and_suggests_related_books(): void
+    {
+        $user = $this->makeUser();
+        $book = $this->makeBook('Buku Utama');
+        $related = $this->makeBook('Buku Serupa');
+        $related->update(['kategori_id' => $book->kategori_id]);
+
+        Peminjaman::create([
+            'user_id' => $user->id,
+            'buku_id' => $book->id,
+            'tgl_peminjaman' => now()->toDateString(),
+            'batas_peminjaman' => now()->addDays(7)->toDateString(),
+        ]);
+
+        $this->actingAs($user)
+            ->get(route('buku.detail', $book))
+            ->assertOk()
+            ->assertSee('Anda sedang meminjam buku ini')
+            ->assertSee('Lihat di Buku Dipinjam')
+            ->assertDontSee('Pinjam Buku')
+            ->assertSee('Buku Serupa');
+    }
+
+    public function test_book_detail_shows_return_deadline_when_not_yet_borrowed(): void
+    {
+        $user = $this->makeUser();
+        $book = $this->makeBook();
+
+        $this->actingAs($user)
+            ->get(route('buku.detail', $book))
+            ->assertOk()
+            ->assertSee('Pinjam Buku')
+            ->assertSee(now()->addDays(7)->format('d M Y'));
+    }
+
+    public function test_history_filters_by_status_and_flags_late_returns(): void
+    {
+        $user = $this->makeUser();
+        $active = $this->makeBook('Buku Aktif');
+        $late = $this->makeBook('Buku Telat');
+
+        Peminjaman::create([
+            'user_id' => $user->id,
+            'buku_id' => $active->id,
+            'tgl_peminjaman' => now()->toDateString(),
+            'batas_peminjaman' => now()->addDays(7)->toDateString(),
+        ]);
+
+        Peminjaman::create([
+            'user_id' => $user->id,
+            'buku_id' => $late->id,
+            'tgl_peminjaman' => now()->subDays(10)->toDateString(),
+            'batas_peminjaman' => now()->subDays(3)->toDateString(),
+            'tgl_pengembalian' => now()->subDays(2)->toDateString(),
+        ]);
+
+        $this->actingAs($user)
+            ->get(route('riwayat', ['status' => 'aktif']))
+            ->assertOk()
+            ->assertSee($active->judul)
+            ->assertDontSee($late->judul);
+
+        $this->actingAs($user)
+            ->get(route('riwayat', ['status' => 'selesai']))
+            ->assertOk()
+            ->assertSee($late->judul)
+            ->assertDontSee($active->judul)
+            ->assertSee('Terlambat saat kembali');
     }
 }
