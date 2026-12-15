@@ -132,7 +132,11 @@
 
             <details class="relative" data-dropdown>
                 <summary class="flex cursor-pointer list-none items-center gap-1.5 rounded-lg p-1.5 transition-colors hover:bg-muted [&::-webkit-details-marker]:hidden {{ $focusRing }}" aria-label="Menu akun {{ $user->username }}">
-                    <span class="flex h-9 w-9 items-center justify-center rounded-full bg-blue-600 text-sm font-bold text-white">{{ $initial }}</span>
+                    @if ($user->fotoProfilUrl())
+                        <img src="{{ $user->fotoProfilUrl() }}" alt="Foto profil {{ $user->username }}" class="h-9 w-9 rounded-full object-cover">
+                    @else
+                        <span class="flex h-9 w-9 items-center justify-center rounded-full bg-blue-600 text-sm font-bold text-white">{{ $initial }}</span>
+                    @endif
                     <svg class="hidden h-4 w-4 text-muted-foreground sm:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="m6 9 6 6 6-6" />
                     </svg>
@@ -147,6 +151,8 @@
                     @if ($user->role === 'admin')
                         <a href="{{ route('admin.dashboard') }}" class="mt-1 block rounded-md px-2 py-2 text-sm transition-colors hover:bg-muted">Mode Admin</a>
                     @endif
+
+                    <a href="{{ route('profil') }}" class="mt-1 block rounded-md px-2 py-2 text-sm transition-colors hover:bg-muted">Profil Saya</a>
 
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf

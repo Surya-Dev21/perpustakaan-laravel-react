@@ -20,9 +20,20 @@ class User extends Authenticatable
     protected $fillable = [
         'username',
         'email',
+        'foto_profil',
+        'no_whatsapp',
+        'alamat',
         'password',
         'role'
     ];
+
+    public function fotoProfilUrl(): ?string
+    {
+        return $this->foto_profil
+            ? asset('storage/'.$this->foto_profil)
+            : null;
+    }
+
      public function peminjaman()
      {
          return $this->hasMany(Peminjaman::class);

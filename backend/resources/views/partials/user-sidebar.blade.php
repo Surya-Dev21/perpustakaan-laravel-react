@@ -5,6 +5,7 @@
         ['label' => 'Katalog & Cari Buku', 'route' => 'katalog', 'icon' => 'book', 'also' => ['buku.detail']],
         ['label' => 'Pinjaman Saya', 'route' => 'dipinjam', 'icon' => 'loan'],
         ['label' => 'Riwayat Peminjaman', 'route' => 'riwayat', 'icon' => 'history'],
+        ['label' => 'Profil Saya', 'route' => 'profil', 'icon' => 'user'],
         ['label' => 'Pengingat & Notifikasi', 'route' => 'beranda', 'icon' => 'bell', 'anchor' => 'pengingat', 'active' => false],
     ];
 
@@ -82,6 +83,10 @@
                                 <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
                                 <path d="M13.73 21a2 2 0 0 1-3.46 0" />
                                 @break
+                            @case('user')
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                <circle cx="12" cy="7" r="4" />
+                                @break
                         @endswitch
                     </svg>
 
@@ -110,7 +115,13 @@
             @endif
 
             <div class="rounded-xl border border-slate-800 bg-slate-800/50 p-4 text-center">
-                <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-blue-500/15 text-lg font-bold text-blue-300 ring-2 ring-blue-500/25">{{ $initial }}</span>
+                <span class="mx-auto block h-14 w-14 overflow-hidden rounded-full ring-2 ring-blue-500/25">
+                    @if ($user->fotoProfilUrl())
+                        <img src="{{ $user->fotoProfilUrl() }}" alt="Foto profil {{ $user->username }}" class="h-full w-full object-cover">
+                    @else
+                        <span class="flex h-full w-full items-center justify-center bg-blue-500/15 text-lg font-bold text-blue-300">{{ $initial }}</span>
+                    @endif
+                </span>
                 <p class="mt-2 truncate text-sm font-semibold text-white">{{ $user->username }}</p>
                 <p class="truncate text-[11px] text-slate-400">{{ $user->role === 'admin' ? 'Administrator' : 'Anggota' }} &bull; {{ $user->email }}</p>
                 <span class="mt-2 inline-flex items-center gap-1.5 rounded-full bg-slate-700/70 px-2.5 py-1 text-[11px] font-medium text-slate-200">
