@@ -81,7 +81,7 @@
 
                     <div class="mt-5 space-y-4">
                         <div>
-                            <label for="username" class="label">Username</label>
+                            <label for="username" class="label">Nama Lengkap</label>
                             <input id="username" name="username" type="text" value="{{ old('username', $user->username) }}" autocomplete="username" class="input mt-1.5" required>
                             @error('username')
                                 <p class="mt-1.5 text-sm text-red-600 dark:text-red-400" role="alert">{{ $message }}</p>
