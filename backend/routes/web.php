@@ -15,6 +15,7 @@ use App\Http\Controllers\User\CatalogController;
 use App\Http\Controllers\User\BookDetailController;
 use App\Http\Controllers\User\DashboardController as UserDashboardController;
 use App\Http\Controllers\User\HistoryController as UserHistoryController;
+use App\Http\Controllers\User\ProfileController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -46,6 +47,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/buku/{buku}/pinjam', [BookDetailController::class, 'borrow'])->name('buku.borrow');
     Route::get('/dipinjam', [BorrowedController::class, 'index'])->name('dipinjam');
     Route::get('/riwayat', [UserHistoryController::class, 'index'])->name('riwayat');
+    Route::get('/profil', [ProfileController::class, 'edit'])->name('profil');
+    Route::put('/profil', [ProfileController::class, 'updateProfile'])->name('profil.update');
+    Route::put('/profil/password', [ProfileController::class, 'updatePassword'])->name('profil.password');
 
     Route::post('/notifications/read', function (Request $request) {
         $request->user()->unreadNotifications()->update(['read_at' => now()]);
