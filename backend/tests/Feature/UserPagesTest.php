@@ -212,7 +212,73 @@ class UserPagesTest extends TestCase
             ->get(route('buku.detail', $book))
             ->assertOk()
             ->assertSee('Pinjam Buku')
-            ->assertSee(now()->addDays(7)->format('d M Y'));
+            ->assertSee(now()->addDays(7)->locale('id')->translatedFormat('d M Y'));
+    }
+
+    public function test_book_detail_renders_borrow_scheduler_with_date_bounds(): void
+    {
+        $user = $this->makeUser();
+        $book = $this->makeBook();
+        $today = now()->startOfDay();
+
+        $this->actingAs($user)
+            ->get(route('buku.detail', $book))
+            ->assertOk()
+            ->assertSee('id="pinjam-form"', false)
+            ->assertSee('name="batas_peminjaman"', false)
+            ->assertSee('min="'.$today->copy()->addDay()->toDateString().'"', false)
+            ->assertSee('max="'.$today->copy()->addDays(14)->toDateString().'"', false)
+            ->assertSee('value="'.$today->copy()->addDays(7)->toDateString().'"', false)
+            ->assertSee('3 Hari')
+            ->assertSee('7 Hari')
+            ->assertSee('14 Hari')
+            ->assertSee('Detail Bibliografi')
+            ->assertSee('Sinopsis');
+    }
+
+    public function test_user_can_borrow_with_custom_return_date(): void
+    {
+        $user = $this->makeUser();
+        $book = $this->makeBook();
+        $today = now()->startOfDay();
+        $returnDate = $today->copy()->addDays(5)->toDateString();
+
+        $this->actingAs($user)
+            ->post(route('buku.borrow', $book), ['batas_peminjaman' => $returnDate])
+            ->assertRedirect(route('dipinjam'))
+            ->assertSessionHas(
+                'success',
+                'Buku berhasil dipinjam untuk 5 hari (batas kembali '.$today->copy()->addDays(5)->locale('id')->translatedFormat('d M Y').').'
+            );
+
+        $this->assertDatabaseHas('peminjaman', [
+            'user_id' => $user->id,
+            'buku_id' => $book->id,
+            'tgl_peminjaman' => $today->toDateString(),
+            'batas_peminjaman' => $returnDate,
+            'tgl_pengembalian' => null,
+        ]);
+    }
+
+    public function test_borrow_rejects_out_of_range_return_dates(): void
+    {
+        $user = $this->makeUser();
+        $book = $this->makeBook();
+        $today = now()->startOfDay();
+
+        $this->actingAs($user)
+            ->from(route('buku.detail', $book))
+            ->post(route('buku.borrow', $book), ['batas_peminjaman' => $today->toDateString()])
+            ->assertRedirect(route('buku.detail', $book))
+            ->assertSessionHasErrors('batas_peminjaman');
+
+        $this->actingAs($user)
+            ->from(route('buku.detail', $book))
+            ->post(route('buku.borrow', $book), ['batas_peminjaman' => $today->copy()->addDays(15)->toDateString()])
+            ->assertRedirect(route('buku.detail', $book))
+            ->assertSessionHasErrors('batas_peminjaman');
+
+        $this->assertDatabaseCount('peminjaman', 0);
     }
 
     public function test_history_filters_by_status_and_flags_late_returns(): void
