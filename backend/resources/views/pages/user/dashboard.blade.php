@@ -2,18 +2,6 @@
 
 @section('title', 'Beranda')
 
-@section('navbar-heading')
-    <div class="min-w-0">
-        <h1 class="truncate text-base font-semibold sm:text-lg">
-            Halo, {{ $user->username }}!
-            <span aria-hidden="true"></span>
-        </h1>
-        <p class="truncate text-[11px] text-muted-foreground sm:text-xs">
-            {{ now()->locale('id')->translatedFormat('l, j F Y') }} &bull; PustakaNusa
-        </p>
-    </div>
-@endsection
-
 @section('content')
 @php
     $nearestDays = $nearestLoan['hari'] ?? null;
@@ -33,6 +21,16 @@
 @endphp
 
 <div class="mx-auto max-w-[1500px] space-y-5">
+    <div>
+        <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">
+            Halo, {{ $user->username }}!
+            <span aria-hidden="true"></span>
+        </h1>
+        <p class="mt-1 text-sm text-muted-foreground sm:text-base">
+            {{ now()->locale('id')->translatedFormat('l, j F Y') }} &bull; PustakaNusa
+        </p>
+    </div>
+
     <div class="flex justify-end">
         <a href="{{ route('katalog') }}" class="btn bg-blue-600 text-white hover:bg-blue-700" aria-label="Pinjam buku baru">
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
