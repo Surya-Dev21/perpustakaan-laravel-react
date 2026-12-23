@@ -132,8 +132,18 @@ class DashboardController extends Controller
                     'stok_tersedia' => max(0, (int) $buku->stok - (int) $buku->dipinjam_count),
                     'sudah_dipinjam' => $pinjamanAktif !== null,
                     'batas_peminjaman' => $pinjamanAktif['batas_peminjaman'] ?? null,
+                    'detail_url' => route('buku.detail', $buku->id),
+                    'borrow_url' => route('buku.borrow', $buku->id),
                 ];
-            });
+            })
+            ->values();
+
+        if ($request->wantsJson() || $request->boolean('ajax')) {
+            return response()->json([
+                'selectedCategory' => $selectedCategory,
+                'books' => $recommendedBooks,
+            ]);
+        }
 
         return view('pages.user.dashboard', compact(
             'user',
