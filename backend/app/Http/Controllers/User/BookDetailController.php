@@ -5,6 +5,8 @@ namespace App\Http\Controllers\User;
 use App\Http\Controllers\Controller;
 use App\Models\Buku;
 use App\Models\Peminjaman;
+use Carbon\Carbon;
+use Illuminate\Http\Request;
 
 class BookDetailController extends Controller
 {
@@ -17,7 +19,11 @@ class BookDetailController extends Controller
             ->whereNull('tgl_pengembalian')
             ->exists();
 
-        $estimasiKembali = now()->addDays(7)->format('d M Y');
+        $today = now()->startOfDay();
+        $minReturnDate = $today->copy()->addDay()->toDateString();
+        $maxReturnDate = $today->copy()->addDays(14)->toDateString();
+        $defaultReturnDate = $today->copy()->addDays(7)->toDateString();
+        $estimasiKembali = $today->copy()->addDays(7)->locale('id')->translatedFormat('d M Y');
 
         $dipinjamUser = Peminjaman::where('user_id', auth()->id())
             ->whereNull('tgl_pengembalian')
@@ -49,10 +55,19 @@ class BookDetailController extends Controller
                 ]);
         }
 
-        return view('pages.user.book-detail', compact('buku', 'sudahDipinjam', 'estimasiKembali', 'relatedBooks'));
+        return view('pages.user.book-detail', compact(
+            'buku',
+            'sudahDipinjam',
+            'estimasiKembali',
+            'relatedBooks',
+            'today',
+            'minReturnDate',
+            'maxReturnDate',
+            'defaultReturnDate',
+        ));
     }
 
-    public function borrow(Buku $buku)
+    public function borrow(Request $request, Buku $buku)
     {
         $sudahDipinjam = Peminjaman::where('user_id', auth()->id())
             ->where('buku_id', $buku->id)
@@ -75,13 +90,39 @@ class BookDetailController extends Controller
             return back()->with('error', 'Batas maksimal '.Peminjaman::MAX_ACTIVE_LOANS.' buku aktif tercapai. Kembalikan buku terlebih dahulu.');
         }
 
+        $today = now()->startOfDay();
+        $minDate = $today->copy()->addDay()->toDateString();
+        $maxDate = $today->copy()->addDays(14)->toDateString();
+
+        $validated = $request->validate([
+            'batas_peminjaman' => [
+                'nullable',
+                'date',
+                'after_or_equal:'.$minDate,
+                'before_or_equal:'.$maxDate,
+            ],
+        ], [
+            'batas_peminjaman.date' => 'Format tanggal pengembalian tidak valid.',
+            'batas_peminjaman.after_or_equal' => 'Tanggal pengembalian minimal besok (1 hari peminjaman).',
+            'batas_peminjaman.before_or_equal' => 'Durasi peminjaman maksimal 14 hari dari hari ini.',
+        ]);
+
+        $batasPeminjaman = isset($validated['batas_peminjaman'])
+            ? Carbon::parse($validated['batas_peminjaman'])->startOfDay()
+            : $today->copy()->addDays(7);
+
+        $durasiHari = (int) $today->diffInDays($batasPeminjaman);
+
         Peminjaman::create([
             'user_id' => auth()->id(),
             'buku_id' => $buku->id,
-            'tgl_peminjaman' => now()->toDateString(),
-            'batas_peminjaman' => now()->addDays(7)->toDateString(),
+            'tgl_peminjaman' => $today->toDateString(),
+            'batas_peminjaman' => $batasPeminjaman->toDateString(),
         ]);
 
-        return redirect()->route('dipinjam')->with('success', 'Buku berhasil dipinjam. Batas pengembalian 7 hari.');
+        return redirect()->route('dipinjam')->with(
+            'success',
+            'Buku berhasil dipinjam untuk '.$durasiHari.' hari (batas kembali '.$batasPeminjaman->locale('id')->translatedFormat('d M Y').').'
+        );
     }
 }

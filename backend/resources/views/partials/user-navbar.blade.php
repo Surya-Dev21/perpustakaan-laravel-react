@@ -122,14 +122,6 @@
                 </svg>
             </a>
 
-            <a href="{{ route('katalog') }}" class="inline-flex h-10 items-center gap-1.5 rounded-lg bg-blue-600 px-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 sm:px-3.5" aria-label="Pinjam buku baru">
-                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M12 5v14" />
-                    <path d="M5 12h14" />
-                </svg>
-                <span class="hidden sm:inline">Pinjam Buku Baru</span>
-            </a>
-
             <details class="relative" data-dropdown>
                 <summary class="flex cursor-pointer list-none items-center gap-1.5 rounded-lg p-1.5 transition-colors hover:bg-muted [&::-webkit-details-marker]:hidden {{ $focusRing }}" aria-label="Menu akun {{ $user->username }}">
                     @if ($user->fotoProfilUrl())
