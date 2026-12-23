@@ -33,6 +33,16 @@
 @endphp
 
 <div class="mx-auto max-w-[1500px] space-y-5">
+    <div class="flex justify-end">
+        <a href="{{ route('katalog') }}" class="btn bg-blue-600 text-white hover:bg-blue-700" aria-label="Pinjam buku baru">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14" />
+                <path d="M5 12h14" />
+            </svg>
+            <span>Pinjam Buku Baru</span>
+        </a>
+    </div>
+
     {{-- Ringkasan --}}
     <section class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Ringkasan perpustakaan">
         {{-- Buku dipinjam --}}

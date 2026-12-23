@@ -266,6 +266,7 @@ class UserPagesTest extends TestCase
             ->assertSee('Tenggat Terdekat')
             ->assertSee('Buku Dikembalikan')
             ->assertSee('Keterlambatan')
+            ->assertSee('Pinjam Buku Baru')
             ->assertSee('Rekomendasi Buku')
             ->assertSee('id="theme-toggle"', false)
             ->assertSee('id="website-menu-toggle"', false)
