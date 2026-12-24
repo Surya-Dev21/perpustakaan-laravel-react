@@ -23,6 +23,7 @@ class ReturnController extends Controller
                     'id' => $p->id,
                     'user_nama' => $p->user?->username ?? '-',
                     'user_email' => $p->user?->email ?? '-',
+                    'user_foto' => $p->user?->fotoProfilUrl(),
                     'judul' => $p->buku?->judul ?? '-',
                     'isbn' => $p->buku?->isbn ?? '-',
                     'penulis' => $p->buku?->penulis ?? '-',

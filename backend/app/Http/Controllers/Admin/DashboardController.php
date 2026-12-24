@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\ActivityLog;
 use App\Models\Buku;
 use App\Models\Peminjaman;
 use App\Models\User;
@@ -29,6 +30,22 @@ class DashboardController extends Controller
             'stok_habis' => $stokHabis,
         ];
 
+        $topBooks = Peminjaman::query()
+            ->select('buku_id')
+            ->selectRaw('COUNT(*) as total')
+            ->with('buku:id,judul,penulis,cover_id,isbn')
+            ->groupBy('buku_id')
+            ->orderByDesc('total')
+            ->limit(5)
+            ->get()
+            ->map(fn ($row) => [
+                'title' => $row->buku?->judul ?? 'Tidak diketahui',
+                'author' => $row->buku?->penulis,
+                'cover' => $row->buku?->coverUrl('S'),
+                'total' => (int) $row->total,
+            ])
+            ->toArray();
+
         $loans = [
             'daily' => $this->loanSeries('daily'),
             'weekly' => $this->loanSeries('weekly'),
@@ -45,7 +62,31 @@ class DashboardController extends Controller
             ->map(fn (array $rows) => array_sum(array_column($rows, 'total')))
             ->all();
 
-        return view('admin.dashboard', compact('stats', 'loans', 'visitors', 'loanTotals'));
+        $activities = $this->latestActivities();
+
+        return view('admin.dashboard', compact('stats', 'topBooks', 'loans', 'visitors', 'loanTotals', 'activities'));
+    }
+
+    public function activities()
+    {
+        return response()->json($this->latestActivities());
+    }
+
+    private function latestActivities()
+    {
+        // Hanya aktivitas pengguna (role pengguna), aktivitas admin tidak ditampilkan.
+        return ActivityLog::with('user:id,username,role,foto_profil')
+            ->whereHas('user', fn ($query) => $query->where('role', 'pengguna'))
+            ->latest()
+            ->limit(10)
+            ->get()
+            ->map(fn ($activity) => [
+                'user' => $activity->user?->username ?? 'Pengguna',
+                'photo' => $activity->user?->fotoProfilUrl(),
+                'description' => $activity->description,
+                'time' => $activity->created_at->locale('id')->diffForHumans(),
+            ])
+            ->all();
     }
 
     /**

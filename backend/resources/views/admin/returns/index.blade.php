@@ -286,7 +286,7 @@
                                 class="transition-colors hover:bg-slate-50/70 dark:hover:bg-slate-700/40">
                                 <td class="px-4 py-3">
                                     <div class="flex items-center gap-3">
-                                        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white select-none {{ $loan['avatar_bg'] }}" aria-hidden="true">{{ $loan['initials'] }}</span>
+                                        <x-user-avatar :name="$loan['user_nama']" :photo="$loan['user_foto']" size="h-9 w-9" text="text-xs" :tone="$loan['avatar_bg']" />
                                         <div class="min-w-0">
                                             <p class="truncate font-semibold text-slate-900 dark:text-slate-50" title="{{ $loan['user_nama'] }}">{{ $loan['user_nama'] }}</p>
                                             <p class="truncate text-xs text-slate-500 dark:text-slate-400" title="{{ $loan['user_email'] }}">{{ $loan['user_email'] }}</p>
@@ -359,7 +359,7 @@
                              class="space-y-3 p-4">
                         <div class="flex items-start justify-between gap-3">
                             <div class="flex min-w-0 items-center gap-3">
-                                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white select-none {{ $loan['avatar_bg'] }}" aria-hidden="true">{{ $loan['initials'] }}</span>
+                                <x-user-avatar :name="$loan['user_nama']" :photo="$loan['user_foto']" size="h-9 w-9" text="text-xs" :tone="$loan['avatar_bg']" />
                                 <div class="min-w-0">
                                     <p class="truncate text-sm font-semibold text-slate-900 dark:text-slate-50">{{ $loan['user_nama'] }}</p>
                                     <p class="truncate text-xs text-slate-500 dark:text-slate-400">{{ $loan['user_email'] }}</p>

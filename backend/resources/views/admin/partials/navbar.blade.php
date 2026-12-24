@@ -81,7 +81,7 @@
 
         <details class="relative" data-dropdown>
             <summary class="flex cursor-pointer list-none items-center gap-2 rounded-lg p-1.5 pr-2 transition-colors hover:bg-muted [&::-webkit-details-marker]:hidden">
-                <span class="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">{{ $initial }}</span>
+                <x-user-avatar :user="$user" size="h-8 w-8" text="text-xs" />
                 <span class="hidden max-w-32 truncate text-sm font-medium sm:block">{{ $user->username }}</span>
                 <svg class="hidden h-4 w-4 text-muted-foreground sm:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="m6 9 6 6 6-6" />

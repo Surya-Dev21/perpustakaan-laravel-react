@@ -103,6 +103,13 @@ if (clock) {
 
 const activityList = document.getElementById('activities');
 if (activityList) {
+    const activityLine = document.getElementById('activities-line');
+    const avatarTones = [
+        'bg-blue-600 text-white',
+        'bg-indigo-600 text-white',
+        'bg-violet-600 text-white',
+        'bg-sky-600 text-white',
+    ];
     let activityTimer = null;
 
     const loadActivities = async () => {
@@ -116,18 +123,60 @@ if (activityList) {
             }
 
             const data = await response.json();
-            const items = data.map((activity) => {
+            const renderActivity = (activity) => {
                 const item = document.createElement('li');
-                item.className = 'flex items-start justify-between gap-3 border-b border-border/60 py-2 last:border-b-0';
-                item.textContent = `${activity.user} ${activity.description} · ${activity.time}`;
+                item.className = 'relative flex items-start gap-3 py-2.5';
+
+                const nameText = activity.user || 'Pengguna';
+                const toneSeed = [...nameText].reduce((sum, ch) => sum + ch.codePointAt(0), 0);
+                const avatar = document.createElement('span');
+                avatar.className = 'relative z-10 flex h-8 w-8 shrink-0 select-none items-center justify-center overflow-hidden rounded-full text-xs font-semibold ' + avatarTones[toneSeed % avatarTones.length];
+                avatar.setAttribute('aria-hidden', 'true');
+                avatar.textContent = nameText.trim().charAt(0).toUpperCase();
+
+                if (activity.photo) {
+                    const photo = document.createElement('img');
+                    photo.src = activity.photo;
+                    photo.alt = '';
+                    photo.loading = 'lazy';
+                    photo.className = 'absolute inset-0 h-full w-full object-cover';
+                    photo.addEventListener('error', () => photo.remove());
+                    avatar.append(photo);
+                }
+
+                const body = document.createElement('div');
+                body.className = 'min-w-0 flex-1';
+
+                const text = document.createElement('p');
+                text.className = 'text-sm leading-snug text-slate-700 dark:text-slate-200';
+
+                const name = document.createElement('span');
+                name.className = 'font-semibold text-slate-900 dark:text-slate-50';
+                name.textContent = nameText;
+
+                text.append(name, ' ' + activity.description);
+
+                const time = document.createElement('p');
+                time.className = 'mt-0.5 text-xs text-muted-foreground';
+                time.textContent = activity.time;
+
+                body.append(text, time);
+                item.append(avatar, body);
+
                 return item;
-            });
+            };
+
+            const items = data.map(renderActivity);
 
             if (!items.length) {
                 const item = document.createElement('li');
-                item.className = 'py-2 text-sm text-muted-foreground';
+                item.className = 'py-8 text-center text-sm text-muted-foreground';
                 item.textContent = 'Belum ada aktivitas.';
                 items.push(item);
+            }
+
+            if (activityLine) {
+                activityLine.classList.toggle('hidden', !data.length);
             }
 
             activityList.replaceChildren(...items);

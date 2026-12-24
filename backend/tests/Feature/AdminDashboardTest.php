@@ -81,10 +81,11 @@ class AdminDashboardTest extends TestCase
     public function test_activities_endpoint_returns_at_most_ten_items(): void
     {
         $admin = $this->makeUser('admin');
+        $user = $this->makeUser('pengguna');
 
         for ($i = 0; $i < 12; $i++) {
             ActivityLog::create([
-                'user_id' => $admin->id,
+                'user_id' => $user->id,
                 'description' => 'aktivitas '.$i,
             ]);
         }
@@ -93,6 +94,34 @@ class AdminDashboardTest extends TestCase
             ->getJson(route('admin.dashboard.activities'))
             ->assertOk()
             ->assertJsonCount(10);
+    }
+
+    public function test_activities_only_include_pengguna_not_admin(): void
+    {
+        $admin = $this->makeUser('admin');
+        $user = $this->makeUser('pengguna');
+
+        ActivityLog::create([
+            'user_id' => $admin->id,
+            'description' => 'aktivitas admin',
+        ]);
+        ActivityLog::create([
+            'user_id' => $user->id,
+            'description' => 'aktivitas pengguna',
+        ]);
+
+        $this->actingAs($admin)
+            ->getJson(route('admin.dashboard.activities'))
+            ->assertOk()
+            ->assertJsonCount(1)
+            ->assertJsonPath('0.user', $user->username)
+            ->assertJsonPath('0.description', 'aktivitas pengguna');
+
+        $this->actingAs($admin)
+            ->get('/admin/dashboard')
+            ->assertOk()
+            ->assertSee('aktivitas pengguna')
+            ->assertDontSee('aktivitas admin');
     }
 
     public function test_top_books_are_limited_and_ordered_by_loan_count(): void

@@ -140,10 +140,6 @@
                         <span class="mt-1.5 inline-flex rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300">{{ $user->role === 'admin' ? 'Administrator' : 'Anggota Aktif' }}</span>
                     </div>
 
-                    @if ($user->role === 'admin')
-                        <a href="{{ route('admin.dashboard') }}" class="mt-1 block rounded-md px-2 py-2 text-sm transition-colors hover:bg-muted">Mode Admin</a>
-                    @endif
-
                     <a href="{{ route('profil') }}" class="mt-1 block rounded-md px-2 py-2 text-sm transition-colors hover:bg-muted">Profil Saya</a>
 
                     <form method="POST" action="{{ route('logout') }}">

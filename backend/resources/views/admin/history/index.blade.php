@@ -46,6 +46,7 @@
             'id' => $loan->id,
             'user_nama' => $loan->user?->username ?? '-',
             'user_email' => $loan->user?->email ?? '-',
+            'user_foto' => $loan->user?->fotoProfilUrl(),
             'judul' => $loan->buku?->judul ?? '-',
             'penulis' => $loan->buku?->penulis ?? '-',
             'isbn' => $loan->buku?->isbn ?? '-',
@@ -256,7 +257,7 @@
                                 <tr class="transition-colors hover:bg-slate-50/70 dark:hover:bg-slate-700/40">
                                     <td class="px-4 py-3">
                                         <div class="flex items-center gap-3">
-                                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white select-none {{ $row['avatar_bg'] }}" aria-hidden="true">{{ $row['initials'] }}</span>
+                                            <x-user-avatar :name="$row['user_nama']" :photo="$row['user_foto']" size="h-9 w-9" text="text-xs" :tone="$row['avatar_bg']" />
                                             <div class="min-w-0">
                                                 <p class="truncate font-semibold text-slate-900 dark:text-slate-50" title="{{ $row['user_nama'] }}">{{ $row['user_nama'] }}</p>
                                                 <p class="truncate text-xs text-slate-500 dark:text-slate-400" title="{{ $row['user_email'] }}">{{ $row['user_email'] }}</p>
@@ -303,7 +304,7 @@
                         <article class="space-y-3 p-4">
                             <div class="flex items-start justify-between gap-3">
                                 <div class="flex min-w-0 items-center gap-3">
-                                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white select-none {{ $row['avatar_bg'] }}" aria-hidden="true">{{ $row['initials'] }}</span>
+                                    <x-user-avatar :name="$row['user_nama']" :photo="$row['user_foto']" size="h-9 w-9" text="text-xs" :tone="$row['avatar_bg']" />
                                     <div class="min-w-0">
                                         <p class="truncate text-sm font-semibold text-slate-900 dark:text-slate-50">{{ $row['user_nama'] }}</p>
                                         <p class="truncate text-xs text-slate-500 dark:text-slate-400">{{ $row['user_email'] }}</p>

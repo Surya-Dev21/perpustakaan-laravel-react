@@ -1,15 +1,17 @@
-# Graph Report - perpustakaan-laravel-react  (2026-12-15)
+# Graph Report - perpustakaan-laravel-react  (2026-12-24)
 
 ## Corpus Check
-- cluster-only mode — file stats not available
+- 128 files · ~58,907 words
+- Verdict: corpus is large enough that graph structure adds value.
+- Unclassified: 21 file(s) not represented in the graph (top: (none) 17, .example 1, .xml 1)
 
 ## Summary
-- 638 nodes · 1039 edges · 72 communities (15 shown, 57 thin omitted)
+- 673 nodes · 1138 edges · 75 communities (20 shown, 55 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 13 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `57929ab1`
+- Built from commit: `d8bb5d08`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -22,23 +24,24 @@
 - Peminjaman
 - web.php
 - Laravel Framework Concepts
-- Config & User Factory
+- Kategori
 - UserPagesTest
-- Illuminate\Support\Str
+- UserProfileTest
 - Category Management Actions
 - User Management Actions
 - Application Bootstrap
 - Feature Test Harness
 - Service Provider Boot
 - Logging Configuration
-- Sanctum Middleware Stack
+- Admin/LoanController.php
 - Console Artisan Commands
-- Unit Test Harness
+- Closure
 - Loan Extension & Return
+- app.js
 - Artisan CLI Entry
 - Return Processing
 - Borrowed Books Page
-- User Catalog Page
+- charts.js
 - Provider List
 - App Config
 - CORS Config
@@ -64,75 +67,78 @@
 - history.blade.php
 - flash.blade.php
 - robots.txt allow-all crawl policy (User-agent: *, Disallow empty)
+- Admin/UserController.php
+- scripts
+- profile.blade.php
 
 ## God Nodes (most connected - your core abstractions)
-1. `Peminjaman` - 48 edges
-2. `Buku` - 47 edges
-3. `Controller` - 21 edges
-4. `UserPagesTest` - 20 edges
-5. `AdminHistoryPageTest` - 15 edges
-6. `User` - 15 edges
-7. `AdminDashboardTest` - 11 edges
-8. `AdminLoansPageTest` - 11 edges
-9. `Kategori` - 11 edges
+1. `Peminjaman` - 49 edges
+2. `Controller` - 47 edges
+3. `Buku` - 47 edges
+4. `User` - 40 edges
+5. `UserPagesTest` - 23 edges
+6. `Kategori` - 22 edges
+7. `TestCase` - 20 edges
+8. `UserProfileTest` - 16 edges
+9. `AdminHistoryPageTest` - 15 edges
 10. `BookController` - 11 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Fotografi rak perpustakaan penuh buku dengan pencahayaan hangat` --conceptually_related_to--> `Aplikasi Perpustakaan Laravel + Livewire (single app)`  [INFERRED]
   backend/public/images/library-login.jpg → README.md
 - `{closure#1}()` --references--> `Peminjaman`  [EXTRACTED]
-  backend/app/Http/Controllers/User/HistoryController.php → backend/app/Models/Peminjaman.php
-- `AuthController` --inherits--> `Controller`  [EXTRACTED]
-  backend/app/Http/Controllers/Api/AuthController.php → backend/app/Http/Controllers/Controller.php
-- `UserController` --inherits--> `Controller`  [EXTRACTED]
-  backend/app/Http/Controllers/Api/UserController.php → backend/app/Http/Controllers/Controller.php
-- `LoanController` --inherits--> `Controller`  [EXTRACTED]
-  backend/app/Http/Controllers/Api/LoanController.php → backend/app/Http/Controllers/Controller.php
+  backend/app/Http/Controllers/Admin/LoanController.php → backend/app/Models/Peminjaman.php
+- `{closure#1}()` --references--> `Peminjaman`  [EXTRACTED]
+  backend/app/Http/Controllers/Admin/ReturnController.php → backend/app/Models/Peminjaman.php
+- `BookController` --inherits--> `Controller`  [EXTRACTED]
+  backend/app/Http/Controllers/Admin/BookController.php → backend/app/Http/Controllers/Controller.php
+- `CategoryController` --inherits--> `Controller`  [EXTRACTED]
+  backend/app/Http/Controllers/Admin/CategoryController.php → backend/app/Http/Controllers/Controller.php
 
 ## Import Cycles
 - None detected.
 
-## Communities (72 total, 57 thin omitted)
+## Communities (75 total, 55 thin omitted)
 
 ### Community 0 - "App\Models\User"
-Cohesion: 0.08
-Nodes (4): AdminDashboardChartTest, AdminDashboardTest, AdminLoansPageTest, AdminReturnsPageTest
+Cohesion: 0.07
+Nodes (7): User, AdminDashboardChartTest, AdminDashboardTest, AdminLoansPageTest, AuthRoleSwitchTest, ExampleTest, TestCase
 
 ### Community 1 - "Composer Dependency Graph"
-Cohesion: 0.07
-Nodes (15): {closure#1}(), {closure#2}(), {closure#3}(), {closure#1}(), {closure#2}(), {closure#1}(), {closure#2}(), {closure#3}() (+7 more)
+Cohesion: 0.06
+Nodes (17): {closure#1}(), {closure#2}(), {closure#3}(), {closure#1}(), {closure#2}(), {closure#1}(), {closure#2}(), {closure#3}() (+9 more)
 
 ### Community 2 - "Database Migrations"
 Cohesion: 0.06
-Nodes (10): UserController, User, AdminSeeder, BookSeeder, DatabaseSeeder, DummyBookSeeder, DummyPeminjamanSeeder, DummyUserSeeder (+2 more)
+Nodes (9): UserFactory, AdminSeeder, BookSeeder, DatabaseSeeder, DummyBookSeeder, DummyPeminjamanSeeder, DummyUserSeeder, KategoriSeeder (+1 more)
 
 ### Community 3 - "composer.json"
 Cohesion: 0.04
 Nodes (45): pestphp/pest-plugin, php-http/discovery, autoload, autoload-dev, psr-4, psr-4, config, allow-plugins (+37 more)
 
 ### Community 4 - "package.json"
-Cohesion: 0.07
-Nodes (34): allowScripts, esbuild@0.25.12, dependencies, alpinejs@^3.17.6, chart.js@^4.6.2, sweetalert2@^11.26.26, devDependencies, autoprefixer@^10.4.20 (+26 more)
+Cohesion: 0.14
+Nodes (19): allowScripts, esbuild@0.25.12, devDependencies, autoprefixer@^10.4.20, concurrently@^9.0.1, laravel-vite-plugin@^1.2.0, postcss@^8.4.47, tailwindcss@^4.3.5 (+11 more)
 
 ### Community 5 - "Peminjaman"
-Cohesion: 0.08
-Nodes (9): {closure#1}(), HistoryController, {closure#1}(), {closure#1}(), {closure#1}(), {closure#1}(), Peminjaman, NewLoanNotification (+1 more)
+Cohesion: 0.07
+Nodes (10): {closure#1}(), HistoryController, BorrowedController, {closure#1}(), {closure#1}(), {closure#1}(), Peminjaman, NewLoanNotification (+2 more)
 
 ### Community 6 - "web.php"
-Cohesion: 0.08
-Nodes (10): LoanController, ReturnController, BorrowedController, CatalogController, DashboardController, {closure#1}(), HistoryController, POST /admin/admin./notifications/read() (+2 more)
+Cohesion: 0.14
+Nodes (6): CatalogController, DashboardController, HistoryController, POST /admin/admin./notifications/read(), POST /logout(), POST /notifications/read()
 
 ### Community 7 - "Laravel Framework Concepts"
-Cohesion: 0.11
-Nodes (7): BookController, {closure#3}(), BookDetailController, {closure#2}(), {closure#3}(), {closure#4}(), Buku
+Cohesion: 0.08
+Nodes (8): BookController, {closure#3}(), BookDetailController, {closure#2}(), {closure#3}(), {closure#4}(), Buku, AdminReturnsPageTest
 
-### Community 8 - "Config & User Factory"
-Cohesion: 0.13
-Nodes (5): AdminMIddleware, TrackVisit, LogUserLogin, ActivityLog, Visit
+### Community 8 - "Kategori"
+Cohesion: 0.06
+Nodes (6): ImportBuku, CategoryController, LogUserLogin, ActivityLog, Kategori, Visit
 
 ### Community 11 - "Category Management Actions"
-Cohesion: 0.18
-Nodes (3): AuthController, UserController, GET /user()
+Cohesion: 0.13
+Nodes (4): AuthController, UserController, ProfileController, GET /user()
 
 ### Community 12 - "User Management Actions"
 Cohesion: 0.13
@@ -146,6 +152,22 @@ Nodes (4): BookController, LoanController, PeminjamanController, Controller
 Cohesion: 0.20
 Nodes (12): Fotografi rak perpustakaan penuh buku dengan pencahayaan hangat, Fitur admin: dashboard, CRUD buku/kategori/pengguna, sirkulasi, riwayat, Middleware admin untuk halaman /admin/*, Autentikasi session Laravel (role admin & pengguna), Kompatibilitas data lama (users, kategori, buku, peminjaman), Aplikasi Perpustakaan Laravel + Livewire (single app), Livewire 4 single-file components, Model User, Buku, Kategori, Peminjaman (+4 more)
 
+### Community 17 - "Admin/LoanController.php"
+Cohesion: 0.17
+Nodes (4): {closure#1}(), LoanController, {closure#1}(), ReturnController
+
+### Community 19 - "Closure"
+Cohesion: 0.33
+Nodes (3): AdminMIddleware, RedirectAdminToDashboard, TrackVisit
+
+### Community 21 - "app.js"
+Cohesion: 0.25
+Nodes (7): dependencies, alpinejs@^3.17.6, sweetalert2@^11.26.26, axios@^1.7.4, alpinejs, axios, sweetalert2
+
+### Community 25 - "charts.js"
+Cohesion: 0.22
+Nodes (5): chart.js@^4.6.2, charts, loanEl, visitorEl, chart.js
+
 ### Community 28 - "Provider List"
 Cohesion: 0.50
 Nodes (3): admin.partials.navbar, admin.partials.sidebar, partials.flash
@@ -154,25 +176,29 @@ Nodes (3): admin.partials.navbar, admin.partials.sidebar, partials.flash
 Cohesion: 0.50
 Nodes (3): partials.flash, partials.user-navbar, partials.user-sidebar
 
+### Community 73 - "scripts"
+Cohesion: 0.67
+Nodes (3): scripts, build, dev
+
 ## Knowledge Gaps
-- **42 isolated node(s):** `admin.partials.navbar`, `admin.partials.sidebar`, `partials.flash`, `partials.flash`, `partials.user-navbar` (+37 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 268 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **57 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **43 isolated node(s):** `layouts.admin`, `partials.flash`, `layouts.admin`, `partials.flash`, `layouts.admin` (+38 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 269 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **55 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Peminjaman` connect `Peminjaman` to `App\Models\User`, `Database Migrations`, `web.php`, `Laravel Framework Concepts`, `Config & User Factory`, `Category Management Actions`, `Application Bootstrap`, `Service Provider Boot`, `Unit Test Harness`, `Book Detail Borrowing`?**
-  _High betweenness centrality (0.103) - this node is a cross-community bridge._
-- **What connects `admin.partials.navbar`, `admin.partials.sidebar`, `partials.flash` to the rest of the system?**
-  _42 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Why does `User` connect `App\Models\User` to `Database Migrations`, `Peminjaman`, `Laravel Framework Concepts`, `Admin/UserController.php`, `Kategori`, `UserPagesTest`, `Category Management Actions`, `UserProfileTest`, `Application Bootstrap`, `Service Provider Boot`, `Console Artisan Commands`?**
+  _High betweenness centrality (0.083) - this node is a cross-community bridge._
+- **What connects `layouts.admin`, `partials.flash`, `layouts.admin` to the rest of the system?**
+  _43 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `App\Models\User` be split into smaller, more focused modules?**
-  _Cohesion score 0.07792207792207792 - nodes in this community are weakly interconnected._
-- **Why does `Buku` connect `Laravel Framework Concepts` to `App\Models\User`, `Database Migrations`, `Peminjaman`, `web.php`, `Config & User Factory`, `UserPagesTest`, `Illuminate\Support\Str`, `Application Bootstrap`, `Service Provider Boot`, `Sanctum Middleware Stack`, `Book Detail Borrowing`, `Artisan CLI Entry`?**
-  _High betweenness centrality (0.094) - this node is a cross-community bridge._
+  _Cohesion score 0.07268170426065163 - nodes in this community are weakly interconnected._
+- **Why does `Peminjaman` connect `Peminjaman` to `App\Models\User`, `Database Migrations`, `web.php`, `Laravel Framework Concepts`, `Admin/UserController.php`, `Kategori`, `Category Management Actions`, `Application Bootstrap`, `Service Provider Boot`, `Admin/LoanController.php`, `Loan Extension & Return`?**
+  _High betweenness centrality (0.079) - this node is a cross-community bridge._
 - **Should `Composer Dependency Graph` be split into smaller, more focused modules?**
-  _Cohesion score 0.07092198581560284 - nodes in this community are weakly interconnected._
-- **Why does `Controller` connect `Feature Test Harness` to `Database Migrations`, `Category Management Actions`, `Sanctum Middleware Stack`, `Console Artisan Commands`, `Loan Extension & Return`, `Book Detail Borrowing`, `Artisan CLI Entry`?**
-  _High betweenness centrality (0.018) - this node is a cross-community bridge._
+  _Cohesion score 0.06458635703918723 - nodes in this community are weakly interconnected._
+- **Why does `Buku` connect `Laravel Framework Concepts` to `App\Models\User`, `Database Migrations`, `Peminjaman`, `Kategori`, `UserPagesTest`, `Application Bootstrap`, `Service Provider Boot`, `Loan Extension & Return`, `Artisan CLI Entry`?**
+  _High betweenness centrality (0.072) - this node is a cross-community bridge._
 - **Should `Database Migrations` be split into smaller, more focused modules?**
-  _Cohesion score 0.06280193236714976 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06387921022067364 - nodes in this community are weakly interconnected._

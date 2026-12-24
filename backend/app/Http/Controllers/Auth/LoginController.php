@@ -11,10 +11,6 @@ class LoginController extends Controller
 {
     public function create()
     {
-        if (Auth::check()) {
-            return $this->redirectFor(Auth::user()->role);
-        }
-
         return view('pages.auth.login');
     }
 
@@ -28,6 +24,14 @@ class LoginController extends Controller
             'email.email' => 'Format email tidak valid.',
             'password.required' => 'Password wajib diisi.',
         ]);
+
+        // Bersihkan sesi lama saat berganti akun/role (misal anggota -> admin setelah meminjam buku),
+        // termasuk url.intended yang bisa mengarahkan admin kembali ke halaman pengguna.
+        if (Auth::check()) {
+            Auth::logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+        }
 
         $remember = $request->boolean('remember');
 
@@ -44,6 +48,21 @@ class LoginController extends Controller
 
     protected function redirectFor(?string $role)
     {
-        return redirect()->intended($role === 'admin' ? route('admin.dashboard') : route('beranda'));
+        // Admin murni memakai panel admin, tanpa mode pengguna.
+        if ($role === 'admin') {
+            return redirect()->route('admin.dashboard');
+        }
+
+        $intended = session()->pull('url.intended');
+
+        if (is_string($intended) && $intended !== '') {
+            $path = parse_url($intended, PHP_URL_PATH) ?: '';
+
+            if (! str_starts_with($path, '/admin')) {
+                return redirect()->to($intended);
+            }
+        }
+
+        return redirect()->route('beranda');
     }
 }

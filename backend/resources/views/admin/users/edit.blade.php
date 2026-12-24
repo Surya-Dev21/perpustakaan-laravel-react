@@ -94,9 +94,7 @@
         {{-- Ringkasan Identitas Akun --}}
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 px-5 py-4">
             <div class="flex min-w-0 items-center gap-3">
-                <span class="h-10 w-10 shrink-0 rounded-full flex items-center justify-center text-sm font-bold text-white select-none {{ $avatarBg }}" aria-hidden="true">
-                    {{ $initials }}
-                </span>
+                <x-user-avatar :user="$user" size="h-10 w-10" text="text-sm" :tone="$avatarBg" />
                 <div class="min-w-0">
                     <div class="flex items-center gap-2">
                         <p class="truncate text-sm font-semibold text-slate-900 dark:text-slate-50" x-text="username || {{ json_encode($user->username) }}">{{ $user->username }}</p>

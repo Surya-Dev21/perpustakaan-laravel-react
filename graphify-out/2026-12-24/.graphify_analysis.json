@@ -1,0 +1,1006 @@
+{
+  "communities": {
+    "0": [
+      "app_models_activitylog",
+      "app_models_kategori",
+      "app_models_user",
+      "backend_tests_feature_admindashboardcharttest",
+      "backend_tests_feature_admindashboardcharttest_admindashboardcharttest",
+      "backend_tests_feature_admindashboardcharttest_admindashboardcharttest_makebook",
+      "backend_tests_feature_admindashboardcharttest_admindashboardcharttest_makeloan",
+      "backend_tests_feature_admindashboardcharttest_admindashboardcharttest_makeuser",
+      "backend_tests_feature_admindashboardcharttest_admindashboardcharttest_test_guests_and_non_admins_cannot_see_charts",
+      "backend_tests_feature_admindashboardcharttest_admindashboardcharttest_test_loan_series_counts_each_range",
+      "backend_tests_feature_admindashboardcharttest_admindashboardcharttest_test_series_structure_has_three_modes_with_expected_lengths",
+      "backend_tests_feature_admindashboardcharttest_admindashboardcharttest_test_visitor_series_counts_each_range",
+      "backend_tests_feature_admindashboardcharttest_closure_1",
+      "backend_tests_feature_admindashboardcharttest_closure_10",
+      "backend_tests_feature_admindashboardcharttest_closure_2",
+      "backend_tests_feature_admindashboardcharttest_closure_3",
+      "backend_tests_feature_admindashboardcharttest_closure_4",
+      "backend_tests_feature_admindashboardcharttest_closure_5",
+      "backend_tests_feature_admindashboardcharttest_closure_6",
+      "backend_tests_feature_admindashboardcharttest_closure_7",
+      "backend_tests_feature_admindashboardcharttest_closure_8",
+      "backend_tests_feature_admindashboardcharttest_closure_9",
+      "backend_tests_feature_admindashboardtest",
+      "backend_tests_feature_admindashboardtest_admindashboardtest",
+      "backend_tests_feature_admindashboardtest_admindashboardtest_makebook",
+      "backend_tests_feature_admindashboardtest_admindashboardtest_makeuser",
+      "backend_tests_feature_admindashboardtest_admindashboardtest_test_activities_endpoint_returns_at_most_ten_items",
+      "backend_tests_feature_admindashboardtest_admindashboardtest_test_admin_sees_dashboard_greeting",
+      "backend_tests_feature_admindashboardtest_admindashboardtest_test_guests_are_redirected_to_login",
+      "backend_tests_feature_admindashboardtest_admindashboardtest_test_non_admin_users_get_403",
+      "backend_tests_feature_admindashboardtest_admindashboardtest_test_placeholder_routes_are_accessible_for_admin",
+      "backend_tests_feature_admindashboardtest_admindashboardtest_test_top_books_are_limited_and_ordered_by_loan_count",
+      "backend_tests_feature_admindashboardtest_closure_1",
+      "backend_tests_feature_adminhistorypagetest",
+      "backend_tests_feature_adminloanspagetest",
+      "backend_tests_feature_adminloanspagetest_adminloanspagetest",
+      "backend_tests_feature_adminloanspagetest_adminloanspagetest_makebook",
+      "backend_tests_feature_adminloanspagetest_adminloanspagetest_makeloan",
+      "backend_tests_feature_adminloanspagetest_adminloanspagetest_makeuser",
+      "backend_tests_feature_adminloanspagetest_adminloanspagetest_test_extending_a_future_loan_adds_seven_days_to_current_deadline",
+      "backend_tests_feature_adminloanspagetest_adminloanspagetest_test_extending_an_overdue_loan_counts_seven_days_from_today",
+      "backend_tests_feature_adminloanspagetest_adminloanspagetest_test_loans_page_renders_an_empty_state_without_active_loans",
+      "backend_tests_feature_adminloanspagetest_adminloanspagetest_test_loans_page_shows_status_badges_for_each_deadline_bucket",
+      "backend_tests_feature_adminloanspagetest_adminloanspagetest_test_returning_a_loan_stores_the_return_date",
+      "backend_tests_feature_adminreturnspagetest",
+      "backend_tests_feature_adminreturnspagetest_adminreturnspagetest",
+      "backend_tests_feature_adminreturnspagetest_adminreturnspagetest_makebook",
+      "backend_tests_feature_adminreturnspagetest_adminreturnspagetest_makeloan",
+      "backend_tests_feature_adminreturnspagetest_adminreturnspagetest_makeuser",
+      "backend_tests_feature_adminreturnspagetest_adminreturnspagetest_test_processing_a_return_stores_the_return_date",
+      "backend_tests_feature_adminreturnspagetest_adminreturnspagetest_test_processing_an_already_returned_loan_is_rejected",
+      "backend_tests_feature_adminreturnspagetest_adminreturnspagetest_test_returns_page_renders_an_empty_state_without_active_loans",
+      "backend_tests_feature_adminreturnspagetest_adminreturnspagetest_test_returns_page_shows_status_badges_and_filter_toolbar",
+      "backend_tests_feature_userpagestest",
+      "illuminate_foundation_testing_refreshdatabase",
+      "tests_testcase"
+    ],
+    "1": [
+      "backend_database_migrations_0001_01_01_000000_create_users_table",
+      "backend_database_migrations_0001_01_01_000000_create_users_table_closure_1",
+      "backend_database_migrations_0001_01_01_000000_create_users_table_closure_2",
+      "backend_database_migrations_0001_01_01_000000_create_users_table_closure_3",
+      "backend_database_migrations_0001_01_01_000000_create_users_table_down",
+      "backend_database_migrations_0001_01_01_000000_create_users_table_up",
+      "backend_database_migrations_0001_01_01_000001_create_cache_table",
+      "backend_database_migrations_0001_01_01_000001_create_cache_table_closure_1",
+      "backend_database_migrations_0001_01_01_000001_create_cache_table_closure_2",
+      "backend_database_migrations_0001_01_01_000001_create_cache_table_down",
+      "backend_database_migrations_0001_01_01_000001_create_cache_table_up",
+      "backend_database_migrations_0001_01_01_000002_create_jobs_table",
+      "backend_database_migrations_0001_01_01_000002_create_jobs_table_closure_1",
+      "backend_database_migrations_0001_01_01_000002_create_jobs_table_closure_2",
+      "backend_database_migrations_0001_01_01_000002_create_jobs_table_closure_3",
+      "backend_database_migrations_0001_01_01_000002_create_jobs_table_down",
+      "backend_database_migrations_0001_01_01_000002_create_jobs_table_up",
+      "backend_database_migrations_2026_10_16_064639_create_personal_access_tokens_table",
+      "backend_database_migrations_2026_10_16_064639_create_personal_access_tokens_table_closure_1",
+      "backend_database_migrations_2026_10_16_064639_create_personal_access_tokens_table_down",
+      "backend_database_migrations_2026_10_16_064639_create_personal_access_tokens_table_up",
+      "backend_database_migrations_2026_10_16_065747_create_kategoris_table",
+      "backend_database_migrations_2026_10_16_065747_create_kategoris_table_closure_1",
+      "backend_database_migrations_2026_10_16_065747_create_kategoris_table_down",
+      "backend_database_migrations_2026_10_16_065747_create_kategoris_table_up",
+      "backend_database_migrations_2026_10_16_065748_create_bukus_table",
+      "backend_database_migrations_2026_10_16_065748_create_bukus_table_closure_1",
+      "backend_database_migrations_2026_10_16_065748_create_bukus_table_down",
+      "backend_database_migrations_2026_10_16_065748_create_bukus_table_up",
+      "backend_database_migrations_2026_10_16_065749_create_peminjamen_table",
+      "backend_database_migrations_2026_10_16_065749_create_peminjamen_table_closure_1",
+      "backend_database_migrations_2026_10_16_065749_create_peminjamen_table_down",
+      "backend_database_migrations_2026_10_16_065749_create_peminjamen_table_up",
+      "backend_database_migrations_2026_12_04_014452_create_activity_logs_table",
+      "backend_database_migrations_2026_12_04_014452_create_activity_logs_table_closure_1",
+      "backend_database_migrations_2026_12_04_014452_create_activity_logs_table_down",
+      "backend_database_migrations_2026_12_04_014452_create_activity_logs_table_up",
+      "backend_database_migrations_2026_12_04_014454_create_visits_table",
+      "backend_database_migrations_2026_12_04_014454_create_visits_table_closure_1",
+      "backend_database_migrations_2026_12_04_014454_create_visits_table_down",
+      "backend_database_migrations_2026_12_04_014454_create_visits_table_up",
+      "backend_database_migrations_2026_12_04_014501_create_notifications_table",
+      "backend_database_migrations_2026_12_04_014501_create_notifications_table_closure_1",
+      "backend_database_migrations_2026_12_04_014501_create_notifications_table_down",
+      "backend_database_migrations_2026_12_04_014501_create_notifications_table_up",
+      "illuminate_database_migrations_migration",
+      "illuminate_database_schema_blueprint",
+      "illuminate_support_facades_schema"
+    ],
+    "2": [
+      "backend_app_http_controllers_admin_usercontroller",
+      "backend_app_http_controllers_admin_usercontroller_closure_1",
+      "backend_app_http_controllers_admin_usercontroller_usercontroller",
+      "backend_app_http_controllers_admin_usercontroller_usercontroller_destroy",
+      "backend_app_http_controllers_admin_usercontroller_usercontroller_edit",
+      "backend_app_http_controllers_admin_usercontroller_usercontroller_index",
+      "backend_app_http_controllers_admin_usercontroller_usercontroller_store",
+      "backend_app_http_controllers_admin_usercontroller_usercontroller_update",
+      "backend_app_http_controllers_api_authcontroller",
+      "backend_app_models_user",
+      "backend_app_models_user_user",
+      "backend_app_models_user_user_casts",
+      "backend_app_models_user_user_peminjaman",
+      "backend_database_seeders_adminseeder",
+      "backend_database_seeders_adminseeder_adminseeder",
+      "backend_database_seeders_adminseeder_adminseeder_run",
+      "backend_database_seeders_bookseeder",
+      "backend_database_seeders_bookseeder_bookseeder",
+      "backend_database_seeders_bookseeder_bookseeder_run",
+      "backend_database_seeders_databaseseeder",
+      "backend_database_seeders_databaseseeder_databaseseeder",
+      "backend_database_seeders_databaseseeder_databaseseeder_run",
+      "backend_database_seeders_dummybookseeder",
+      "backend_database_seeders_dummybookseeder_dummybookseeder",
+      "backend_database_seeders_dummybookseeder_dummybookseeder_run",
+      "backend_database_seeders_dummypeminjamanseeder",
+      "backend_database_seeders_dummypeminjamanseeder_closure_1",
+      "backend_database_seeders_dummypeminjamanseeder_closure_2",
+      "backend_database_seeders_dummypeminjamanseeder_closure_3",
+      "backend_database_seeders_dummypeminjamanseeder_dummypeminjamanseeder",
+      "backend_database_seeders_dummypeminjamanseeder_dummypeminjamanseeder_run",
+      "backend_database_seeders_dummyuserseeder",
+      "backend_database_seeders_dummyuserseeder_dummyuserseeder",
+      "backend_database_seeders_dummyuserseeder_dummyuserseeder_run",
+      "backend_database_seeders_kategoriseeder",
+      "backend_database_seeders_kategoriseeder_kategoriseeder",
+      "backend_database_seeders_kategoriseeder_kategoriseeder_run",
+      "backend_database_seeders_peminjamanseeder",
+      "backend_database_seeders_peminjamanseeder_peminjamanseeder",
+      "backend_database_seeders_peminjamanseeder_peminjamanseeder_run",
+      "illuminate_database_console_seeds_withoutmodelevents",
+      "illuminate_database_eloquent_factories_hasfactory",
+      "illuminate_database_seeder",
+      "illuminate_foundation_auth_user",
+      "illuminate_notifications_notifiable",
+      "illuminate_support_facades_hash"
+    ],
+    "3": [
+      "backend_composer",
+      "backend_composer_allow_plugins_pestphp_pest_plugin",
+      "backend_composer_allow_plugins_php_http_discovery",
+      "backend_composer_autoload",
+      "backend_composer_autoload_dev",
+      "backend_composer_autoload_dev_psr_4",
+      "backend_composer_autoload_psr_4",
+      "backend_composer_config",
+      "backend_composer_config_allow_plugins",
+      "backend_composer_config_optimize_autoloader",
+      "backend_composer_config_preferred_install",
+      "backend_composer_config_sort_packages",
+      "backend_composer_description",
+      "backend_composer_extra",
+      "backend_composer_extra_laravel",
+      "backend_composer_keywords",
+      "backend_composer_laravel_dont_discover",
+      "backend_composer_license",
+      "backend_composer_minimum_stability",
+      "backend_composer_name",
+      "backend_composer_prefer_stable",
+      "backend_composer_psr_4_app",
+      "backend_composer_psr_4_database_factories",
+      "backend_composer_psr_4_database_seeders",
+      "backend_composer_psr_4_tests",
+      "backend_composer_require",
+      "backend_composer_require_dev",
+      "backend_composer_require_dev_fakerphp_faker",
+      "backend_composer_require_dev_laravel_pail",
+      "backend_composer_require_dev_laravel_pint",
+      "backend_composer_require_dev_laravel_sail",
+      "backend_composer_require_dev_mockery_mockery",
+      "backend_composer_require_dev_nunomaduro_collision",
+      "backend_composer_require_dev_phpunit_phpunit",
+      "backend_composer_require_laravel_framework",
+      "backend_composer_require_laravel_sanctum",
+      "backend_composer_require_laravel_tinker",
+      "backend_composer_require_php",
+      "backend_composer_schema",
+      "backend_composer_scripts",
+      "backend_composer_scripts_dev",
+      "backend_composer_scripts_post_autoload_dump",
+      "backend_composer_scripts_post_create_project_cmd",
+      "backend_composer_scripts_post_root_package_install",
+      "backend_composer_scripts_post_update_cmd",
+      "backend_composer_type"
+    ],
+    "4": [
+      "backend_package",
+      "backend_package_allowscripts",
+      "backend_package_allowscripts_esbuild_0_25_12",
+      "backend_package_dependencies",
+      "backend_package_dependencies_alpinejs",
+      "backend_package_dependencies_chart_js",
+      "backend_package_dependencies_sweetalert2",
+      "backend_package_devdependencies",
+      "backend_package_devdependencies_autoprefixer",
+      "backend_package_devdependencies_axios",
+      "backend_package_devdependencies_concurrently",
+      "backend_package_devdependencies_laravel_vite_plugin",
+      "backend_package_devdependencies_postcss",
+      "backend_package_devdependencies_tailwindcss",
+      "backend_package_devdependencies_tailwindcss_vite",
+      "backend_package_devdependencies_vite",
+      "backend_package_private",
+      "backend_package_scripts",
+      "backend_package_scripts_build",
+      "backend_package_scripts_dev",
+      "backend_package_type",
+      "backend_resources_js_app",
+      "backend_resources_js_bootstrap",
+      "backend_resources_js_charts",
+      "backend_resources_js_charts_applytheme",
+      "backend_resources_js_charts_bindfilter",
+      "backend_resources_js_charts_charts",
+      "backend_resources_js_charts_loanel",
+      "backend_resources_js_charts_makechart",
+      "backend_resources_js_charts_visitorel",
+      "backend_vite_config",
+      "ref_alpinejs",
+      "ref_autoprefixer",
+      "ref_axios",
+      "ref_chart_js",
+      "ref_concurrently",
+      "ref_laravel_vite_plugin",
+      "ref_postcss",
+      "ref_sweetalert2",
+      "ref_tailwindcss",
+      "ref_tailwindcss_vite",
+      "ref_vite"
+    ],
+    "5": [
+      "backend_app_http_controllers_admin_historycontroller",
+      "backend_app_http_controllers_admin_historycontroller_closure_1",
+      "backend_app_http_controllers_admin_historycontroller_closure_2",
+      "backend_app_http_controllers_admin_historycontroller_closure_3",
+      "backend_app_http_controllers_admin_historycontroller_closure_4",
+      "backend_app_http_controllers_admin_historycontroller_historycontroller",
+      "backend_app_http_controllers_admin_historycontroller_historycontroller_filteredquery",
+      "backend_app_http_controllers_admin_historycontroller_historycontroller_index",
+      "backend_app_http_controllers_admin_historycontroller_historycontroller_normalizestatus",
+      "backend_app_http_controllers_admin_historycontroller_historycontroller_preview",
+      "backend_app_http_controllers_admin_historycontroller_historycontroller_statusof",
+      "backend_app_http_controllers_admin_loancontroller",
+      "backend_app_http_controllers_admin_loancontroller_closure_1",
+      "backend_app_http_controllers_admin_returncontroller",
+      "backend_app_http_controllers_admin_returncontroller_closure_1",
+      "backend_app_http_controllers_user_borrowedcontroller",
+      "backend_app_http_controllers_user_borrowedcontroller_closure_1",
+      "backend_app_http_controllers_user_dashboardcontroller",
+      "backend_app_http_controllers_user_dashboardcontroller_closure_1",
+      "backend_app_http_controllers_user_dashboardcontroller_closure_2",
+      "backend_app_http_controllers_user_dashboardcontroller_closure_3",
+      "backend_app_models_peminjaman_peminjaman",
+      "backend_app_models_peminjaman_peminjaman_buku",
+      "backend_app_models_peminjaman_peminjaman_user",
+      "backend_app_notifications_newloannotification",
+      "backend_app_notifications_newloannotification_newloannotification",
+      "backend_app_notifications_newloannotification_newloannotification_construct",
+      "backend_app_notifications_newloannotification_newloannotification_toarray",
+      "backend_app_notifications_newloannotification_newloannotification_via",
+      "backend_app_observers_peminjamanobserver",
+      "backend_app_observers_peminjamanobserver_peminjamanobserver",
+      "backend_app_observers_peminjamanobserver_peminjamanobserver_created",
+      "backend_app_observers_peminjamanobserver_peminjamanobserver_updated",
+      "carbon_carbon",
+      "illuminate_database_eloquent_builder",
+      "illuminate_notifications_notification",
+      "illuminate_support_carbon",
+      "illuminate_support_facades_notification"
+    ],
+    "6": [
+      "app_http_controllers_admin_categorycontroller",
+      "app_http_controllers_admin_settingcontroller",
+      "app_http_controllers_admin_usercontroller",
+      "app_http_controllers_controller",
+      "backend_app_http_controllers_admin_loancontroller_loancontroller",
+      "backend_app_http_controllers_admin_loancontroller_loancontroller_extend",
+      "backend_app_http_controllers_admin_loancontroller_loancontroller_index",
+      "backend_app_http_controllers_admin_loancontroller_loancontroller_return",
+      "backend_app_http_controllers_admin_returncontroller_returncontroller",
+      "backend_app_http_controllers_admin_returncontroller_returncontroller_index",
+      "backend_app_http_controllers_admin_returncontroller_returncontroller_process",
+      "backend_app_http_controllers_user_borrowedcontroller_borrowedcontroller",
+      "backend_app_http_controllers_user_borrowedcontroller_borrowedcontroller_index",
+      "backend_app_http_controllers_user_catalogcontroller",
+      "backend_app_http_controllers_user_catalogcontroller_catalogcontroller",
+      "backend_app_http_controllers_user_catalogcontroller_catalogcontroller_index",
+      "backend_app_http_controllers_user_catalogcontroller_closure_1",
+      "backend_app_http_controllers_user_catalogcontroller_closure_2",
+      "backend_app_http_controllers_user_dashboardcontroller_dashboardcontroller",
+      "backend_app_http_controllers_user_dashboardcontroller_dashboardcontroller_index",
+      "backend_app_http_controllers_user_historycontroller",
+      "backend_app_http_controllers_user_historycontroller_closure_1",
+      "backend_app_http_controllers_user_historycontroller_historycontroller",
+      "backend_app_http_controllers_user_historycontroller_historycontroller_index",
+      "backend_routes_web",
+      "backend_routes_web_closure_1",
+      "backend_routes_web_closure_2",
+      "backend_routes_web_closure_3",
+      "backend_routes_web_get",
+      "backend_routes_web_post_admin_admin_notifications_read",
+      "backend_routes_web_post_logout",
+      "backend_routes_web_post_notifications_read"
+    ],
+    "7": [
+      "backend_app_http_controllers_admin_bookcontroller",
+      "backend_app_http_controllers_admin_bookcontroller_bookcontroller",
+      "backend_app_http_controllers_admin_bookcontroller_bookcontroller_create",
+      "backend_app_http_controllers_admin_bookcontroller_bookcontroller_destroy",
+      "backend_app_http_controllers_admin_bookcontroller_bookcontroller_edit",
+      "backend_app_http_controllers_admin_bookcontroller_bookcontroller_index",
+      "backend_app_http_controllers_admin_bookcontroller_bookcontroller_store",
+      "backend_app_http_controllers_admin_bookcontroller_bookcontroller_update",
+      "backend_app_http_controllers_admin_bookcontroller_bookcontroller_updatestock",
+      "backend_app_http_controllers_admin_bookcontroller_bookcontroller_validatebook",
+      "backend_app_http_controllers_admin_bookcontroller_closure_1",
+      "backend_app_http_controllers_admin_bookcontroller_closure_2",
+      "backend_app_http_controllers_admin_bookcontroller_closure_3",
+      "backend_app_http_controllers_admin_bookcontroller_closure_4",
+      "backend_app_http_controllers_admin_bookcontroller_closure_5",
+      "backend_app_http_controllers_admin_bookcontroller_closure_6",
+      "backend_app_http_controllers_user_bookdetailcontroller",
+      "backend_app_http_controllers_user_bookdetailcontroller_bookdetailcontroller",
+      "backend_app_http_controllers_user_bookdetailcontroller_bookdetailcontroller_borrow",
+      "backend_app_http_controllers_user_bookdetailcontroller_bookdetailcontroller_show",
+      "backend_app_http_controllers_user_bookdetailcontroller_closure_1",
+      "backend_app_http_controllers_user_bookdetailcontroller_closure_2",
+      "backend_app_http_controllers_user_catalogcontroller_closure_3",
+      "backend_app_http_controllers_user_dashboardcontroller_closure_4",
+      "backend_app_models_buku_buku",
+      "backend_app_models_buku_buku_coverurl",
+      "backend_app_models_buku_buku_getstatusketersediaanattribute",
+      "backend_app_models_buku_buku_getstoktersediaattribute",
+      "backend_app_models_buku_buku_kategori",
+      "backend_app_models_buku_buku_peminjaman"
+    ],
+    "8": [
+      "backend_app_http_middleware_adminmiddleware",
+      "backend_app_http_middleware_adminmiddleware_adminmiddleware",
+      "backend_app_http_middleware_adminmiddleware_adminmiddleware_handle",
+      "backend_app_http_middleware_trackvisit",
+      "backend_app_http_middleware_trackvisit_trackvisit",
+      "backend_app_http_middleware_trackvisit_trackvisit_handle",
+      "backend_app_listeners_loguserlogin",
+      "backend_app_listeners_loguserlogin_loguserlogin",
+      "backend_app_listeners_loguserlogin_loguserlogin_handle",
+      "backend_app_models_activitylog",
+      "backend_app_models_activitylog_activitylog",
+      "backend_app_models_activitylog_activitylog_user",
+      "backend_app_models_buku",
+      "backend_app_models_kategori",
+      "backend_app_models_peminjaman",
+      "backend_app_models_visit",
+      "backend_app_models_visit_visit",
+      "closure",
+      "illuminate_auth_events_login",
+      "illuminate_database_eloquent_model",
+      "symfony_component_httpfoundation_response"
+    ],
+    "9": [
+      "backend_tests_feature_userpagestest_userpagestest",
+      "backend_tests_feature_userpagestest_userpagestest_makebook",
+      "backend_tests_feature_userpagestest_userpagestest_makeuser",
+      "backend_tests_feature_userpagestest_userpagestest_test_book_detail_page_renders",
+      "backend_tests_feature_userpagestest_userpagestest_test_book_detail_reflects_active_loan_and_suggests_related_books",
+      "backend_tests_feature_userpagestest_userpagestest_test_book_detail_shows_return_deadline_when_not_yet_borrowed",
+      "backend_tests_feature_userpagestest_userpagestest_test_borrow_is_blocked_when_active_loan_limit_is_reached",
+      "backend_tests_feature_userpagestest_userpagestest_test_borrowed_and_history_pages_render",
+      "backend_tests_feature_userpagestest_userpagestest_test_catalog_availability_filter_hides_fully_borrowed_books",
+      "backend_tests_feature_userpagestest_userpagestest_test_catalog_paginates_ten_books_and_keeps_filters_in_links",
+      "backend_tests_feature_userpagestest_userpagestest_test_catalog_renders_without_livewire",
+      "backend_tests_feature_userpagestest_userpagestest_test_catalog_search_filters_books",
+      "backend_tests_feature_userpagestest_userpagestest_test_history_filters_by_status_and_flags_late_returns",
+      "backend_tests_feature_userpagestest_userpagestest_test_login_redirects_member_to_beranda",
+      "backend_tests_feature_userpagestest_userpagestest_test_user_can_borrow_a_book",
+      "backend_tests_feature_userpagestest_userpagestest_test_user_can_mark_notifications_as_read",
+      "backend_tests_feature_userpagestest_userpagestest_test_user_dashboard_renders_welcome_and_layout_navigation",
+      "backend_tests_feature_userpagestest_userpagestest_test_user_dashboard_shows_loans_and_book_recommendations"
+    ],
+    "10": [
+      "backend_app_console_commands_importbuku",
+      "backend_app_console_commands_importbuku_importbuku",
+      "backend_app_console_commands_importbuku_importbuku_handle",
+      "backend_config_cache",
+      "backend_config_database",
+      "backend_config_session",
+      "backend_database_factories_userfactory",
+      "backend_database_factories_userfactory_closure_1",
+      "backend_database_factories_userfactory_userfactory",
+      "backend_database_factories_userfactory_userfactory_definition",
+      "backend_database_factories_userfactory_userfactory_unverified",
+      "illuminate_console_command",
+      "illuminate_database_eloquent_factories_factory",
+      "illuminate_support_facades_http",
+      "illuminate_support_str",
+      "static"
+    ],
+    "11": [
+      "backend_app_http_controllers_api_authcontroller_authcontroller",
+      "backend_app_http_controllers_api_authcontroller_authcontroller_login",
+      "backend_app_http_controllers_api_authcontroller_authcontroller_register",
+      "backend_app_http_controllers_api_usercontroller",
+      "backend_app_http_controllers_api_usercontroller_closure_1",
+      "backend_app_http_controllers_api_usercontroller_usercontroller",
+      "backend_app_http_controllers_api_usercontroller_usercontroller_destroy",
+      "backend_app_http_controllers_api_usercontroller_usercontroller_index",
+      "backend_app_http_controllers_api_usercontroller_usercontroller_show",
+      "backend_app_http_controllers_api_usercontroller_usercontroller_store",
+      "backend_app_http_controllers_api_usercontroller_usercontroller_update",
+      "backend_public_index",
+      "backend_routes_api",
+      "backend_routes_api_get_user",
+      "illuminate_http_request",
+      "illuminate_support_facades_route"
+    ],
+    "12": [
+      "backend_resources_js_admin",
+      "backend_resources_js_admin_activitylist",
+      "backend_resources_js_admin_clock",
+      "backend_resources_js_admin_desktopquery",
+      "backend_resources_js_admin_overlay",
+      "backend_resources_js_admin_setsidebar",
+      "backend_resources_js_admin_setwebsidebar",
+      "backend_resources_js_admin_sidebar",
+      "backend_resources_js_admin_sidebarclose",
+      "backend_resources_js_admin_toggle",
+      "backend_resources_js_admin_webmainwrapper",
+      "backend_resources_js_admin_weboverlay",
+      "backend_resources_js_admin_websidebar",
+      "backend_resources_js_admin_websidebarclose",
+      "backend_resources_js_admin_webtoggle"
+    ],
+    "13": [
+      "app_models_visit",
+      "backend_app_http_controllers_admin_dashboardcontroller",
+      "backend_app_http_controllers_admin_dashboardcontroller_closure_1",
+      "backend_app_http_controllers_admin_dashboardcontroller_closure_2",
+      "backend_app_http_controllers_admin_dashboardcontroller_closure_3",
+      "backend_app_http_controllers_admin_dashboardcontroller_closure_4",
+      "backend_app_http_controllers_admin_dashboardcontroller_closure_5",
+      "backend_app_http_controllers_admin_dashboardcontroller_closure_6",
+      "backend_app_http_controllers_admin_dashboardcontroller_dashboardcontroller",
+      "backend_app_http_controllers_admin_dashboardcontroller_dashboardcontroller_buckets",
+      "backend_app_http_controllers_admin_dashboardcontroller_dashboardcontroller_index",
+      "backend_app_http_controllers_admin_dashboardcontroller_dashboardcontroller_loanseries",
+      "backend_app_http_controllers_admin_dashboardcontroller_dashboardcontroller_visitorseries"
+    ],
+    "14": [
+      "backend_app_http_controllers_api_bookcontroller",
+      "backend_app_http_controllers_api_bookcontroller_bookcontroller",
+      "backend_app_http_controllers_api_bookcontroller_bookcontroller_destroy",
+      "backend_app_http_controllers_api_bookcontroller_bookcontroller_index",
+      "backend_app_http_controllers_api_bookcontroller_bookcontroller_show",
+      "backend_app_http_controllers_api_bookcontroller_bookcontroller_store",
+      "backend_app_http_controllers_api_bookcontroller_bookcontroller_update",
+      "backend_app_http_controllers_api_loancontroller",
+      "backend_app_http_controllers_api_loancontroller_loancontroller",
+      "backend_app_http_controllers_api_peminjamancontroller",
+      "backend_app_http_controllers_api_peminjamancontroller_peminjamancontroller",
+      "backend_app_http_controllers_controller",
+      "backend_app_http_controllers_controller_controller"
+    ],
+    "15": [
+      "backend_tests_feature_adminhistorypagetest_adminhistorypagetest",
+      "backend_tests_feature_adminhistorypagetest_adminhistorypagetest_makebook",
+      "backend_tests_feature_adminhistorypagetest_adminhistorypagetest_makeloan",
+      "backend_tests_feature_adminhistorypagetest_adminhistorypagetest_makeuser",
+      "backend_tests_feature_adminhistorypagetest_adminhistorypagetest_setup",
+      "backend_tests_feature_adminhistorypagetest_adminhistorypagetest_test_admin_sees_history_page_with_borrower_and_book",
+      "backend_tests_feature_adminhistorypagetest_adminhistorypagetest_test_guests_are_redirected_and_non_admins_are_forbidden",
+      "backend_tests_feature_adminhistorypagetest_adminhistorypagetest_test_overdue_filter_only_shows_active_loans_past_due",
+      "backend_tests_feature_adminhistorypagetest_adminhistorypagetest_test_print_preview_is_admin_only",
+      "backend_tests_feature_adminhistorypagetest_adminhistorypagetest_test_print_preview_renders_landscape_document_with_active_filter",
+      "backend_tests_feature_adminhistorypagetest_adminhistorypagetest_test_returned_filter_only_shows_returned_loans",
+      "backend_tests_feature_adminhistorypagetest_adminhistorypagetest_test_search_matches_book_title_and_username",
+      "backend_tests_feature_adminhistorypagetest_adminhistorypagetest_test_unknown_status_is_treated_as_all"
+    ],
+    "16": [
+      "backend_public_images_library_login_bookshelf_photo",
+      "readme_admin_features",
+      "readme_admin_middleware",
+      "readme_auth_session_laravel",
+      "readme_database_compat",
+      "readme_laravel_livewire_application",
+      "readme_livewire_4",
+      "readme_models",
+      "readme_setup_commands",
+      "readme_tailwind_css",
+      "readme_user_features",
+      "readme_web_routes"
+    ],
+    "17": [
+      "backend_app_http_controllers_admin_categorycontroller",
+      "backend_app_http_controllers_admin_categorycontroller_categorycontroller",
+      "backend_app_http_controllers_admin_categorycontroller_categorycontroller_destroy",
+      "backend_app_http_controllers_admin_categorycontroller_categorycontroller_edit",
+      "backend_app_http_controllers_admin_categorycontroller_categorycontroller_index",
+      "backend_app_http_controllers_admin_categorycontroller_categorycontroller_store",
+      "backend_app_http_controllers_admin_categorycontroller_categorycontroller_update",
+      "backend_app_http_controllers_admin_categorycontroller_closure_1",
+      "backend_app_models_kategori_kategori",
+      "backend_app_models_kategori_kategori_buku"
+    ],
+    "18": [
+      "backend_app_http_controllers_admin_settingcontroller",
+      "backend_app_http_controllers_admin_settingcontroller_settingcontroller",
+      "backend_app_http_controllers_admin_settingcontroller_settingcontroller_edit",
+      "backend_app_http_controllers_admin_settingcontroller_settingcontroller_update",
+      "backend_app_http_controllers_auth_registercontroller",
+      "backend_app_http_controllers_auth_registercontroller_registercontroller",
+      "backend_app_http_controllers_auth_registercontroller_registercontroller_create",
+      "backend_app_http_controllers_auth_registercontroller_registercontroller_store",
+      "illuminate_support_facades_auth",
+      "illuminate_validation_rule"
+    ],
+    "19": [
+      "app_observers_peminjamanobserver",
+      "backend_app_providers_appserviceprovider",
+      "backend_app_providers_appserviceprovider_appserviceprovider",
+      "backend_app_providers_appserviceprovider_appserviceprovider_boot",
+      "backend_app_providers_appserviceprovider_appserviceprovider_register",
+      "backend_app_providers_appserviceprovider_closure_1",
+      "illuminate_support_facades_view",
+      "illuminate_support_serviceprovider"
+    ],
+    "20": [
+      "backend_app_http_controllers_api_bukucontroller_bukucontroller",
+      "backend_app_http_controllers_api_bukucontroller_bukucontroller_dashboardstats",
+      "backend_app_http_controllers_api_bukucontroller_bukucontroller_destroy",
+      "backend_app_http_controllers_api_bukucontroller_bukucontroller_index",
+      "backend_app_http_controllers_api_bukucontroller_bukucontroller_show",
+      "backend_app_http_controllers_api_bukucontroller_bukucontroller_store",
+      "backend_app_http_controllers_api_bukucontroller_bukucontroller_update",
+      "backend_app_http_controllers_api_bukucontroller_bukucontroller_updatestock"
+    ],
+    "21": [
+      "backend_app_http_controllers_api_bukucontroller",
+      "backend_app_http_controllers_api_bukucontroller_closure_1",
+      "backend_app_http_controllers_api_bukucontroller_closure_2",
+      "backend_app_http_controllers_api_bukucontroller_closure_3",
+      "backend_app_http_controllers_api_bukucontroller_closure_4",
+      "backend_app_http_controllers_api_bukucontroller_closure_5",
+      "backend_app_http_controllers_api_bukucontroller_closure_6"
+    ],
+    "22": [
+      "backend_app_http_controllers_api_kategoricontroller",
+      "backend_app_http_controllers_api_kategoricontroller_closure_1",
+      "backend_app_http_controllers_api_kategoricontroller_kategoricontroller",
+      "backend_app_http_controllers_api_kategoricontroller_kategoricontroller_destroy",
+      "backend_app_http_controllers_api_kategoricontroller_kategoricontroller_index",
+      "backend_app_http_controllers_api_kategoricontroller_kategoricontroller_store",
+      "backend_app_http_controllers_api_kategoricontroller_kategoricontroller_update"
+    ],
+    "23": [
+      "backend_app_http_controllers_auth_logincontroller",
+      "backend_app_http_controllers_auth_logincontroller_logincontroller",
+      "backend_app_http_controllers_auth_logincontroller_logincontroller_create",
+      "backend_app_http_controllers_auth_logincontroller_logincontroller_redirectfor",
+      "backend_app_http_controllers_auth_logincontroller_logincontroller_store",
+      "illuminate_validation_validationexception"
+    ],
+    "24": [
+      "backend_bootstrap_app",
+      "backend_bootstrap_app_closure_1",
+      "backend_bootstrap_app_closure_2",
+      "illuminate_foundation_application",
+      "illuminate_foundation_configuration_exceptions",
+      "illuminate_foundation_configuration_middleware"
+    ],
+    "25": [
+      "backend_tests_feature_exampletest",
+      "backend_tests_feature_exampletest_exampletest",
+      "backend_tests_feature_exampletest_exampletest_test_guests_are_redirected_to_the_login_page",
+      "backend_tests_testcase",
+      "backend_tests_testcase_testcase",
+      "illuminate_foundation_testing_testcase"
+    ],
+    "26": [
+      "backend_config_logging",
+      "monolog_handler_nullhandler",
+      "monolog_handler_streamhandler",
+      "monolog_handler_syslogudphandler",
+      "monolog_processor_psrlogmessageprocessor"
+    ],
+    "27": [
+      "backend_config_sanctum",
+      "illuminate_cookie_middleware_encryptcookies",
+      "illuminate_foundation_http_middleware_validatecsrftoken",
+      "laravel_sanctum_http_middleware_authenticatesession",
+      "laravel_sanctum_sanctum"
+    ],
+    "28": [
+      "admin_partials_navbar",
+      "admin_partials_sidebar",
+      "backend_resources_views_layouts_admin_blade",
+      "backend_resources_views_layouts_admin_blade_php_partials_flash"
+    ],
+    "29": [
+      "backend_resources_views_layouts_user_blade",
+      "backend_resources_views_layouts_user_blade_php_partials_flash",
+      "partials_user_navbar",
+      "partials_user_sidebar"
+    ],
+    "30": [
+      "backend_routes_console",
+      "backend_routes_console_closure_1",
+      "illuminate_foundation_inspiring",
+      "illuminate_support_facades_artisan"
+    ],
+    "31": [
+      "backend_tests_unit_exampletest",
+      "backend_tests_unit_exampletest_exampletest",
+      "backend_tests_unit_exampletest_exampletest_test_that_true_is_true",
+      "phpunit_framework_testcase"
+    ],
+    "32": [
+      "backend_resources_views_admin_books_form_blade",
+      "backend_resources_views_admin_books_form_blade_php_layouts_admin",
+      "backend_resources_views_admin_books_form_blade_php_partials_flash"
+    ],
+    "33": [
+      "backend_resources_views_admin_books_index_blade",
+      "backend_resources_views_admin_books_index_blade_php_layouts_admin",
+      "backend_resources_views_admin_books_index_blade_php_partials_flash"
+    ],
+    "34": [
+      "backend_resources_views_admin_categories_edit_blade",
+      "backend_resources_views_admin_categories_edit_blade_php_layouts_admin",
+      "backend_resources_views_admin_categories_edit_blade_php_partials_flash"
+    ],
+    "35": [
+      "backend_resources_views_admin_categories_index_blade",
+      "backend_resources_views_admin_categories_index_blade_php_layouts_admin",
+      "backend_resources_views_admin_categories_index_blade_php_partials_flash"
+    ],
+    "36": [
+      "backend_resources_views_admin_settings_blade",
+      "backend_resources_views_admin_settings_blade_php_layouts_admin",
+      "backend_resources_views_admin_settings_blade_php_partials_flash"
+    ],
+    "37": [
+      "backend_resources_views_admin_users_edit_blade",
+      "backend_resources_views_admin_users_edit_blade_php_layouts_admin",
+      "backend_resources_views_admin_users_edit_blade_php_partials_flash"
+    ],
+    "38": [
+      "backend_resources_views_admin_users_index_blade",
+      "backend_resources_views_admin_users_index_blade_php_layouts_admin",
+      "backend_resources_views_admin_users_index_blade_php_partials_flash"
+    ],
+    "39": [
+      "argvinput",
+      "backend_artisan"
+    ],
+    "40": [
+      "backend_resources_views_admin_dashboard_blade",
+      "backend_resources_views_admin_dashboard_blade_php_layouts_admin"
+    ],
+    "41": [
+      "backend_resources_views_admin_history_index_blade",
+      "backend_resources_views_admin_history_index_blade_php_layouts_admin"
+    ],
+    "42": [
+      "backend_resources_views_admin_loans_index_blade",
+      "backend_resources_views_admin_loans_index_blade_php_layouts_admin"
+    ],
+    "43": [
+      "backend_resources_views_admin_returns_index_blade",
+      "backend_resources_views_admin_returns_index_blade_php_layouts_admin"
+    ],
+    "44": [
+      "backend_resources_views_auth_register_blade",
+      "backend_resources_views_auth_register_blade_php_layouts_app"
+    ],
+    "45": [
+      "backend_resources_views_layouts_app_blade",
+      "backend_resources_views_layouts_app_blade_php_partials_flash"
+    ],
+    "46": [
+      "backend_resources_views_pages_auth_login_blade",
+      "backend_resources_views_pages_auth_login_blade_php_layouts_app"
+    ],
+    "47": [
+      "backend_resources_views_pages_auth_register_blade",
+      "backend_resources_views_pages_auth_register_blade_php_layouts_app"
+    ],
+    "48": [
+      "backend_resources_views_pages_user_book_detail_blade",
+      "backend_resources_views_pages_user_book_detail_blade_php_layouts_user"
+    ],
+    "49": [
+      "backend_resources_views_pages_user_borrowed_blade",
+      "backend_resources_views_pages_user_borrowed_blade_php_layouts_user"
+    ],
+    "50": [
+      "backend_resources_views_pages_user_catalog_blade",
+      "backend_resources_views_pages_user_catalog_blade_php_layouts_user"
+    ],
+    "51": [
+      "backend_resources_views_pages_user_dashboard_blade",
+      "backend_resources_views_pages_user_dashboard_blade_php_layouts_user"
+    ],
+    "52": [
+      "backend_resources_views_pages_user_history_blade",
+      "backend_resources_views_pages_user_history_blade_php_layouts_user"
+    ],
+    "53": [
+      "readme_frontend_react_legacy",
+      "readme_legacy_api"
+    ],
+    "54": [
+      "backend_bootstrap_providers"
+    ],
+    "55": [
+      "backend_config_app"
+    ],
+    "56": [
+      "backend_config_auth"
+    ],
+    "57": [
+      "backend_config_cors"
+    ],
+    "58": [
+      "backend_config_filesystems"
+    ],
+    "59": [
+      "backend_config_mail"
+    ],
+    "60": [
+      "backend_config_queue"
+    ],
+    "61": [
+      "backend_config_services"
+    ],
+    "62": [
+      "backend_postcss_config"
+    ],
+    "63": [
+      "backend_public_robots_crawl_policy"
+    ],
+    "64": [
+      "backend_resources_views_admin_history_print_blade"
+    ],
+    "65": [
+      "backend_resources_views_admin_partials_navbar_blade"
+    ],
+    "66": [
+      "backend_resources_views_admin_partials_sidebar_blade"
+    ],
+    "67": [
+      "backend_resources_views_components_user_book_card_blade"
+    ],
+    "68": [
+      "backend_resources_views_partials_flash_blade"
+    ],
+    "69": [
+      "backend_resources_views_partials_user_navbar_blade"
+    ],
+    "70": [
+      "backend_resources_views_partials_user_sidebar_blade"
+    ],
+    "71": [
+      "backend_resources_views_welcome_blade"
+    ]
+  },
+  "cohesion": {
+    "0": 0.07792207792207792,
+    "1": 0.07092198581560284,
+    "2": 0.06280193236714976,
+    "3": 0.043478260869565216,
+    "4": 0.06620209059233449,
+    "5": 0.08392603129445235,
+    "6": 0.07661290322580645,
+    "7": 0.10574712643678161,
+    "8": 0.13333333333333333,
+    "9": 0.28104575163398693,
+    "10": 0.15,
+    "11": 0.18333333333333332,
+    "12": 0.13333333333333333,
+    "13": 0.20512820512820512,
+    "14": 0.19230769230769232,
+    "15": 0.41025641025641024,
+    "16": 0.19696969696969696,
+    "17": 0.26666666666666666,
+    "18": 0.2,
+    "19": 0.2857142857142857,
+    "20": 0.2857142857142857,
+    "21": 0.2857142857142857,
+    "22": 0.2857142857142857,
+    "23": 0.4666666666666667,
+    "24": 0.4666666666666667,
+    "25": 0.4666666666666667,
+    "26": 0.4,
+    "27": 0.4,
+    "28": 0.5,
+    "29": 0.5,
+    "30": 0.5,
+    "31": 0.6666666666666666,
+    "32": 0.6666666666666666,
+    "33": 0.6666666666666666,
+    "34": 0.6666666666666666,
+    "35": 0.6666666666666666,
+    "36": 0.6666666666666666,
+    "37": 0.6666666666666666,
+    "38": 0.6666666666666666,
+    "39": 1.0,
+    "40": 1.0,
+    "41": 1.0,
+    "42": 1.0,
+    "43": 1.0,
+    "44": 1.0,
+    "45": 1.0,
+    "46": 1.0,
+    "47": 1.0,
+    "48": 1.0,
+    "49": 1.0,
+    "50": 1.0,
+    "51": 1.0,
+    "52": 1.0,
+    "53": 1.0,
+    "54": 1.0,
+    "55": 1.0,
+    "56": 1.0,
+    "57": 1.0,
+    "58": 1.0,
+    "59": 1.0,
+    "60": 1.0,
+    "61": 1.0,
+    "62": 1.0,
+    "63": 1.0,
+    "64": 1.0,
+    "65": 1.0,
+    "66": 1.0,
+    "67": 1.0,
+    "68": 1.0,
+    "69": 1.0,
+    "70": 1.0,
+    "71": 1.0
+  },
+  "gods": [
+    {
+      "id": "backend_app_models_peminjaman_peminjaman",
+      "label": "Peminjaman",
+      "degree": 48
+    },
+    {
+      "id": "backend_app_models_buku_buku",
+      "label": "Buku",
+      "degree": 47
+    },
+    {
+      "id": "backend_app_http_controllers_controller_controller",
+      "label": "Controller",
+      "degree": 21
+    },
+    {
+      "id": "backend_tests_feature_userpagestest_userpagestest",
+      "label": "UserPagesTest",
+      "degree": 20
+    },
+    {
+      "id": "backend_tests_feature_adminhistorypagetest_adminhistorypagetest",
+      "label": "AdminHistoryPageTest",
+      "degree": 15
+    },
+    {
+      "id": "backend_app_models_user_user",
+      "label": "User",
+      "degree": 15
+    },
+    {
+      "id": "backend_tests_feature_admindashboardtest_admindashboardtest",
+      "label": "AdminDashboardTest",
+      "degree": 11
+    },
+    {
+      "id": "backend_tests_feature_adminloanspagetest_adminloanspagetest",
+      "label": "AdminLoansPageTest",
+      "degree": 11
+    },
+    {
+      "id": "backend_app_models_kategori_kategori",
+      "label": "Kategori",
+      "degree": 11
+    },
+    {
+      "id": "backend_app_http_controllers_admin_bookcontroller_bookcontroller",
+      "label": "BookController",
+      "degree": 11
+    }
+  ],
+  "surprises": [
+    {
+      "source": "Fotografi rak perpustakaan penuh buku dengan pencahayaan hangat",
+      "target": "Aplikasi Perpustakaan Laravel + Livewire (single app)",
+      "source_files": [
+        "backend/public/images/library-login.jpg",
+        "README.md"
+      ],
+      "confidence": "INFERRED",
+      "relation": "conceptually_related_to",
+      "why": "inferred connection - not explicitly stated in source; crosses file types (doc ↔ image); connects across different repos/directories; peripheral node `Fotografi rak perpustakaan penuh buku dengan pencahayaan hangat` unexpectedly reaches hub `Aplikasi Perpustakaan Laravel + Livewire (single app)`"
+    },
+    {
+      "source": "{closure#1}()",
+      "target": "Peminjaman",
+      "source_files": [
+        "backend/app/Http/Controllers/User/HistoryController.php",
+        "backend/app/Models/Peminjaman.php"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "why": "bridges separate communities; peripheral node `{closure#1}()` unexpectedly reaches hub `Peminjaman`"
+    },
+    {
+      "source": "AuthController",
+      "target": "Controller",
+      "source_files": [
+        "backend/app/Http/Controllers/Api/AuthController.php",
+        "backend/app/Http/Controllers/Controller.php"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "inherits",
+      "why": "bridges separate communities"
+    },
+    {
+      "source": "UserController",
+      "target": "Controller",
+      "source_files": [
+        "backend/app/Http/Controllers/Api/UserController.php",
+        "backend/app/Http/Controllers/Controller.php"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "inherits",
+      "why": "bridges separate communities"
+    },
+    {
+      "source": "LoanController",
+      "target": "Controller",
+      "source_files": [
+        "backend/app/Http/Controllers/Api/LoanController.php",
+        "backend/app/Http/Controllers/Controller.php"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "inherits",
+      "why": "peripheral node `LoanController` unexpectedly reaches hub `Controller`"
+    }
+  ],
+  "questions": [
+    {
+      "type": "bridge_node",
+      "question": "Why does `Peminjaman` connect `Peminjaman` to `App\\Models\\User`, `Database Migrations`, `web.php`, `Laravel Framework Concepts`, `Config & User Factory`, `Category Management Actions`, `Application Bootstrap`, `Service Provider Boot`, `Unit Test Harness`, `Book Detail Borrowing`?",
+      "why": "High betweenness centrality (0.103) - this node is a cross-community bridge."
+    },
+    {
+      "type": "isolated_nodes",
+      "question": "What connects `admin.partials.navbar`, `admin.partials.sidebar`, `partials.flash` to the rest of the system?",
+      "why": "42 weakly-connected nodes found - possible documentation gaps or missing edges."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `App\\Models\\User` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.07792207792207792 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `Buku` connect `Laravel Framework Concepts` to `App\\Models\\User`, `Database Migrations`, `Peminjaman`, `web.php`, `Config & User Factory`, `UserPagesTest`, `Illuminate\\Support\\Str`, `Application Bootstrap`, `Service Provider Boot`, `Sanctum Middleware Stack`, `Book Detail Borrowing`, `Artisan CLI Entry`?",
+      "why": "High betweenness centrality (0.094) - this node is a cross-community bridge."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `Composer Dependency Graph` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.07092198581560284 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `Controller` connect `Feature Test Harness` to `Database Migrations`, `Category Management Actions`, `Sanctum Middleware Stack`, `Console Artisan Commands`, `Loan Extension & Return`, `Book Detail Borrowing`, `Artisan CLI Entry`?",
+      "why": "High betweenness centrality (0.018) - this node is a cross-community bridge."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `Database Migrations` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.06280193236714976 - nodes in this community are weakly interconnected."
+    }
+  ]
+}

@@ -21,12 +21,18 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return redirect()->route(auth()->check() ? 'beranda' : 'login');
+    if (! auth()->check()) {
+        return redirect()->route('login');
+    }
+
+    return redirect()->route(auth()->user()->role === 'admin' ? 'admin.dashboard' : 'beranda');
 });
 
+// Login tetap bisa diakses saat sudah login agar pengguna bisa berganti akun/role.
+Route::get('/login', [LoginController::class, 'create'])->name('login');
+Route::post('/login', [LoginController::class, 'store']);
+
 Route::middleware('guest')->group(function () {
-    Route::get('/login', [LoginController::class, 'create'])->name('login');
-    Route::post('/login', [LoginController::class, 'store']);
     Route::get('/register', [RegisterController::class, 'create'])->name('register');
     Route::post('/register', [RegisterController::class, 'store']);
 });
@@ -40,7 +46,7 @@ Route::post('/logout', function (Request $request) {
     return redirect()->route('login');
 })->middleware('auth')->name('logout');
 
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', 'no-admin'])->group(function () {
     Route::get('/beranda', [UserDashboardController::class, 'index'])->name('beranda');
     Route::get('/katalog', [CatalogController::class, 'index'])->name('katalog');
     Route::get('/buku/{buku}', [BookDetailController::class, 'show'])->name('buku.detail');

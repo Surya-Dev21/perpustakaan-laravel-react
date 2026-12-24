@@ -15,6 +15,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->alias([
             'admin' => \App\Http\Middleware\AdminMIddleware::class,
+            'no-admin' => \App\Http\Middleware\RedirectAdminToDashboard::class,
         ]);
 
         $middleware->web(append: [

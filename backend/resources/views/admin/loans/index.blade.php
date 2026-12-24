@@ -79,7 +79,7 @@
         <div class="min-w-0">
             <h1 class="text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-50">Kelola Peminjaman</h1>
             <p class="mt-1 max-w-2xl text-sm text-slate-500 dark:text-slate-400">
-                Pantau peminjaman yang sedang berjalan, perpanjang tenggat, atau proses pengembalian buku langsung dari satu tempat.
+                Pantau peminjaman yang sedang berjalan dan perpanjang tenggat pengembalian buku.
             </p>
         </div>
         <span class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
@@ -287,7 +287,7 @@
                                 class="transition-colors hover:bg-slate-50/70 dark:hover:bg-slate-700/40">
                                 <td class="px-4 py-3">
                                     <div class="flex items-center gap-3">
-                                        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white select-none {{ $loan['avatar_bg'] }}" aria-hidden="true">{{ $loan['initials'] }}</span>
+                                        <x-user-avatar :name="$loan['user_nama']" :photo="$loan['user_foto']" size="h-9 w-9" text="text-xs" :tone="$loan['avatar_bg']" />
                                         <div class="min-w-0">
                                             <p class="truncate font-semibold text-slate-900 dark:text-slate-50" title="{{ $loan['user_nama'] }}">{{ $loan['user_nama'] }}</p>
                                             <p class="truncate text-xs text-slate-500 dark:text-slate-400" title="{{ $loan['user_email'] }}">{{ $loan['user_email'] }}</p>
@@ -307,7 +307,7 @@
                                     </span>
                                 </td>
                                 <td class="px-4 py-3">
-                                    <div class="flex items-center justify-end gap-2">
+                                    <div class="flex items-center justify-end">
                                         <form method="POST" action="{{ route('admin.loans.extend', $loan['id']) }}" data-confirm="extend" data-book="{{ $loan['judul'] }}" data-member="{{ $loan['user_nama'] }}">
                                             @csrf
                                             @method('PUT')
@@ -321,20 +321,7 @@
                                                 Perpanjang
                                             </button>
                                         </form>
-                                        <form method="POST" action="{{ route('admin.loans.return', $loan['id']) }}" data-confirm="return" data-book="{{ $loan['judul'] }}" data-member="{{ $loan['user_nama'] }}">
-                                            @csrf
-                                            @method('PUT')
-                                            <button type="submit"
-                                                    aria-label="Proses pengembalian {{ $loan['judul'] }} oleh {{ $loan['user_nama'] }}"
-                                                    class="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60 {{ $focus }}">
-                                                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                                    <path d="m20 6-11 11-5-5" />
-                                                </svg>
-                                                Kembalikan
-                                            </button>
-                                        </form>
-                                    </div>
-                                </td>
+                                    </td>
                             </tr>
                         @endforeach
                         <tr id="noLoanResult" class="hidden">
@@ -364,7 +351,7 @@
                              class="space-y-3 p-4">
                         <div class="flex items-start justify-between gap-3">
                             <div class="flex min-w-0 items-center gap-3">
-                                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white select-none {{ $loan['avatar_bg'] }}" aria-hidden="true">{{ $loan['initials'] }}</span>
+                                <x-user-avatar :name="$loan['user_nama']" :photo="$loan['user_foto']" size="h-9 w-9" text="text-xs" :tone="$loan['avatar_bg']" />
                                 <div class="min-w-0">
                                     <p class="truncate text-sm font-semibold text-slate-900 dark:text-slate-50">{{ $loan['user_nama'] }}</p>
                                     <p class="truncate text-xs text-slate-500 dark:text-slate-400">{{ $loan['user_email'] }}</p>
@@ -558,15 +545,6 @@
                 confirmColor: '#16a34a',
                 message: function (book, member) {
                     return 'Batas pengembalian "' + book + '" atas nama ' + member + ' akan diperpanjang 7 hari dari batas saat ini.';
-                },
-            },
-            return: {
-                title: 'Proses pengembalian?',
-                icon: 'warning',
-                confirmText: 'Ya, kembalikan',
-                confirmColor: '#2563eb',
-                message: function (book, member) {
-                    return 'Pastikan buku "' + book + '" dari ' + member + ' sudah diterima kembali dalam kondisi baik sebelum melanjutkan.';
                 },
             },
         };

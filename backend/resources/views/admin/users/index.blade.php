@@ -253,9 +253,7 @@
                             </td>
                             <td class="px-4 py-3">
                                 <div class="flex items-center gap-3">
-                                    <span class="h-8 w-8 shrink-0 rounded-full flex items-center justify-center text-xs font-bold text-white select-none {{ $avatarBg }}" aria-hidden="true">
-                                        {{ $initials }}
-                                    </span>
+                                    <x-user-avatar :user="$user" size="h-8 w-8" text="text-xs" :tone="$avatarBg" />
                                     <div class="flex items-center gap-2">
                                         <span class="font-semibold text-slate-900 dark:text-slate-50">{{ $user->username }}</span>
                                         @if ($isCurrentUser)

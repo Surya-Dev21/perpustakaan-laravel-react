@@ -23,6 +23,7 @@ class LoanController extends Controller
                     'id' => $p->id,
                     'user_nama' => $p->user?->username ?? '-',
                     'user_email' => $p->user?->email ?? '-',
+                    'user_foto' => $p->user?->fotoProfilUrl(),
                     'judul' => $p->buku?->judul ?? '-',
                     'isbn' => $p->buku?->isbn ?? '-',
                     'tgl_peminjaman' => Carbon::parse($p->tgl_peminjaman)->locale('id')->translatedFormat('d M Y'),
