@@ -39,7 +39,7 @@
             </div>
 
             <a href="{{ route('katalog') }}"
-               class="group inline-flex w-full shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-blue-600/20 transition-all duration-200 hover:-translate-y-0.5 hover:from-blue-700 hover:to-indigo-700 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 active:translate-y-0 sm:w-auto"
+               class="group inline-flex w-full shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm shadow-primary/20 transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 active:translate-y-0 sm:w-auto"
                aria-label="Pinjam buku baru">
                 <svg class="h-4 w-4 transition-transform duration-200 group-hover:rotate-90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M12 5v14M5 12h14" />
@@ -250,11 +250,11 @@
 
                         <div class="mt-auto flex flex-wrap gap-2.5 pt-5">
                             <a href="{{ route('buku.detail', $nearestLoan['buku_id']) }}"
-                               class="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-blue-600 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">
+                               class="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-primary px-3.5 py-2 text-xs font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">
                                 Lihat Detail
                             </a>
                             <a href="{{ route('dipinjam') }}"
-                               class="inline-flex cursor-pointer items-center justify-center rounded-lg border border-border bg-background px-3.5 py-2 text-xs font-medium text-foreground transition-colors hover:bg-muted">
+                               class="inline-flex cursor-pointer items-center justify-center rounded-lg bg-primary px-3.5 py-2 text-xs font-medium text-primary-foreground transition-colors hover:bg-primary/90">
                                 Kelola Pinjaman
                             </a>
                         </div>
@@ -309,7 +309,7 @@
                         <p class="text-sm font-semibold">Belum ada pinjaman aktif</p>
                         <p class="text-xs text-muted-foreground">Temukan bacaan favorit Anda di katalog kami.</p>
                     </div>
-                    <a href="{{ route('katalog') }}" class="mt-1 inline-flex cursor-pointer items-center rounded-lg bg-blue-600 px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-blue-700">
+                    <a href="{{ route('katalog') }}" class="mt-1 inline-flex cursor-pointer items-center rounded-lg bg-primary px-4 py-2 text-xs font-medium text-primary-foreground transition-colors hover:bg-primary/90">
                         Jelajahi Katalog
                     </a>
                 </div>
@@ -376,7 +376,7 @@
                             </div>
 
                             @if ($reminder['url'])
-                                <a href="{{ $reminder['url'] }}" class="shrink-0 cursor-pointer rounded-lg border border-border bg-background px-2.5 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-muted">
+                                <a href="{{ $reminder['url'] }}" class="shrink-0 cursor-pointer rounded-lg bg-primary px-2.5 py-1.5 text-xs font-medium text-primary-foreground transition-colors hover:bg-primary/90">
                                     {{ $reminder['action'] }}
                                 </a>
                             @endif
@@ -435,7 +435,7 @@
                         @click="selectCategory(0)"
                         :aria-pressed="selectedCategory === 0"
                         :class="selectedCategory === 0
-                            ? 'bg-blue-600 text-white shadow-xs shadow-blue-600/20 border-transparent'
+                            ? 'bg-primary text-primary-foreground shadow-xs shadow-primary/20 border-transparent'
                             : 'border-border bg-card text-muted-foreground hover:border-blue-300 hover:text-foreground dark:hover:border-blue-700'"
                         class="cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-medium transition-all">
                     Semua
@@ -445,7 +445,7 @@
                             @click="selectCategory({{ $category->id }})"
                             :aria-pressed="selectedCategory === {{ $category->id }}"
                             :class="selectedCategory === {{ $category->id }}
-                                ? 'bg-blue-600 text-white shadow-xs shadow-blue-600/20 border-transparent'
+                                ? 'bg-primary text-primary-foreground shadow-xs shadow-primary/20 border-transparent'
                                 : 'border-border bg-card text-muted-foreground hover:border-blue-300 hover:text-foreground dark:hover:border-blue-700'"
                             class="cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-medium transition-all">
                         {{ $category->nama_kategori }}
@@ -494,14 +494,14 @@
 
                                 <div class="mt-auto pt-3">
                                     <template x-if="book.sudah_dipinjam">
-                                        <a :href="dipinjamUrl" class="inline-flex w-full cursor-pointer items-center justify-center rounded-lg border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-muted">
+                                        <a :href="dipinjamUrl" class="inline-flex w-full cursor-pointer items-center justify-center rounded-lg bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground transition-colors hover:bg-primary/90">
                                             Lihat Pinjaman
                                         </a>
                                     </template>
                                     <template x-if="!book.sudah_dipinjam && book.stok_tersedia > 0">
                                         <button type="button"
                                                 @click="confirmBorrow(book)"
-                                                class="inline-flex w-full cursor-pointer items-center justify-center rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-blue-700 active:scale-[0.98]">
+                                                class="inline-flex w-full cursor-pointer items-center justify-center rounded-lg bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground transition-colors hover:bg-primary/90 active:scale-[0.98]">
                                             Pinjam Buku
                                         </button>
                                     </template>
@@ -521,7 +521,7 @@
                 <div class="rounded-2xl border border-dashed border-border bg-card/50 px-6 py-12 text-center">
                     <p class="text-sm font-medium text-foreground">Belum ada buku di kategori ini</p>
                     <p class="mt-1 text-xs text-muted-foreground">Pilih kategori lain atau jelajahi seluruh koleksi katalog.</p>
-                    <a href="{{ route('katalog') }}" class="mt-4 inline-flex cursor-pointer items-center rounded-lg bg-blue-600 px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-blue-700">
+                    <a href="{{ route('katalog') }}" class="mt-4 inline-flex cursor-pointer items-center rounded-lg bg-primary px-4 py-2 text-xs font-medium text-primary-foreground transition-colors hover:bg-primary/90">
                         Lihat Katalog
                     </a>
                 </div>

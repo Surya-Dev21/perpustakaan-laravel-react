@@ -28,7 +28,7 @@
                 </div>
                 <button type="submit" class="btn-primary cursor-pointer">Cari</button>
                 @if ($hasFilter)
-                    <a href="{{ route('katalog') }}" class="btn-outline">Reset</a>
+                    <a href="{{ route('katalog') }}" class="btn-primary">Reset</a>
                 @endif
             </div>
 
@@ -79,7 +79,7 @@
                 <h3 class="text-lg font-semibold">Buku tidak ditemukan</h3>
                 <p class="mt-1 text-sm text-muted-foreground">Coba gunakan kata kunci pencarian atau filter yang berbeda.</p>
                 @if ($hasFilter)
-                    <a href="{{ route('katalog') }}" class="btn-outline mt-4">Reset Filter</a>
+                    <a href="{{ route('katalog') }}" class="btn-primary mt-4">Reset Filter</a>
                 @endif
             </div>
         @else

@@ -46,6 +46,6 @@
             <span class="text-xs text-muted-foreground">Stok: {{ $book['stok_tersedia'] }}/{{ $book['stok'] }}</span>
         </div>
 
-        <a href="{{ $detailUrl }}" class="btn-outline btn-sm mt-4 w-full">Lihat Detail</a>
+        <a href="{{ $detailUrl }}" class="btn-primary btn-sm mt-4 w-full">Lihat Detail</a>
     </div>
 </article>

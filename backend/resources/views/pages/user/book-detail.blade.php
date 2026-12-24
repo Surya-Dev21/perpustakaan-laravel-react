@@ -11,13 +11,13 @@
     $maxLabel = $today->copy()->addDays(14)->locale('id')->translatedFormat('d M Y');
     $defaultReturnLabel = $today->copy()->addDays(7)->locale('id')->translatedFormat('D, d M Y');
     $initialReturnDate = old('batas_peminjaman', $defaultReturnDate);
-    $focusRing = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40';
+    $focusRing = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600';
 @endphp
 
-<div class="mx-auto max-w-7xl space-y-6">
+<div class="mx-auto max-w-6xl space-y-6 sm:space-y-8">
     {{-- Breadcrumb & navigasi kembali --}}
     <nav class="flex flex-wrap items-center justify-between gap-3" aria-label="Breadcrumb">
-        <ol class="flex min-w-0 flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
+        <ol class="flex min-w-0 max-w-full items-center gap-1.5 text-sm text-muted-foreground">
             <li>
                 <a href="{{ route('katalog') }}" class="inline-flex cursor-pointer items-center rounded-md px-1 py-0.5 transition-colors hover:text-blue-600 dark:hover:text-blue-400 {{ $focusRing }}">
                     Katalog Buku
@@ -39,27 +39,27 @@
                 <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg>
             </li>
             <li class="min-w-0" aria-current="page">
-                <span class="inline-block max-w-[10rem] truncate px-1 py-0.5 align-bottom font-medium text-foreground sm:max-w-xs">{{ $buku->judul }}</span>
+                <span class="inline-block max-w-full truncate px-1 py-0.5 align-bottom font-medium text-foreground sm:max-w-xs">{{ $buku->judul }}</span>
             </li>
         </ol>
 
-        <a href="{{ route('katalog') }}" class="btn-outline h-10 shrink-0 gap-1.5 px-3 text-sm {{ $focusRing }}">
+        <a href="{{ route('katalog') }}" class="btn-primary h-10 shrink-0 gap-1.5 px-3 text-sm {{ $focusRing }}">
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="m12 19-7-7 7-7" />
                 <path d="M19 12H5" />
             </svg>
-            Kembali ke Katalog
+            Kembali ke katalog
         </a>
     </nav>
 
     {{-- Tata letak utama: 1 kolom di mobile, 2 kolom di desktop --}}
     <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {{-- Kolom kiri: sampul & status cepat --}}
-        <div class="lg:col-span-5">
-            <section class="rounded-2xl border border-border/80 bg-card p-5 text-card-foreground shadow-xs sm:p-6" aria-labelledby="sampul-buku-heading">
+        <div class="lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
+            <section class="rounded-2xl border border-border bg-card p-4 text-card-foreground sm:p-6" aria-labelledby="sampul-buku-heading">
                 <h2 id="sampul-buku-heading" class="sr-only">Sampul buku {{ $buku->judul }}</h2>
 
-                <div class="group relative mx-auto aspect-[3/4] w-full max-w-[240px] overflow-hidden rounded-xl border border-border/70 bg-muted/40">
+                <div class="group relative mx-auto aspect-[3/4] w-full max-w-[180px] overflow-hidden rounded-xl bg-muted sm:max-w-[240px]">
                     <span class="absolute inset-0 flex flex-col items-center justify-center gap-2 p-4 text-center text-xs text-muted-foreground">
                         <svg class="h-10 w-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z" />
@@ -73,7 +73,7 @@
                              alt="Sampul {{ $buku->judul }}"
                              loading="lazy"
                              onerror="this.remove()"
-                             class="absolute inset-0 h-full w-full object-contain p-2 transition-transform duration-300 group-hover:scale-[1.03]">
+                             class="absolute inset-0 h-full w-full object-contain p-2 transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100">
                     @endif
                 </div>
 
@@ -81,12 +81,12 @@
                     @if ($buku->stok_tersedia > 0)
                         <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-200/70 bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 dark:border-emerald-800/60 dark:bg-emerald-900/30 dark:text-emerald-300">
                             <span class="h-1.5 w-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400" aria-hidden="true"></span>
-                            Tersedia &middot; {{ $buku->stok_tersedia }} dari {{ $buku->stok }} stok
+                            Tersedia {{ $buku->stok_tersedia }} dari {{ $buku->stok }} stok
                         </span>
                     @else
                         <span class="inline-flex items-center gap-1.5 rounded-full border border-red-200/70 bg-red-50 px-2.5 py-1 text-xs font-semibold text-red-700 dark:border-red-800/60 dark:bg-red-900/30 dark:text-red-300">
                             <span class="h-1.5 w-1.5 rounded-full bg-red-500 dark:bg-red-400" aria-hidden="true"></span>
-                            Stok Habis
+                            Stok habis
                         </span>
                     @endif
 
@@ -102,18 +102,23 @@
                 <p class="mt-4 text-center text-xs text-muted-foreground">
                     Peminjaman maksimal 14 hari. Tanggal mulai selalu tercatat hari ini.
                 </p>
+
+                {{-- Pintasan ke form pinjam (ponsel & tablet) --}}
+                @if (! $sudahDipinjam && $buku->stok_tersedia > 0)
+                    <a href="#pinjam-heading" class="btn mt-4 w-full bg-primary text-primary-foreground hover:bg-primary/90 lg:hidden {{ $focusRing }}">Pinjam buku ini</a>
+                @endif
             </section>
         </div>
 
         {{-- Kolom kanan: detail buku & panel peminjaman interaktif --}}
-        <div class="space-y-6 lg:col-span-7">
+        <div class="min-w-0 space-y-6 lg:col-span-8">
             <section
-                class="rounded-2xl border border-border/80 bg-card p-5 text-card-foreground shadow-xs sm:p-6"
+                class="rounded-2xl border border-border bg-card p-4 text-card-foreground sm:p-6"
                 aria-labelledby="judul-buku-heading"
                 x-data="{ tab: 'sinopsis' }"
             >
                 <header>
-                    <h1 id="judul-buku-heading" class="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{{ $buku->judul }}</h1>
+                    <h1 id="judul-buku-heading" class="break-words text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">{{ $buku->judul }}</h1>
                     <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
                         <span class="inline-flex items-center gap-1.5">
                             <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -135,7 +140,7 @@
                 </header>
 
                 {{-- Tab interaktif --}}
-                <div class="mt-5 flex gap-1 rounded-xl border border-border/70 bg-muted/40 p-1" role="tablist" aria-label="Informasi buku">
+                <div class="mt-6 flex gap-4 border-b border-border sm:gap-6" role="tablist" aria-label="Informasi buku">
                     <button
                         type="button"
                         id="tab-sinopsis"
@@ -148,9 +153,9 @@
                         x-on:keydown.arrow-right.prevent="tab = 'bibliografi'; $nextTick(() => $refs.tabBibliografi.focus())"
                         x-on:keydown.arrow-left.prevent="tab = 'bibliografi'; $nextTick(() => $refs.tabBibliografi.focus())"
                         :class="tab === 'sinopsis'
-                            ? 'bg-card text-blue-700 shadow-xs ring-1 ring-border/70 dark:text-blue-300'
-                            : 'text-muted-foreground hover:text-foreground'"
-                        class="inline-flex min-h-10 flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors {{ $focusRing }}"
+                            ? 'border-blue-600 text-foreground'
+                            : 'border-transparent text-muted-foreground hover:text-foreground'"
+                        class="-mb-px inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 border-b-2 px-1 py-2 text-sm font-medium transition-colors motion-reduce:transition-none {{ $focusRing }}"
                     >
                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z" />
@@ -170,49 +175,47 @@
                         x-on:keydown.arrow-right.prevent="tab = 'sinopsis'; $nextTick(() => $refs.tabSinopsis.focus())"
                         x-on:keydown.arrow-left.prevent="tab = 'sinopsis'; $nextTick(() => $refs.tabSinopsis.focus())"
                         :class="tab === 'bibliografi'
-                            ? 'bg-card text-blue-700 shadow-xs ring-1 ring-border/70 dark:text-blue-300'
-                            : 'text-muted-foreground hover:text-foreground'"
-                        class="inline-flex min-h-10 flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors {{ $focusRing }}"
+                            ? 'border-blue-600 text-foreground'
+                            : 'border-transparent text-muted-foreground hover:text-foreground'"
+                        class="-mb-px inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 border-b-2 px-1 py-2 text-sm font-medium transition-colors motion-reduce:transition-none {{ $focusRing }}"
                     >
                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M4 6h16M4 12h16M4 18h16" />
                         </svg>
-                        Detail Bibliografi
+                        Detail bibliografi
                     </button>
                 </div>
 
-                <div id="panel-sinopsis" role="tabpanel" aria-labelledby="tab-sinopsis" tabindex="0" x-show="tab === 'sinopsis'" class="mt-5 rounded-xl {{ $focusRing }}">
-                    <h2 class="text-base font-semibold">Sinopsis</h2>
-                    <p class="mt-2 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">
-                        {{ $buku->deskripsi ?: 'Belum ada deskripsi untuk buku ini.' }}
-                    </p>
+                <div id="panel-sinopsis" role="tabpanel" aria-labelledby="tab-sinopsis" tabindex="0" x-show="tab === 'sinopsis'" x-transition:enter="transition-opacity duration-200 motion-reduce:transition-none" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" class="mt-5 rounded-xl {{ $focusRing }}">
+                    <h2 class="sr-only">Sinopsis</h2>
+                    <p class="max-w-prose whitespace-pre-line break-words text-sm leading-7 text-muted-foreground">{{ $buku->deskripsi ?: 'Belum ada deskripsi untuk buku ini.' }}</p>
                 </div>
 
-                <div id="panel-bibliografi" role="tabpanel" aria-labelledby="tab-bibliografi" tabindex="0" x-show="tab === 'bibliografi'" x-cloak class="mt-5 rounded-xl {{ $focusRing }}">
-                    <h2 class="text-base font-semibold">Detail Bibliografi</h2>
-                    <dl class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                        <div class="rounded-xl border border-border/70 bg-muted/30 p-3.5">
-                            <dt class="text-xs font-medium uppercase tracking-wide text-muted-foreground">Penulis</dt>
+                <div id="panel-bibliografi" role="tabpanel" aria-labelledby="tab-bibliografi" tabindex="0" x-show="tab === 'bibliografi'" x-cloak x-transition:enter="transition-opacity duration-200 motion-reduce:transition-none" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" class="mt-5 rounded-xl {{ $focusRing }}">
+                    <h2 class="sr-only">Detail bibliografi</h2>
+                    <dl class="grid grid-cols-1 sm:grid-cols-2 sm:gap-x-8">
+                        <div class="border-b border-border py-3">
+                            <dt class="text-xs text-muted-foreground">Penulis</dt>
                             <dd class="mt-1 break-words text-sm font-medium text-foreground">{{ $buku->penulis ?: '-' }}</dd>
                         </div>
-                        <div class="rounded-xl border border-border/70 bg-muted/30 p-3.5">
-                            <dt class="text-xs font-medium uppercase tracking-wide text-muted-foreground">Penerbit</dt>
+                        <div class="border-b border-border py-3">
+                            <dt class="text-xs text-muted-foreground">Penerbit</dt>
                             <dd class="mt-1 break-words text-sm font-medium text-foreground">{{ $buku->penerbit ?: '-' }}</dd>
                         </div>
-                        <div class="rounded-xl border border-border/70 bg-muted/30 p-3.5">
-                            <dt class="text-xs font-medium uppercase tracking-wide text-muted-foreground">Tahun Terbit</dt>
+                        <div class="border-b border-border py-3">
+                            <dt class="text-xs text-muted-foreground">Tahun terbit</dt>
                             <dd class="mt-1 text-sm font-medium tabular-nums text-foreground">{{ $buku->tahun_terbit ?: '-' }}</dd>
                         </div>
-                        <div class="rounded-xl border border-border/70 bg-muted/30 p-3.5">
-                            <dt class="text-xs font-medium uppercase tracking-wide text-muted-foreground">Kategori</dt>
+                        <div class="border-b border-border py-3">
+                            <dt class="text-xs text-muted-foreground">Kategori</dt>
                             <dd class="mt-1 break-words text-sm font-medium text-foreground">{{ $kategoriNama }}</dd>
                         </div>
-                        <div class="rounded-xl border border-border/70 bg-muted/30 p-3.5">
-                            <dt class="text-xs font-medium uppercase tracking-wide text-muted-foreground">ISBN</dt>
+                        <div class="border-b border-border py-3">
+                            <dt class="text-xs text-muted-foreground">ISBN</dt>
                             <dd class="mt-1 break-all text-sm font-medium tabular-nums text-foreground">{{ $buku->isbn ?: '-' }}</dd>
                         </div>
-                        <div class="rounded-xl border border-border/70 bg-muted/30 p-3.5">
-                            <dt class="text-xs font-medium uppercase tracking-wide text-muted-foreground">Total Stok</dt>
+                        <div class="border-b border-border py-3">
+                            <dt class="text-xs text-muted-foreground">Total stok</dt>
                             <dd class="mt-1 text-sm font-medium tabular-nums text-foreground">{{ $buku->stok }} buku</dd>
                         </div>
                     </dl>
@@ -220,16 +223,16 @@
             </section>
 
             {{-- Panel peminjaman --}}
-            <section class="rounded-2xl border border-border/80 bg-card p-5 text-card-foreground shadow-xs sm:p-6" aria-labelledby="pinjam-heading">
+            <section class="rounded-2xl border border-border bg-card p-4 text-card-foreground sm:p-6" aria-labelledby="pinjam-heading">
                 <div class="flex items-start gap-3">
-                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 ring-1 ring-inset ring-blue-600/10 dark:bg-blue-500/10 dark:text-blue-400 dark:ring-blue-400/20">
+                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-muted text-muted-foreground">
                         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <rect x="3" y="5" width="18" height="16" rx="2" />
                             <path d="M16 3v4M8 3v4M3 11h18" />
                         </svg>
                     </span>
                     <div>
-                        <h2 id="pinjam-heading" class="text-lg font-semibold tracking-tight">Panel Peminjaman</h2>
+                        <h2 id="pinjam-heading" class="scroll-mt-24 text-lg font-semibold tracking-tight">Peminjaman</h2>
                         <p class="mt-0.5 text-sm text-muted-foreground">Tentukan tanggal pengembalian buku sebelum meminjam.</p>
                     </div>
                 </div>
@@ -252,7 +255,7 @@
                         </div>
 
                         <div class="mt-4 flex justify-end">
-                            <a href="{{ route('dipinjam') }}" class="inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 sm:w-auto">
+                            <a href="{{ route('dipinjam') }}" class="inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:w-auto">
                                 Lihat di Buku Dipinjam
                                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
                             </a>
@@ -277,7 +280,7 @@
                                 <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z" />
                                 <path d="M6 6h10" />
                             </svg>
-                            Stok Tidak Tersedia
+                            Stok tidak tersedia
                         </button>
                     @else
                         {{-- Kondisi C: tersedia & belum dipinjam --}}
@@ -296,17 +299,17 @@
                                 showServerError: @js($errors->has('batas_peminjaman')),
                             })"
                             x-on:submit.prevent="handleSubmit($event)"
+                            x-on:pageshow.window="submitting = false; confirming = false"
                         >
                             @csrf
 
                             <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
                                 {{-- Tanggal mulai: terkunci hari ini --}}
                                 <div>
-                                    <p class="text-sm font-medium text-foreground">Tanggal Mulai</p>
+                                    <p class="text-sm font-medium text-foreground">Tanggal mulai</p>
                                     <div class="mt-1.5 flex min-h-11 items-center justify-between gap-2 rounded-lg border border-border bg-muted/40 px-3.5 py-2 text-sm text-foreground">
                                         <span class="truncate">
-                                            <span class="text-muted-foreground">Hari ini</span>
-                                            <span aria-hidden="true">&middot;</span>
+                                            <span class="text-muted-foreground">Hari ini,</span>
                                             <span class="font-medium">{{ $todayLabel }}</span>
                                         </span>
                                         <svg class="h-4 w-4 shrink-0 text-muted-foreground" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -318,7 +321,7 @@
 
                                 {{-- Tanggal kembali: dapat dipilih --}}
                                 <div>
-                                    <label for="batas_peminjaman" class="text-sm font-medium text-foreground">Tanggal Kembali</label>
+                                    <label for="batas_peminjaman" class="block text-sm font-medium text-foreground">Tanggal kembali</label>
                                     <input
                                         type="date"
                                         id="batas_peminjaman"
@@ -331,6 +334,7 @@
                                         x-ref="returnDateInput"
                                         x-on:change="onDateChange()"
                                         x-on:input="onDateChange()"
+                                        x-on:click="$el.showPicker?.()"
                                         aria-describedby="batas_peminjaman_hint batas_peminjaman_error batas_peminjaman_server_error"
                                         :aria-invalid="(errorMessage || showServerError) ? 'true' : 'false'"
                                         :class="(errorMessage || showServerError) ? 'border-red-400 focus-visible:border-red-500 focus-visible:ring-red-500/20 dark:border-red-500' : ''"
@@ -358,14 +362,14 @@
                             {{-- Preset cepat --}}
                             <div class="mt-4">
                                 <p class="text-sm font-medium text-foreground">Pilih cepat</p>
-                                <div class="mt-2 flex flex-wrap gap-2" role="group" aria-label="Pilih durasi peminjaman cepat">
+                                <div class="mt-2 grid grid-cols-3 gap-2 sm:flex" role="group" aria-label="Pilih durasi peminjaman cepat">
                                     @foreach ([3, 7, 14] as $days)
                                         <button
                                             type="button"
                                             x-on:click="setPreset({{ $days }})"
                                             :aria-pressed="activePreset === {{ $days }} ? 'true' : 'false'"
                                             :class="activePreset === {{ $days }}
-                                                ? 'border-blue-600 bg-blue-600 text-white shadow-xs shadow-blue-600/20'
+                                                ? 'border-primary bg-primary text-primary-foreground'
                                                 : 'border-border bg-card text-muted-foreground hover:border-blue-300 hover:text-foreground dark:hover:border-blue-700'"
                                             class="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-lg border px-4 py-2 text-sm font-medium transition-colors {{ $focusRing }}"
                                         >
@@ -376,18 +380,23 @@
                             </div>
 
                             {{-- Ringkasan live --}}
-                            <div class="mt-4 flex items-start gap-2.5 rounded-xl border border-blue-200/70 bg-blue-50/60 px-4 py-3 text-sm text-blue-800 dark:border-blue-800/60 dark:bg-blue-950/30 dark:text-blue-200" role="status" aria-live="polite">
+                            <div class="mt-4 flex items-start gap-3 rounded-xl bg-muted px-4 py-3 text-sm text-foreground" role="status" aria-live="polite">
                                 <svg class="mt-0.5 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <circle cx="12" cy="12" r="9" />
                                     <path d="M12 7v5l3 2" />
                                 </svg>
+                                <div class="min-w-0 flex-1">
                                 <p class="leading-relaxed">
                                     Durasi pinjam:
                                     <strong class="font-semibold" x-text="durationLabel">7 hari</strong>
-                                    <span aria-hidden="true">&middot;</span>
+                                    <span class="block" aria-hidden="true"></span>
                                     Batas kembali:
                                     <strong class="font-semibold" x-text="formattedReturnDate">{{ $defaultReturnLabel }}</strong>
                                 </p>
+                                <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-card" aria-hidden="true">
+                                    <div class="h-full rounded-full bg-blue-600 transition-all duration-300 motion-reduce:transition-none" :style="`width: ${Math.max(0, Math.min(100, durationDays / 14 * 100))}%`"></div>
+                                </div>
+                                </div>
                             </div>
 
                             <div class="mt-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
@@ -396,8 +405,8 @@
                                 </p>
                                 <button
                                     type="submit"
-                                    class="inline-flex min-h-11 w-full shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-xs shadow-blue-600/20 transition-colors hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
-                                    :disabled="!isValid || submitting"
+                                    class="inline-flex min-h-11 w-full shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+                                    :disabled="!isValid || submitting || confirming"
                                 >
                                     <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                         <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z" />
@@ -415,10 +424,10 @@
 
     {{-- Buku serupa --}}
     @if ($relatedBooks->isNotEmpty())
-        <section class="mt-8" aria-labelledby="buku-serupa-heading">
+        <section class="border-t border-border pt-6 sm:pt-8" aria-labelledby="buku-serupa-heading">
             <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                    <h2 id="buku-serupa-heading" class="text-lg font-semibold tracking-tight">Buku Serupa di Kategori Ini</h2>
+                    <h2 id="buku-serupa-heading" class="text-lg font-semibold tracking-tight">Buku serupa di kategori ini</h2>
                     <p class="mt-1 text-sm text-muted-foreground">Buku lain di kategori {{ $kategoriNama }} yang mungkin Anda sukai.</p>
                 </div>
 
@@ -448,6 +457,7 @@
             errorMessage: '',
             showServerError: Boolean(config.showServerError),
             submitting: false,
+            confirming: false,
             todayStr: config.todayStr,
             todayLabel: config.todayLabel,
             minDate: config.minDate,
@@ -580,7 +590,7 @@
                     return;
                 }
 
-                this.submitting = true;
+                this.confirming = true;
 
                 window.Swal.fire({
                     title: 'Konfirmasi Peminjaman',
@@ -601,13 +611,13 @@
                     reverseButtons: true,
                     focusCancel: true,
                 }).then((result) => {
+                    this.confirming = false;
+
                     if (result.isConfirmed) {
-                        form.submit();
-                    } else {
-                        this.submitting = false;
+                        submitForm();
                     }
                 }).catch(() => {
-                    this.submitting = false;
+                    this.confirming = false;
                 });
             },
         };

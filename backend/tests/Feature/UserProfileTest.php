@@ -45,9 +45,10 @@ class UserProfileTest extends TestCase
             ->get(route('profil'))
             ->assertOk()
             ->assertSee('Profil Saya')
-            ->assertSee('Foto Profil & Info Akun')
-            ->assertSee('Informasi Pribadi & Kontak')
-            ->assertSee('Keamanan & Ubah Password')
+            ->assertSee('Foto Profil')
+            ->assertSee('Informasi Akun')
+            ->assertSee('Detail Informasi Pribadi')
+            ->assertSee('Keamanan &amp; Ubah Password', false)
             ->assertSee('for="username"', false)
             ->assertSee('for="email"', false)
             ->assertSee('for="no_whatsapp"', false)
@@ -58,7 +59,10 @@ class UserProfileTest extends TestCase
             ->assertSee('data-toggle-password="current_password"', false)
             ->assertSee('data-toggle-password="password"', false)
             ->assertSee('data-toggle-password="password_confirmation"', false)
-            ->assertSee('id="avatar-initial"', false);
+            ->assertSee('id="avatar-initial"', false)
+            ->assertSee('role="tablist"', false)
+            ->assertSee('role="tab"', false)
+            ->assertSee('role="tabpanel"', false);
     }
 
     public function test_user_can_update_profile_fields(): void
